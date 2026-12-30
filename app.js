@@ -9,12 +9,13 @@
         const v = JSON.parse(localStorage.getItem(k));
         return v === null || v === undefined ? d : v;
       } catch (e) { return d; }
-    },
+    }, 
     set(k, v) {
       try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
     }
   };
 
+  
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
