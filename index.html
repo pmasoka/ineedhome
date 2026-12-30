@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="BAME OLIVIER K.">
+<meta name="description" content="I NEED A HOME / JE VEUX UNE MAISON — Africa's premier housing and services marketplace.">
+<meta name="theme-color" content="#0ea5e9">
+<title>I NEED A HOME / JE VEUX UNE MAISON — Find Your Home in Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #0ea5e9;
+    --primary-dark: #0284c7;
+    --accent: #f59e0b;
+    --success: #22c55e;
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --bg-input: #0b1222;
+    --border: #334155;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --whatsapp: #25D366;
+    --facebook: #1877F2;
+    --instagram: #E4405F;
+    --tiktok: #000000;
+    --telegram: #0088cc;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; display: block; }
+  svg { display: block; }
+
+  /* ==================== NAV ==================== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 12px 16px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; transition: all 0.3s;
+  }
+  nav.scrolled { background: rgba(15, 23, 42, 0.98); box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+  .nav-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #fff; font-size: 0.95rem; flex-shrink: 0; }
+  .nav-logo .logo-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.4);
+  }
+  .nav-logo small { display: block; font-size: 0.55rem; color: var(--primary); letter-spacing: 1.5px; font-weight: 600; }
+  .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: nowrap; }
+  .nav-links a { color: var(--text-muted); font-size: 0.85rem; font-weight: 500; transition: color 0.2s; white-space: nowrap; }
+  .nav-links a:hover { color: var(--primary); text-decoration: none; }
+
+  /* LANGUAGE SELECTOR */
+  .lang-wrap { position: relative; }
+  .lang-btn {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--bg-input); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 8px; font-size: 0.75rem; cursor: pointer;
+    font-family: inherit; transition: all 0.2s;
+  }
+  .lang-btn:hover { border-color: var(--primary); }
+  .lang-btn svg.flag { width: 18px; height: 12px; border-radius: 2px; }
+  .lang-menu {
+    position: absolute; top: calc(100% + 6px); right: 0;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 6px; min-width: 160px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    display: none; z-index: 100;
+  }
+  .lang-menu.open { display: block; }
+  .lang-menu button {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    background: transparent; border: none; color: var(--text);
+    padding: 8px 10px; border-radius: 6px; cursor: pointer;
+    font-size: 0.82rem; font-family: inherit; text-align: left; transition: background 0.15s;
+  }
+  .lang-menu button:hover { background: var(--bg-input); }
+  .lang-menu button svg.flag { width: 20px; height: 14px; border-radius: 2px; flex-shrink: 0; }
+
+  /* NAV SOCIALS */
+  .nav-socials { display: flex; gap: 6px; align-items: center; }
+  .nav-social {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--bg-input); border: 1px solid var(--border); transition: all 0.2s;
+  }
+  .nav-social svg { width: 16px; height: 16px; fill: var(--text-muted); transition: fill 0.2s; }
+  .nav-social:hover { transform: scale(1.1); border-color: var(--primary); }
+  .nav-social.fb:hover { background: var(--facebook); border-color: var(--facebook); }
+  .nav-social.fb:hover svg { fill: #fff; }
+  .nav-social.ig:hover { background: var(--instagram); border-color: var(--instagram); }
+  .nav-social.ig:hover svg { fill: #fff; }
+  .nav-social.tt:hover { background: var(--tiktok); border-color: var(--tiktok); }
+  .nav-social.tt:hover svg { fill: #fff; }
+  .nav-social.tg:hover { background: var(--telegram); border-color: var(--telegram); }
+  .nav-social.tg:hover svg { fill: #fff; }
+
+  .nav-cta {
+    background: var(--primary); color: #fff; padding: 8px 16px; border-radius: 8px;
+    font-weight: 600; font-size: 0.82rem; transition: all 0.2s; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .nav-cta:hover { background: var(--primary-dark); transform: translateY(-1px); text-decoration: none; }
+  .nav-cta svg { width: 14px; height: 14px; fill: #fff; }
+  .nav-toggle { display: none; background: transparent; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+  /* ==================== HERO with rotating house film ==================== */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 110px 24px 70px; position: relative; overflow: hidden;
+    background: #0c4a6e;
+  }
+  .hero-bg-film {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .hero-bg-film .slide {
+    position: absolute; inset: 0; opacity: 0;
+    background-size: cover; background-position: center;
+    transition: opacity 1.6s ease-in-out;
+    animation: kenburns 8s ease-in-out infinite alternate;
+  }
+  .hero-bg-film .slide.active { opacity: 1; }
+  @keyframes kenburns {
+    0% { transform: scale(1) translate(0,0); }
+    100% { transform: scale(1.08) translate(-1%, -1%); }
+  }
+  .hero::after {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(135deg, rgba(12,74,110,0.92) 0%, rgba(15,23,42,0.88) 50%, rgba(8,47,73,0.94) 100%),
+      radial-gradient(circle at 20% 30%, rgba(14, 165, 233, 0.18), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(245, 158, 11, 0.12), transparent 50%);
+  }
+  .hero-content {
+    max-width: 1150px; width: 100%;
+    display: grid; grid-template-columns: 1.15fr 1fr;
+    gap: 64px; align-items: center;
+    position: relative; z-index: 2;
+  }
+  .hero-text h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.08;
+    margin-bottom: 20px; color: #fff; letter-spacing: -0.02em;
+  }
+  .hero-text h1 .grad {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-text .subtitle {
+    font-size: clamp(1rem, 2vw, 1.18rem); color: var(--text-muted);
+    margin-bottom: 28px; max-width: 540px;
+  }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  .hero-badge {
+    background: rgba(30, 41, 59, 0.75); border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 20px; font-size: 0.8rem; color: var(--text);
+    display: inline-flex; align-items: center; gap: 7px; backdrop-filter: blur(8px);
+  }
+  .hero-badge .dot { width: 7px; height: 7px; background: var(--success); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .social-proof { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
+  .proof-avatars { display: flex; }
+  .proof-avatars img {
+    width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--bg); margin-left: -12px;
+  }
+  .proof-avatars img:first-child { margin-left: 0; }
+  .proof-text { font-size: 0.85rem; color: var(--text-muted); }
+  .proof-text strong { color: #fff; }
+  .proof-stars { color: var(--accent); letter-spacing: 1px; }
+
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--primary); color: #fff; padding: 14px 28px; border-radius: 12px;
+    font-weight: 700; font-size: 1rem; border: none; cursor: pointer; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(14, 165, 233, 0.4); text-decoration: none; }
+  .btn-primary svg { width: 18px; height: 18px; fill: #fff; }
+  .btn-secondary {
+    background: transparent; color: var(--text); padding: 14px 28px; border-radius: 12px;
+    font-weight: 700; font-size: 1rem; border: 2px solid var(--border); cursor: pointer;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); text-decoration: none; }
+  .btn-secondary svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* Vibrating "Start Now — It's Free" button */
+  .btn-vibrate {
+    animation: vibrate 2.2s infinite;
+    position: relative;
+  }
+  @keyframes vibrate {
+    0%, 70%, 100% { transform: translate(0, 0) rotate(0); }
+    10% { transform: translate(-2px, 1px) rotate(-0.6deg); }
+    20% { transform: translate(2px, -1px) rotate(0.6deg); }
+    30% { transform: translate(-2px, 1px) rotate(-0.6deg); }
+    40% { transform: translate(2px, -1px) rotate(0.6deg); }
+    50% { transform: translate(-1px, 1px) rotate(-0.4deg); }
+    60% { transform: translate(1px, -1px) rotate(0.4deg); }
+  }
+
+  /* ==================== IPHONE 17 PRO MAX ==================== */
+  .phone-mockup { display: flex; justify-content: center; align-items: center; }
+  .iphone17 {
+    width: 300px; height: 620px;
+    background: linear-gradient(145deg, #3a3a3c 0%, #1c1c1e 40%, #2c2c2e 100%);
+    border-radius: 52px; padding: 5px; position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08), inset 0 0 0 1px rgba(255,255,255,0.05);
+    animation: float 5s ease-in-out infinite;
+  }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  .iphone17::before {
+    content: ''; position: absolute; left: -3px; top: 120px; width: 3px; height: 32px;
+    background: #2c2c2e; border-radius: 2px; box-shadow: 0 52px 0 #2c2c2e, 0 -52px 0 #2c2c2e;
+  }
+  .iphone17::after {
+    content: ''; position: absolute; right: -3px; top: 150px; width: 3px; height: 60px;
+    background: #2c2c2e; border-radius: 2px;
+  }
+  .iphone17-screen {
+    width: 100%; height: 100%; background: #000; border-radius: 47px;
+    overflow: hidden; position: relative; display: flex; flex-direction: column;
+  }
+  .dynamic-island {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: 90px; height: 26px; background: #000; border-radius: 20px; z-index: 30;
+    display: flex; align-items: center; justify-content: flex-end; padding-right: 8px;
+  }
+  .dynamic-island::before {
+    content: ''; width: 8px; height: 8px;
+    background: radial-gradient(circle at 30% 30%, #1a3a5c, #0a1a2c);
+    border-radius: 50%;
+  }
+  .status-bar {
+    position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 22px 6px; font-size: 0.7rem; font-weight: 600; color: #fff;
+    background: linear-gradient(180deg, rgba(12,74,110,0.9), transparent);
+  }
+  .status-bar .time { font-weight: 700; }
+  .status-icons { display: flex; gap: 5px; align-items: center; }
+  .status-icons svg { width: 14px; height: 14px; fill: #fff; }
+  .phone-screen {
+    flex: 1; padding: 8px 14px 18px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 10px;
+    background: linear-gradient(180deg, #0c4a6e 0%, #0f172a 40%);
+  }
+  .phone-screen::-webkit-scrollbar { display: none; }
+  .phone-header {
+    text-align: center; padding: 6px 0 10px;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.6); margin-bottom: 4px;
+  }
+  .phone-header h4 { color: #fff; font-size: 0.82rem; letter-spacing: 0.5px; font-weight: 700; }
+  .phone-header small { color: var(--primary); font-size: 0.52rem; letter-spacing: 1.5px; font-weight: 600; }
+  .phone-listing {
+    background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(51, 65, 85, 0.8);
+    border-radius: 12px; overflow: hidden; backdrop-filter: blur(10px);
+  }
+  .phone-listing-img { width: 100%; height: 82px; object-fit: cover; }
+  .phone-listing-img-wrap { position: relative; }
+  .phone-listing-tag {
+    position: absolute; top: 6px; left: 6px; background: var(--primary); color: #fff;
+    padding: 2px 7px; border-radius: 6px; font-size: 0.52rem; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 3px; backdrop-filter: blur(4px);
+  }
+  .phone-listing-tag.tech { background: var(--accent); }
+  .phone-listing-tag.driver { background: var(--success); }
+  .phone-listing-tag svg { width: 8px; height: 8px; fill: #fff; }
+  .phone-listing-body { padding: 8px 10px 10px; }
+  .phone-listing-body .title { color: #fff; font-weight: 600; font-size: 0.72rem; margin-bottom: 3px; line-height: 1.3; }
+  .phone-listing-body .meta { color: var(--text-muted); font-size: 0.58rem; display: flex; align-items: center; gap: 3px; }
+  .phone-listing-body .meta svg { width: 9px; height: 9px; fill: var(--text-muted); }
+  .phone-listing-body .price { color: var(--success); font-weight: 700; font-size: 0.78rem; margin-top: 4px; }
+  .phone-paid {
+    background: rgba(5, 46, 22, 0.85); border: 1px solid rgba(34, 197, 94, 0.5);
+    border-radius: 12px; padding: 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .phone-paid-icon {
+    width: 26px; height: 26px; border-radius: 8px; background: var(--success);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .phone-paid-icon svg { width: 14px; height: 14px; fill: #fff; }
+  .phone-paid-text strong { display: block; color: var(--success); font-size: 0.68rem; font-weight: 700; }
+  .phone-paid-text small { color: var(--text-muted); font-size: 0.56rem; }
+
+  /* ==================== SECTIONS ==================== */
+  section { padding: 88px 24px; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    text-align: center; color: var(--primary); font-size: 0.82rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .section-label svg { width: 14px; height: 14px; fill: var(--primary); }
+  .section-title {
+    text-align: center; font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800; color: #fff; margin-bottom: 16px; line-height: 1.15; letter-spacing: -0.02em;
+  }
+  .section-subtitle {
+    text-align: center; color: var(--text-muted); font-size: 1.05rem;
+    max-width: 700px; margin: 0 auto 56px;
+  }
+
+  /* ==================== FLAGS STRIP (after stats) ==================== */
+  .flags-strip {
+    max-width: 1100px; margin: 0 auto; padding: 28px 24px;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid var(--border); border-radius: 18px;
+  }
+  .flag-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--bg-input); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 30px;
+    font-size: 0.8rem; color: var(--text); font-weight: 600;
+    transition: all 0.25s;
+  }
+  .flag-pill:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .flag-pill svg.flag { width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+
+  /* ==================== FEATURES (with real bg photo) ==================== */
+  .features-bg-wrap { position: relative; padding: 0 24px; }
+  .features-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(15,23,42,0.94) 0%, rgba(12,74,110,0.92) 50%, rgba(8,47,73,0.95) 100%),
+      url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1800&q=80');
+    background-size: cover; background-position: center;
+    z-index: 0;
+  }
+  .features-bg-wrap > section { position: relative; z-index: 1; background: transparent; }
+
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .feature-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px; transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .feature-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: 0 12px 32px rgba(14, 165, 233, 0.2); }
+  .feature-card:hover::before { transform: scaleX(1); }
+  .feature-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(245, 158, 11, 0.1));
+    border: 1px solid rgba(14, 165, 233, 0.25);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+  }
+  .feature-icon svg { width: 26px; height: 26px; fill: var(--primary); }
+  .feature-card h3 { color: #fff; font-size: 1.12rem; margin-bottom: 8px; font-weight: 700; }
+  .feature-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; }
+
+  /* Animated "hum" 3 features */
+  .hum-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 32px; }
+  .hum-card {
+    position: relative; border-radius: 18px; overflow: hidden;
+    border: 2px solid transparent; background: var(--bg-card);
+    transition: all 0.3s;
+  }
+  .hum-card img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.5s; }
+  .hum-card:hover img { transform: scale(1.08); }
+  .hum-card-body { padding: 20px; }
+  .hum-card-body h3 { color: #fff; font-size: 1.05rem; margin-bottom: 6px; }
+  .hum-card-body p { color: var(--text-muted); font-size: 0.85rem; }
+  .hum-card::after {
+    content: ''; position: absolute; inset: -2px; border-radius: 18px;
+    border: 2px solid var(--primary); opacity: 0;
+    animation: hum 3.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .hum-card:nth-child(2)::after { animation-delay: 1.1s; border-color: var(--accent); }
+  .hum-card:nth-child(3)::after { animation-delay: 2.2s; border-color: var(--success); }
+  @keyframes hum {
+    0%, 100% { opacity: 0; transform: scale(1); }
+    20% { opacity: 0.85; transform: scale(1.015); }
+    50% { opacity: 0.4; transform: scale(1.005); }
+  }
+
+  /* ==================== HOW IT WORKS (each box has real image) ==================== */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; counter-reset: step; }
+  .step {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; position: relative; transition: all 0.3s;
+    padding: 0;
+  }
+  .step:hover { transform: translateY(-4px); border-color: var(--primary); }
+  .step-img {
+    width: 100%; height: 160px; object-fit: cover;
+    transition: transform 0.6s;
+  }
+  .step:hover .step-img { transform: scale(1.06); }
+  .step-img-wrap { position: relative; overflow: hidden; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; top: 14px; left: 14px; z-index: 2;
+    width: 40px; height: 40px; background: var(--primary);
+    color: #fff; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.5);
+  }
+  .step-body { padding: 22px 22px 24px; }
+  .step-body h3 { color: #fff; font-size: 1.08rem; margin-bottom: 10px; font-weight: 700; }
+  .step-body p { color: var(--text-muted); font-size: 0.9rem; }
+
+  /* ==================== STATS ==================== */
+  .stats-section {
+    background: linear-gradient(135deg, #0c4a6e, #082f49);
+    padding: 64px 24px; max-width: 100%;
+  }
+  .stats-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 32px; text-align: center;
+  }
+  .stat-item .stat-num { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: #fff; display: block; line-height: 1; }
+  .stat-item .stat-label { color: #93c5fd; font-size: 0.92rem; margin-top: 8px; display: block; font-weight: 600; }
+
+  /* ==================== TESTIMONIALS ==================== */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .testimonial {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px; transition: all 0.3s;
+  }
+  .testimonial:hover { border-color: var(--primary); transform: translateY(-4px); }
+  .testimonial-stars { color: var(--accent); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .testimonial-quote { color: var(--text); font-size: 0.95rem; margin-bottom: 20px; line-height: 1.7; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .testimonial-avatar {
+    width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--primary); flex-shrink: 0;
+  }
+  .testimonial-info strong { display: block; color: #fff; font-size: 0.92rem; }
+  .testimonial-info small { color: var(--text-muted); font-size: 0.78rem; }
+
+  /* ==================== PRICING ==================== */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+  .pricing-card {
+    background: var(--bg-card); border: 2px solid var(--border);
+    border-radius: 16px; overflow: hidden; text-align: center;
+    transition: all 0.3s; position: relative; display: flex; flex-direction: column;
+  }
+  .pricing-card.featured {
+    border-color: var(--primary);
+    background: linear-gradient(180deg, #0c4a6e 0%, var(--bg-card) 100%);
+    transform: scale(1.05);
+  }
+  .pricing-card:hover { transform: translateY(-4px) scale(1.02); border-color: var(--primary); }
+  .pricing-card.featured:hover { transform: translateY(-4px) scale(1.07); }
+  .pricing-card .popular-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--accent); color: #fff;
+    padding: 4px 12px; border-radius: 12px;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; z-index: 2;
+  }
+  .pricing-img { width: 100%; height: 140px; object-fit: cover; }
+  .pricing-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  .pricing-card h3 { color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+  .pricing-card .price { font-size: 2.4rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+  .pricing-card .price small { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
+  .pricing-card .price-desc { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 24px; }
+  .pricing-card ul { list-style: none; text-align: left; margin-bottom: 24px; }
+  .pricing-card ul li { padding: 8px 0; color: var(--text); font-size: 0.9rem; display: flex; align-items: center; gap: 10px; }
+  .pricing-card ul li svg { width: 16px; height: 16px; fill: var(--success); flex-shrink: 0; }
+
+  .discount-sticker {
+    position: absolute; top: 12px; left: 12px; z-index: 2;
+    background: linear-gradient(135deg, #ef4444, #f59e0b);
+    color: #fff; font-weight: 800; font-size: 0.75rem;
+    padding: 6px 10px; border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.5);
+    animation: discountBob 2.4s ease-in-out infinite;
+  }
+  @keyframes discountBob {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-3px) rotate(-2deg); }
+  }
+
+  /* ==================== CTA (vibrating Start Now) ==================== */
+  .cta-section {
+    background: linear-gradient(135deg, #0c4a6e, #082f49);
+    padding: 80px 24px; text-align: center;
+    border-radius: 24px; margin: 40px auto; max-width: 1100px;
+  }
+  .cta-section h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); color: #fff; font-weight: 800; margin-bottom: 16px; }
+  .cta-section p { color: #93c5fd; font-size: 1.08rem; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ==================== BUILD MANAGER ==================== */
+  .bm-marketing-section {
+    padding: 80px 24px; margin: 40px auto; max-width: 1200px;
+    border-radius: 24px; position: relative; overflow: hidden;
+    background: #082f49;
+  }
+  .bm-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      linear-gradient(135deg, rgba(12,74,110,0.92) 0%, rgba(8,47,73,0.94) 50%, rgba(15,23,42,0.95) 100%),
+      url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1800&q=80');
+    background-size: cover; background-position: center;
+  }
+  .bm-marketing-section > * { position: relative; z-index: 1; }
+  .bm-marketing-section .section-label { color: #fbbf24; }
+  .bm-marketing-section .section-label svg { fill: #fbbf24; }
+  .bm-marketing-section .section-title { color: #fff; }
+  .bm-marketing-section .section-subtitle { color: #93c5fd; }
+  .bm-features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 30px 0; }
+  .bm-feature-card {
+    background: rgba(30, 41, 59, 0.85); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden; transition: all 0.2s; backdrop-filter: blur(8px);
+  }
+  .bm-feature-card img { width: 100%; height: 120px; object-fit: cover; }
+  .bm-feature-card-body { padding: 18px; }
+  .bm-feature-card h4 { color: #fff; font-size: 0.98rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .bm-feature-card h4 svg { width: 18px; height: 18px; fill: var(--primary); flex-shrink: 0; }
+  .bm-feature-card p { color: #93c5fd; font-size: 0.85rem; line-height: 1.5; }
+  .bm-feature-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 12px 32px rgba(14, 165, 233, 0.2); }
+  .bm-cta-wrapper { text-align: center; margin-top: 30px; }
+  .bm-cta-button {
+    display: inline-block; background: var(--primary); color: #fff;
+    padding: 16px 40px; border-radius: 12px; font-weight: 700; font-size: 1.05rem;
+    transition: all 0.2s; box-shadow: 0 8px 24px rgba(14, 165, 233, 0.3);
+  }
+  .bm-cta-button:hover { background: var(--primary-dark); transform: translateY(-3px); text-decoration: none; box-shadow: 0 12px 32px rgba(14, 165, 233, 0.5); }
+  .bm-badge-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+  .bm-badge { background: rgba(30, 41, 59, 0.8); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 0.78rem; color: var(--text); }
+
+  /* ==================== TECHNICIAN/DRIVER animated real people ==================== */
+  .tech-section {
+    padding: 88px 24px; max-width: 1200px; margin: 0 auto;
+  }
+  .tech-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .tech-card {
+    position: relative; border-radius: 18px; overflow: hidden;
+    background: var(--bg-card); border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .tech-card:hover { transform: translateY(-6px); border-color: var(--primary); box-shadow: 0 14px 40px rgba(14,165,233,0.25); }
+  .tech-img-wrap { position: relative; height: 200px; overflow: hidden; }
+  .tech-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+  .tech-card:hover .tech-img-wrap img { transform: scale(1.08); }
+  .tech-img-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(15,23,42,0.9) 100%);
+  }
+  .tech-tag {
+    position: absolute; top: 12px; left: 12px; z-index: 2;
+    background: var(--primary); color: #fff;
+    padding: 4px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 700;
+  }
+  .tech-tag.tech { background: var(--accent); }
+  .tech-tag.driver { background: var(--success); }
+  .tech-body { padding: 20px; }
+  .tech-body h3 { color: #fff; font-size: 1.08rem; margin-bottom: 8px; }
+  .tech-body p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 12px; }
+  .tech-people { display: flex; gap: 6px; align-items: center; }
+  .tech-people img {
+    width: 30px; height: 30px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--bg); margin-left: -8px;
+  }
+  .tech-people img:first-child { margin-left: 0; }
+  .tech-people span { font-size: 0.78rem; color: var(--text-muted); margin-left: 6px; }
+  .tech-pulse {
+    position: absolute; bottom: 14px; right: 14px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+    animation: ping 2s infinite;
+  }
+  @keyframes ping {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+    70% { box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+  }
+
+  /* ==================== SOCIAL ==================== */
+  .social-section {
+    padding: 80px 24px; background: linear-gradient(135deg, #0c4a6e, #082f49);
+    border-radius: 24px; margin: 40px auto; max-width: 1100px;
+  }
+  .social-section .section-label { color: #fbbf24; }
+  .social-section .section-label svg { fill: #fbbf24; }
+  .social-section .section-title { color: #fff; }
+  .social-section .section-subtitle { color: #93c5fd; }
+  .social-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 30px; }
+  .social-card {
+    background: rgba(30, 41, 59, 0.7); border: 2px solid var(--border);
+    border-radius: 16px; padding: 30px 20px; text-align: center;
+    transition: all 0.3s; display: block; backdrop-filter: blur(8px);
+  }
+  .social-card:hover { transform: translateY(-6px); text-decoration: none; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4); }
+  .social-card.facebook:hover { border-color: var(--facebook); box-shadow: 0 12px 32px rgba(24, 119, 242, 0.4); }
+  .social-card.instagram:hover { border-color: var(--instagram); box-shadow: 0 12px 32px rgba(228, 64, 95, 0.4); }
+  .social-card.tiktok:hover { border-color: var(--tiktok); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); }
+  .social-card.telegram:hover { border-color: var(--telegram); box-shadow: 0 12px 32px rgba(0, 136, 204, 0.4); }
+  .social-card-icon {
+    width: 56px; height: 56px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px; background: var(--bg-input);
+  }
+  .social-card-icon svg { width: 28px; height: 28px; }
+  .social-card.facebook .social-card-icon svg { fill: var(--facebook); }
+  .social-card.instagram .social-card-icon svg { fill: var(--instagram); }
+  .social-card.tiktok .social-card-icon svg { fill: #fff; }
+  .social-card.telegram .social-card-icon svg { fill: var(--telegram); }
+  .social-card h3 { color: #fff; font-size: 1.1rem; margin-bottom: 6px; font-weight: 700; }
+  .social-card p { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px; }
+  .social-card-cta {
+    display: inline-block; color: var(--primary); font-weight: 700;
+    font-size: 0.82rem; padding: 6px 14px;
+    background: rgba(14, 165, 233, 0.1); border-radius: 20px;
+    border: 1px solid rgba(14, 165, 233, 0.3);
+  }
+  .social-card.facebook .social-card-cta { color: var(--facebook); background: rgba(24, 119, 242, 0.1); border-color: rgba(24, 119, 242, 0.3); }
+  .social-card.instagram .social-card-cta { color: var(--instagram); background: rgba(228, 64, 95, 0.1); border-color: rgba(228, 64, 95, 0.3); }
+  .social-card.tiktok .social-card-cta { color: #fff; background: rgba(0, 0, 0, 0.5); border-color: rgba(255, 255, 255, 0.2); }
+  .social-card.telegram .social-card-cta { color: var(--telegram); background: rgba(0, 136, 204, 0.1); border-color: rgba(0, 136, 204, 0.3); }
+
+  /* ==================== FAQ ==================== */
+  .faq-list { max-width: 800px; margin: 0 auto; }
+  .faq-item {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; margin-bottom: 12px; overflow: hidden; transition: all 0.2s;
+  }
+  .faq-item:hover { border-color: var(--primary); }
+  .faq-question {
+    padding: 20px 24px; font-weight: 600; color: #fff; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; user-select: none;
+  }
+  .faq-question::after { content: '+'; font-size: 1.5rem; color: var(--primary); transition: transform 0.2s; }
+  .faq-item.open .faq-question::after { transform: rotate(45deg); }
+  .faq-answer {
+    padding: 0 24px; max-height: 0; overflow: hidden;
+    transition: all 0.3s; color: var(--text-muted); font-size: 0.92rem;
+  }
+  .faq-item.open .faq-answer { padding: 0 24px 20px; max-height: 300px; }
+
+  /* ==================== FOOTER ==================== */
+  footer { background: #0a0f1a; padding: 60px 24px 24px; border-top: 1px solid var(--border); }
+  .footer-content {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 32px; margin-bottom: 40px;
+  }
+  .footer-brand h3 { color: #fff; font-size: 1.15rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .footer-brand h3 svg { width: 26px; height: 26px; fill: var(--primary); }
+  .footer-brand p { color: var(--text-muted); font-size: 0.86rem; margin-bottom: 16px; }
+  .footer-column h4 { color: #fff; font-size: 0.85rem; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+  .footer-column a { display: block; color: var(--text-muted); font-size: 0.86rem; margin-bottom: 8px; transition: color 0.2s; }
+  .footer-column a:hover { color: var(--primary); text-decoration: none; }
+  .social-link { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 0.86rem; margin-bottom: 10px; transition: all 0.2s; }
+  .social-link:hover { color: var(--primary); text-decoration: none; transform: translateX(4px); }
+  .social-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 6px;
+    background: var(--bg-input); border: 1px solid var(--border); flex-shrink: 0;
+  }
+  .social-icon svg { width: 13px; height: 13px; fill: var(--text-muted); }
+  .social-link.fb:hover .social-icon { background: var(--facebook); border-color: var(--facebook); }
+  .social-link.fb:hover .social-icon svg { fill: #fff; }
+  .social-link.ig:hover .social-icon { background: var(--instagram); border-color: var(--instagram); }
+  .social-link.ig:hover .social-icon svg { fill: #fff; }
+  .social-link.tt:hover .social-icon { background: var(--tiktok); border-color: var(--tiktok); }
+  .social-link.tt:hover .social-icon svg { fill: #fff; }
+  .social-link.tg:hover .social-icon { background: var(--telegram); border-color: var(--telegram); }
+  .social-link.tg:hover .social-icon svg { fill: #fff; }
+  .footer-bottom {
+    max-width: 1100px; margin: 0 auto; padding-top: 24px;
+    border-top: 1px solid var(--border); text-align: center;
+    color: var(--text-muted); font-size: 0.82rem;
+  }
+  .footer-bottom strong { color: var(--primary); }
+
+  /* ==================== WHATSAPP FLOAT ==================== */
+  .whatsapp-float {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--whatsapp); color: #fff;
+    padding: 14px 20px; border-radius: 50px;
+    font-weight: 700; font-size: 0.95rem;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+    z-index: 9999; transition: all 0.3s;
+    animation: whatsappPulse 2s infinite;
+  }
+  .whatsapp-float:hover { background: #128C7E; transform: scale(1.05) translateY(-2px); text-decoration: none; box-shadow: 0 12px 32px rgba(37, 211, 102, 0.6); }
+  .whatsapp-float svg { width: 20px; height: 20px; fill: #fff; }
+  @keyframes whatsappPulse {
+    0%, 100% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4); }
+    50% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.7), 0 0 0 8px rgba(37, 211, 102, 0.1); }
+  }
+
+  /* ==================== ANIMATIONS ==================== */
+  .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  body[dir="rtl"] { direction: rtl; }
+  body[dir="rtl"] .nav-links { flex-direction: row-reverse; }
+  body[dir="rtl"] .hero-content { direction: rtl; }
+  body[dir="rtl"] .footer-content { direction: rtl; }
+  body[dir="rtl"] .pricing-card ul { text-align: right; }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 1100px) {
+    .nav-links { gap: 10px; }
+    .nav-links a { font-size: 0.78rem; }
+    .nav-social { width: 28px; height: 28px; }
+    .nav-social svg { width: 14px; height: 14px; }
+  }
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+    .hero-text .subtitle { margin-left: auto; margin-right: auto; }
+    .hero-badges, .hero-cta, .social-proof { justify-content: center; }
+    .iphone17 { width: 260px; height: 540px; }
+    .footer-content { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column; position: absolute; top: 100%;
+      left: 0; right: 0; background: var(--bg); padding: 24px;
+      border-bottom: 1px solid var(--border); gap: 12px; align-items: stretch;
+    }
+    .nav-toggle { display: block; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 60px 20px; }
+    .footer-content { grid-template-columns: 1fr; }
+    .pricing-card.featured, .pricing-card.featured:hover { transform: none; }
+    .cta-section, .bm-marketing-section, .social-section { padding: 60px 20px; margin: 20px; }
+    .whatsapp-float { bottom: 16px; right: 16px; padding: 12px 16px; font-size: 0.85rem; }
+    .whatsapp-text { display: none; }
+    .iphone17 { width: 240px; height: 500px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== SVG SPRITE ==================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h6v-5h2v5h6v-8h3L12 3z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9V6zm3 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1a5.5 5.5 0 0 0-7.8-7.8l3.5 3.5-2.1 2.1L3.7 4.2a5.5 5.5 0 0 0 7.8 7.8l9.1 9.1a1 1 0 0 0 1.4 0l.7-.7a1 1 0 0 0 0-1.4z"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M20 8h-3V4H3a2 2 0 0 0-2 2v11h2a3 3 0 0 0 6 0h6a3 3 0 0 0 6 0h2v-5l-3-4zM6 19a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm12 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm1-9h-2V8h2l1.5 2H19z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1L12 2z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 18 5a3 3 0 0 0-3-3 3 3 0 0 0-2.6 1.5L12 4l-.4-.5A3 3 0 0 0 9 2a3 3 0 0 0-3 3 3 3 0 0 0 .2 2H4a2 2 0 0 0-2 2v2h9V7H9a1 1 0 1 1 0-2 1 1 0 0 1 .9.6L10.6 7H13l.7-1.4A1 1 0 0 1 15 5a1 1 0 1 1 0 2h-2v4h9V9a2 2 0 0 0-2-2zM2 13v7a2 2 0 0 0 2 2h7v-9H2zm11 0v9h7a2 2 0 0 0 2-2v-7h-9z"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 18h18l1-12-5.5 4L12 3 7.5 10 2 6l1 12zm0 2v2h18v-2H3z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2c-3 2-5 6-5 10 0 1.5.3 3 .8 4.3L5 19l1 2 3-1.7c1 .4 2 .7 3 .7s2-.3 3-.7L18 21l1-2-2.8-2.7c.5-1.3.8-2.8.8-4.3 0-4-2-8-5-10zm0 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 2h10a2 2 0 0 1 2 2v18H2V4a2 2 0 0 1 2-2zm2 4v2h2V6H6zm0 4v2h2v-2H6zm0 4v2h2v-2H6zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm0 4v2h2v-2h-2zm8-6h2a2 2 0 0 1 2 2v12h-4V8z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10-2h2v2h-2v-2zm2 2h2v2h-2v-2zm2-2h2v2h-2v-2zm-4 4h2v2h-2v-2zm2 2h2v2h-2v-2zm2-2h2v2h-2v-2zm-6-4h2v2h-2v-2z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1l-2-2z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 17.9A8 8 0 0 1 4 12c0-.6.1-1.2.2-1.8L9 15v1a2 2 0 0 0 2 2v1.9zm6.9-2.5A2 2 0 0 0 16 16h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.4a8 8 0 0 1 3 8.4c0 .5 0 1-.1 1.4z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.7 0-8 1.3-8 4v3h16v-3c0-2.7-5.3-4-8-4zm8 0c-.3 0-.7 0-1.1.1 1.3 1 2.1 2.3 2.1 3.9v3h7v-3c0-2.7-5.3-4-8-4z"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zM12 0C8.7 0 8.3 0 7 .1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.2 1.4C1.2 2.7.8 3.4.5 4.2.2 5 .1 5.9 0 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.2.3 2.1.6 2.9.3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 2.9.5 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.2-.1 2.1-.3 2.9-.5.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.5-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.2-.3-2.1-.5-2.9-.3-.8-.7-1.5-1.4-2.2C21.3 1.2 20.6.8 19.8.5c-.8-.3-1.7-.5-2.9-.5C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8z"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M19.6 6.7a5 5 0 0 1-3.4-1.3 5 5 0 0 1-1.6-3.2V2h-3.3v13.4a2.7 2.7 0 1 1-1.9-2.6V9.4a6 6 0 1 0 5.2 5.9V8.6a8.3 8.3 0 0 0 5 1.6V6.8h-.1a5 5 0 0 1 0-.1z"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M9.8 15.7l-.4 4.1c.5 0 .8-.2 1.1-.5l2.7-2.6 5.6 4.1c1 .6 1.8.3 2.1-1l3.8-18L24 1.6C24.4.4 23.4-.1 22.4.4L1.6 8.4C.3 8.9.3 9.6 1.4 10l5.4 1.7L19.3 4.6c.6-.4 1.2-.2.7.3L8.2 14.6 9.8 15.7z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.2-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.5-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7.2 3.9z"/></symbol>
+    <!-- Flags -->
+    <symbol id="f-en" viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="3"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></symbol>
+    <symbol id="f-fr" viewBox="0 0 60 30"><rect width="20" height="30" x="0" fill="#0055A4"/><rect width="20" height="30" x="20" fill="#fff"/><rect width="20" height="30" x="40" fill="#EF4135"/></symbol>
+    <symbol id="f-es" viewBox="0 0 60 30"><rect width="60" height="30" fill="#AA151B"/><rect width="60" height="15" y="7.5" fill="#F1BF00"/></symbol>
+    <symbol id="f-de" viewBox="0 0 60 30"><rect width="60" height="10" y="0" fill="#000"/><rect width="60" height="10" y="10" fill="#DD0000"/><rect width="60" height="10" y="20" fill="#FFCE00"/></symbol>
+    <symbol id="f-pt" viewBox="0 0 60 30"><rect width="60" height="30" fill="#006600"/><rect width="24" height="30" x="18" fill="#FF0000"/><circle cx="24" cy="15" r="5" fill="#FFD700" stroke="#fff" stroke-width="1"/></symbol>
+    <symbol id="f-ar" viewBox="0 0 60 30"><rect width="60" height="30" fill="#006C35"/></symbol>
+    <symbol id="f-nl" viewBox="0 0 60 30"><rect width="60" height="10" y="0" fill="#AE1C28"/><rect width="60" height="10" y="10" fill="#fff"/><rect width="60" height="10" y="20" fill="#21468B"/></symbol>
+    <!-- Country flags for strip -->
+    <symbol id="f-cm" viewBox="0 0 60 30"><rect width="20" height="30" x="0" fill="#007A5E"/><rect width="20" height="30" x="20" fill="#CE1126"/><rect width="20" height="30" x="40" fill="#FCD116"/><path d="M30 11l1.5 4.5h4.7l-3.8 2.8 1.5 4.5L30 20l-3.9 2.8 1.5-4.5-3.8-2.8h4.7z" fill="#FCD116"/></symbol>
+    <symbol id="f-us" viewBox="0 0 60 30"><rect width="60" height="30" fill="#fff"/><g fill="#B22234"><rect y="0" width="60" height="2.3"/><rect y="4.6" width="60" height="2.3"/><rect y="9.2" width="60" height="2.3"/><rect y="13.8" width="60" height="2.3"/><rect y="18.4" width="60" height="2.3"/><rect y="23" width="60" height="2.3"/><rect y="27.6" width="60" height="2.4"/></g><rect width="24" height="16" fill="#3C3B6E"/><g fill="#fff"><circle cx="3" cy="3" r="0.9"/><circle cx="9" cy="3" r="0.9"/><circle cx="15" cy="3" r="0.9"/><circle cx="21" cy="3" r="0.9"/><circle cx="6" cy="6" r="0.9"/><circle cx="12" cy="6" r="0.9"/><circle cx="18" cy="6" r="0.9"/><circle cx="3" cy="9" r="0.9"/><circle cx="9" cy="9" r="0.9"/><circle cx="15" cy="9" r="0.9"/><circle cx="21" cy="9" r="0.9"/><circle cx="6" cy="12" r="0.9"/><circle cx="12" cy="12" r="0.9"/><circle cx="18" cy="12" r="0.9"/></g></symbol>
+    <symbol id="f-ng" viewBox="0 0 60 30"><rect width="20" height="30" x="0" fill="#008751"/><rect width="20" height="30" x="20" fill="#fff"/><rect width="20" height="30" x="40" fill="#008751"/></symbol>
+    <symbol id="f-gh" viewBox="0 0 60 30"><rect width="60" height="10" y="0" fill="#CE1126"/><rect width="60" height="10" y="10" fill="#FCD116"/><rect width="60" height="10" y="20" fill="#006B3F"/><path d="M30 11l1 3h3.1l-2.5 1.9.9 3L30 17l-2.5 1.9.9-3-2.5-1.9h3.1z" fill="#000"/></symbol>
+    <symbol id="f-ca" viewBox="0 0 60 30"><rect width="15" height="30" x="0" fill="#FF0000"/><rect width="30" height="30" x="15" fill="#fff"/><rect width="15" height="30" x="45" fill="#FF0000"/><path d="M30 8l1.5 4h3l-2.4 2 1 4L30 16l-3.1 2 1-4-2.4-2h3z" fill="#FF0000"/></symbol>
+  </defs>
+</svg>
+
+<!-- ==================== NAV ==================== -->
+<nav id="mainNav">
+  <div class="nav-logo">
+    <span class="logo-mark"><svg width="18" height="18" fill="#fff"><use href="#i-home"/></svg></span>
+    <div>
+      <span data-i18n="navBrand">I NEED A HOME</span>
+      <small data-i18n="navSubtitle">JE VEUX UNE MAISON</small>
+    </div>
+  </div>
+  <button class="nav-toggle" onclick="toggleNav()">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#features" data-i18n="navFeatures">Features</a>
+    <a href="#how" data-i18n="navHow">How it Works</a>
+    <a href="#build-manager" data-i18n="navBuildManager">Build Manager</a>
+    <a href="#pricing" data-i18n="navPricing">Pricing</a>
+    <a href="#social" data-i18n="navConnect">Connect</a>
+    <a href="#faq" data-i18n="navFaq">FAQ</a>
+    <div class="lang-wrap">
+      <button class="lang-btn" onclick="toggleLangMenu(event)">
+        <svg class="flag" viewBox="0 0 60 30"><use href="#f-en"/></svg>
+        <span id="langLabel">EN</span>
+      </button>
+      <div class="lang-menu" id="langMenu">
+        <button onclick="changeLanguage('en')"><svg class="flag" viewBox="0 0 60 30"><use href="#f-en"/></svg> English</button>
+        <button onclick="changeLanguage('fr')"><svg class="flag" viewBox="0 0 60 30"><use href="#f-fr"/></svg> Français</button>
+        <button onclick="changeLanguage('es')"><svg class="flag" viewBox="0 0 60 30"><use href="#f-es"/></svg> Español</button>
+        <button onclick="changeLanguage('de')"><svg class="flag" viewBox="0 0 60 30"><use href="#f-de"/></svg> Deutsch</button>
+        <button onclick="changeLanguage('pt')"><svg class="flag" viewBox="0 0 60 30"><use href="#f-pt"/></svg> Português</button>
+        <button onclick="changeLanguage('ar')"><svg class="flag" viewBox="0 0 60 30"><use href="#f-ar"/></svg> العربية</button>
+        <button onclick="changeLanguage('nl')"><svg class="flag" viewBox="0 0 60 30"><use href="#f-nl"/></svg> Nederlands</button>
+      </div>
+    </div>
+    <div class="nav-socials">
+      <a href="https://facebook.com/olivierkum.bame" target="_blank" rel="noopener" class="nav-social fb" title="Facebook"><svg><use href="#i-facebook"/></svg></a>
+      <a href="https://www.tiktok.com/@kumbame8" target="_blank" rel="noopener" class="nav-social tt" title="TikTok"><svg><use href="#i-tiktok"/></svg></a>
+      <a href="https://t.me/ak48olivier" target="_blank" rel="noopener" class="nav-social tg" title="Telegram"><svg><use href="#i-telegram"/></svg></a>
+      <a href="https://instagram.com/bameolivier" target="_blank" rel="noopener" class="nav-social ig" title="Instagram"><svg><use href="#i-instagram"/></svg></a>
+    </div>
+    <a href="app.html" class="nav-cta"><svg><use href="#i-rocket"/></svg><span data-i18n="navCta">Try It Free</span></a>
+  </div>
+</nav>
+
+<!-- ==================== HERO with rotating house film ==================== -->
+<section class="hero">
+  <!-- 5 rotating modern houses + furniture with people -->
+  <div class="hero-bg-film" id="heroFilm">
+    <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=80')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=80')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1800&q=80')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1800&q=80')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=80')"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badges">
+        <span class="hero-badge"><span class="dot"></span><span data-i18n="badgeLive">Live in 50 Countries</span></span>
+        <span class="hero-badge"><svg width="13" height="13" fill="#0ea5e9"><use href="#i-globe"/></svg><span data-i18n="badgeLang">10 Languages</span></span>
+        <span class="hero-badge"><svg width="13" height="13" fill="#f59e0b"><use href="#i-card"/></svg><span data-i18n="badgePay">Instant Payments</span></span>
+      </div>
+      <h1>
+        <span data-i18n="heroH1a">Find Your</span>
+        <span class="grad" data-i18n="heroH1b">Perfect Home</span>
+        <span data-i18n="heroH1c">in Africa — Without the Hassle</span>
+      </h1>
+      <p class="subtitle" data-i18n="heroSubtitle">The all-in-one marketplace connecting renters, house owners, technicians, and drivers across 50 countries. Pay securely via Orange Money, MTN MoMo, or Bank.</p>
+
+      <div class="social-proof">
+        <div class="proof-avatars">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=100&q=80" alt="Customer" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Customer" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Customer" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Customer" loading="lazy">
+        </div>
+        <div class="proof-text">
+          <span class="proof-stars">★★★★★</span><br>
+          <strong>5,000+</strong> <span data-i18n="proofUsers">happy users across 50 countries</span>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <a href="app.html" class="btn-primary"><svg><use href="#i-home"/></svg><span data-i18n="heroCta1">Start Exploring</span></a>
+        <a href="#how" class="btn-secondary"><svg><use href="#i-play"/></svg><span data-i18n="heroCta2">See How It Works</span></a>
+      </div>
+    </div>
+
+    <!-- iPhone 17 Pro Max -->
+    <div class="phone-mockup">
+      <div class="iphone17">
+        <div class="iphone17-screen">
+          <div class="dynamic-island"></div>
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="status-icons">
+              <svg viewBox="0 0 24 24"><path d="M2 22h2V14H2v8zm4 0h2V10H6v12zm4 0h2V6h-2v16zm4 0h2V2h-2v20zm4 0h2V0h-2v22z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0-8a6 6 0 0 0-4.2 1.8L9 13a4 4 0 0 1 6 0l1.2-1.2A6 6 0 0 0 12 10zm0-4a10 10 0 0 0-7 2.9L6.2 10.2a8 8 0 0 1 11.6 0L19 8.9A10 10 0 0 0 12 6z"/></svg>
+              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2" stroke="#fff" stroke-width="1.5" fill="none"/><rect x="4" y="9" width="12" height="6" fill="#fff"/><rect x="21" y="10" width="2" height="4" fill="#fff"/></svg>
+            </div>
+          </div>
+          <div class="phone-screen">
+            <div class="phone-header"><h4>I NEED A HOME</h4><small>JE VEUX UNE MAISON</small></div>
+            <div class="phone-listing">
+              <div class="phone-listing-img-wrap">
+                <img class="phone-listing-img" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=400&q=80" alt="Apartment" loading="lazy">
+                <span class="phone-listing-tag"><svg><use href="#i-home"/></svg><span data-i18n="mockHouse">House</span></span>
+              </div>
+              <div class="phone-listing-body">
+                <div class="title" data-i18n="mockHouseTitle">Modern 3-bedroom apartment</div>
+                <div class="meta"><svg><use href="#i-pin"/></svg> Centre · Yaoundé III · Biyem-Assi</div>
+                <div class="price">150,000 FCFA/mo</div>
+              </div>
+            </div>
+            <div class="phone-listing">
+              <div class="phone-listing-img-wrap">
+                <img class="phone-listing-img" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=400&q=80" alt="Technician" loading="lazy">
+                <span class="phone-listing-tag tech"><svg><use href="#i-wrench"/></svg><span data-i18n="mockTech">Technician</span></span>
+              </div>
+              <div class="phone-listing-body">
+                <div class="title" data-i18n="mockTechTitle">Fix leaking kitchen sink</div>
+                <div class="meta"><svg><use href="#i-pin"/></svg> Centre · Yaoundé III</div>
+                <div class="price">25,000 FCFA <span data-i18n="mockBudget">budget</span></div>
+              </div>
+            </div>
+            <div class="phone-listing">
+              <div class="phone-listing-img-wrap">
+                <img class="phone-listing-img" src="https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=400&q=80" alt="Driver" loading="lazy">
+                <span class="phone-listing-tag driver"><svg><use href="#i-truck"/></svg><span data-i18n="mockDriver">Driver</span></span>
+              </div>
+              <div class="phone-listing-body">
+                <div class="title" data-i18n="mockDriverTitle">Move 3-bedroom apartment</div>
+                <div class="meta"><svg><use href="#i-pin"/></svg> Biyem-Assi → Bastos</div>
+                <div class="price">50,000 FCFA <span data-i18n="mockBudget2">budget</span></div>
+              </div>
+            </div>
+            <div class="phone-paid">
+              <div class="phone-paid-icon"><svg><use href="#i-check"/></svg></div>
+              <div class="phone-paid-text">
+                <strong data-i18n="mockPaid">Payment Received</strong>
+                <small data-i18n="mockCommission">Commission 15,000 FCFA → Admin</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STATS ==================== -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-num" data-count="50">0</span><span class="stat-label" data-i18n="statCountries">Countries</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="10">0</span><span class="stat-label" data-i18n="statLanguages">Languages</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="5000" data-suffix="+">0</span><span class="stat-label" data-i18n="statUsers">Active Users</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="98" data-suffix="%">0</span><span class="stat-label" data-i18n="statSatisfaction">Satisfaction</span></div>
+  </div>
+</section>
+
+<!-- ==================== FLAGS STRIP (Cameroon → USA → rest) ==================== -->
+<div style="padding: 0 24px;">
+  <div class="flags-strip">
+    <span class="flag-pill"><svg class="flag" viewBox="0 0 60 30"><use href="#f-cm"/></svg> Cameroon</span>
+    <span class="flag-pill"><svg class="flag" viewBox="0 0 60 30"><use href="#f-us"/></svg> USA</span>
+    <span class="flag-pill"><svg class="flag" viewBox="0 0 60 30"><use href="#f-fr"/></svg> France</span>
+    <span class="flag-pill"><svg class="flag" viewBox="0 0 60 30"><use href="#f-de"/></svg> Germany</span>
+    <span class="flag-pill"><svg class="flag" viewBox="0 0 60 30"><use href="#f-ng"/></svg> Nigeria</span>
+    <span class="flag-pill"><svg class="flag" viewBox="0 0 60 30"><use href="#f-gh"/></svg> Ghana</span>
+    <span class="flag-pill"><svg class="flag" viewBox="0 0 60 30"><use href="#f-ca"/></svg> Canada</span>
+  </div>
+</div>
+
+<!-- ==================== FEATURES (real house + furniture bg) ==================== -->
+<div class="features-bg-wrap" id="features">
+  <div class="features-bg"></div>
+  <section class="fade-in">
+    <div class="section-label"><svg><use href="#i-star"/></svg><span data-i18n="featuresLabel">Features</span></div>
+    <h2 class="section-title" data-i18n="featuresTitle">Everything You Need to Find & Move Into Your Home</h2>
+    <p class="section-subtitle" data-i18n="featuresSubtitle">From browsing houses to hiring movers — every step is built into one seamless platform.</p>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon"><svg><use href="#i-home"/></svg></div><h3 data-i18n="feat1Title">Browse Houses by Region</h3><p data-i18n="feat1Desc">Search 50 countries with detailed regions, sub-regions, and streets.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg><use href="#i-lock"/></svg></div><h3 data-i18n="feat2Title">Safe Information Unlock</h3><p data-i18n="feat2Desc">Photos and descriptions are always visible. Pay 350 FCFA only when you want to see the owner's contact.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg><use href="#i-card"/></svg></div><h3 data-i18n="feat3Title">Orange Money, MTN, Bank</h3><p data-i18n="feat3Desc">Pay how you prefer — mobile money or international bank transfer.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg><use href="#i-wrench"/></svg></div><h3 data-i18n="feat4Title">Hire Technicians</h3><p data-i18n="feat4Desc">Plumbers, electricians, painters, carpenters — post a job and get contacted.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg><use href="#i-truck"/></svg></div><h3 data-i18n="feat5Title">Book Drivers & Movers</h3><p data-i18n="feat5Desc">From small cars to large trucks. Post your move and book with GPS-verified drivers.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg><use href="#i-chat"/></svg></div><h3 data-i18n="feat6Title">Real-Time Chat</h3><p data-i18n="feat6Desc">Message owners and service providers directly.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg><use href="#i-star"/></svg></div><h3 data-i18n="feat7Title">Favorites & Ratings</h3><p data-i18n="feat7Desc">Save houses to your favorites. Leave 5-star reviews.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg><use href="#i-gift"/></svg></div><h3 data-i18n="feat8Title">Referral Program</h3><p data-i18n="feat8Desc">Invite friends and earn 500 FCFA per referral.</p></div>
+      <div class="feature-card"><div class="feature-icon"><svg><use href="#i-crown"/></svg></div><h3 data-i18n="feat9Title">Admin Dashboard</h3><p data-i18n="feat9Desc">Full control over users, houses, transactions, and bookings.</p></div>
+    </div>
+
+    <!-- 3 animated "hum" real feature cards -->
+    <div class="hum-cards">
+      <div class="hum-card">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=600&q=80" alt="Modern living room" loading="lazy">
+        <div class="hum-card-body"><h3>🏠 Verified Listings</h3><p>Every house is photo-checked and location-verified before it goes live.</p></div>
+      </div>
+      <div class="hum-card">
+        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=600&q=80" alt="People meeting" loading="lazy">
+        <div class="hum-card-body"><h3>🤝 Trusted People</h3><p>Owners, technicians, and drivers are rated by real users after every job.</p></div>
+      </div>
+      <div class="hum-card">
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80" alt="Secure payment" loading="lazy">
+        <div class="hum-card-body"><h3>🔒 Secure Payments</h3><p>Orange Money, MTN MoMo, and bank transfers — every transaction receipted.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== HOW IT WORKS (each box has real image) ==================== -->
+<section id="how" class="fade-in">
+  <div class="section-label"><svg><use href="#i-play"/></svg><span data-i18n="howLabel">How it Works</span></div>
+  <h2 class="section-title" data-i18n="howTitle">Your Home in 4 Simple Steps</h2>
+  <p class="section-subtitle" data-i18n="howSubtitle">From registration to move-in — the whole process takes minutes.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-img-wrap">
+        <img class="step-img" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=600&q=80" alt="Create account" loading="lazy">
+      </div>
+      <div class="step-body">
+        <h3 data-i18n="step1Title">Create Your Account</h3>
+        <p data-i18n="step1Desc">Register with your Gmail address and phone. Verify with a 5-digit OTP sent to your inbox. Takes 30 seconds.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-img-wrap">
+        <img class="step-img" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80" alt="Search houses" loading="lazy">
+      </div>
+      <div class="step-body">
+        <h3 data-i18n="step2Title">Search & Browse</h3>
+        <p data-i18n="step2Desc">Pick your country, region, and street. Browse houses, technicians, and drivers with photos and prices.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-img-wrap">
+        <img class="step-img" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80" alt="Unlock and chat" loading="lazy">
+      </div>
+      <div class="step-body">
+        <h3 data-i18n="step3Title">Unlock & Chat</h3>
+        <p data-i18n="step3Desc">Pay 350 FCFA to unlock the owner's contact and activate chat. Discuss details directly in the app.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-img-wrap">
+        <img class="step-img" src="https://images.unsplash.com/photo-1560448204-61dc36dc98c8?auto=format&fit=crop&w=600&q=80" alt="Pay and move in" loading="lazy">
+      </div>
+      <div class="step-body">
+        <h3 data-i18n="step4Title">Pay & Move In</h3>
+        <p data-i18n="step4Desc">Pay rent securely via Orange Money, MTN, or bank. Get an instant receipt. Move into your new home!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TECHNICIAN & DRIVER (animated real people) ==================== -->
+<section class="tech-section fade-in">
+  <div class="section-label"><svg><use href="#i-wrench"/></svg><span data-i18n="techLabel">Services</span></div>
+  <h2 class="section-title" data-i18n="techTitle">Hire Verified Technicians & Drivers</h2>
+  <p class="section-subtitle" data-i18n="techSubtitle">Real people, real ratings, real jobs — ready to help you.</p>
+  <div class="tech-cards">
+    <div class="tech-card">
+      <div class="tech-img-wrap">
+        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80" alt="Plumber at work" loading="lazy">
+        <span class="tech-tag tech">🔧 Technician</span>
+        <span class="tech-pulse"></span>
+      </div>
+      <div class="tech-body">
+        <h3>Plumbing & Electrical</h3>
+        <p>Post a job, get contacted in minutes. Verified professionals near you.</p>
+        <div class="tech-people">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" alt="Technician" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=80&q=80" alt="Technician" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80" alt="Technician" loading="lazy">
+          <span>+240 available</span>
+        </div>
+      </div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-img-wrap">
+        <img src="https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=600&q=80" alt="Moving truck" loading="lazy">
+        <span class="tech-tag driver">🚚 Driver</span>
+        <span class="tech-pulse"></span>
+      </div>
+      <div class="tech-body">
+        <h3>Moving & Delivery</h3>
+        <p>From small cars to large trucks. GPS-verified drivers for every move.</p>
+        <div class="tech-people">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" alt="Driver" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" alt="Driver" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=80&q=80" alt="Driver" loading="lazy">
+          <span>+180 available</span>
+        </div>
+      </div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-img-wrap">
+        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80" alt="Painter at work" loading="lazy">
+        <span class="tech-tag tech">🎨 Painter</span>
+        <span class="tech-pulse"></span>
+      </div>
+      <div class="tech-body">
+        <h3>Painting & Renovation</h3>
+        <p>Give your new home a fresh look. Painters, carpenters, and more.</p>
+        <div class="tech-people">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80" alt="Painter" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" alt="Painter" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" alt="Painter" loading="lazy">
+          <span>+120 available</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BUILD MANAGER (real house + 2 people agreement bg) ==================== -->
+<section id="build-manager" class="bm-marketing-section fade-in">
+  <div class="bm-bg"></div>
+  <div class="section-label"><svg><use href="#i-building"/></svg><span data-i18n="bmLabel">Companion App</span></div>
+  <h2 class="section-title" data-i18n="bmTitle">BUILD MANAGER — Tenant & Property Management</h2>
+  <p class="section-subtitle" data-i18n="bmSubtitle">Once you've found your house on I NEED A HOME, use BUILD MANAGER to manage contracts, payments, and tenants — all in one place.</p>
+  <div class="bm-features-grid">
+    <div class="bm-feature-card">
+      <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=500&q=80" alt="Digital contract" loading="lazy">
+      <div class="bm-feature-card-body"><h4><svg><use href="#i-doc"/></svg><span data-i18n="bmFeat1Title">Digital Contracts</span></h4><p data-i18n="bmFeat1Desc">Create professional tenant contracts with automatic date calculations, rent totals, and utility billing.</p></div>
+    </div>
+    <div class="bm-feature-card">
+      <img src="https://images.unsplash.com/photo-1595079676339-1534801ad6cf?auto=format&fit=crop&w=500&q=80" alt="QR code receipt" loading="lazy">
+      <div class="bm-feature-card-body"><h4><svg><use href="#i-qr"/></svg><span data-i18n="bmFeat2Title">QR Code Receipts</span></h4><p data-i18n="bmFeat2Desc">Every contract generates a scannable QR code with all details — tenant, owner, room, payment terms.</p></div>
+    </div>
+    <div class="bm-feature-card">
+      <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=500&q=80" alt="Smart notifications" loading="lazy">
+      <div class="bm-feature-card-body"><h4><svg><use href="#i-bell"/></svg><span data-i18n="bmFeat3Title">Smart Notifications</span></h4><p data-i18n="bmFeat3Desc">5-day advance reminders for rent payments. Overdue alerts in red. Automatic status updates.</p></div>
+    </div>
+    <div class="bm-feature-card">
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=500&q=80" alt="Mobile money" loading="lazy">
+      <div class="bm-feature-card-body"><h4><svg><use href="#i-card"/></svg><span data-i18n="bmFeat4Title">Mobile Money</span></h4><p data-i18n="bmFeat4Desc">Pay via MTN (*126#) or Orange (#150#) with instant receipts. Bank transfers with 350 FCFA commission.</p></div>
+    </div>
+    <div class="bm-feature-card">
+      <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=500&q=80" alt="Languages" loading="lazy">
+      <div class="bm-feature-card-body"><h4><svg><use href="#i-globe"/></svg><span data-i18n="bmFeat5Title">5 Languages</span></h4><p data-i18n="bmFeat5Desc">English, French, Spanish, Dutch, Arabic — full interface translation with RTL support.</p></div>
+    </div>
+    <div class="bm-feature-card">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80" alt="Group chats" loading="lazy">
+      <div class="bm-feature-card-body"><h4><svg><use href="#i-users"/></svg><span data-i18n="bmFeat6Title">Group Chats</span></h4><p data-i18n="bmFeat6Desc">Owners create group chats to communicate with all tenants. Private chats between owner and tenant.</p></div>
+    </div>
+  </div>
+  <div class="bm-badge-row">
+    <span class="bm-badge" data-i18n="bmBadge1">QR on every receipt</span>
+    <span class="bm-badge" data-i18n="bmBadge2">5-day alerts</span>
+    <span class="bm-badge" data-i18n="bmBadge3">MTN · Orange · Bank</span>
+    <span class="bm-badge" data-i18n="bmBadge4">5 languages</span>
+    <span class="bm-badge" data-i18n="bmBadge5">Group chats</span>
+    <span class="bm-badge" data-i18n="bmBadge6">Manager invites</span>
+  </div>
+  <div class="bm-cta-wrapper">
+    <a href="build-manager.html" class="bm-cta-button" data-i18n="bmCta">Open BUILD MANAGER</a>
+  </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section class="fade-in">
+  <div class="section-label"><svg><use href="#i-users"/></svg><span data-i18n="testLabel">Testimonials</span></div>
+  <h2 class="section-title" data-i18n="testTitle">Loved by Users Across Africa & Europe</h2>
+  <p class="section-subtitle" data-i18n="testSubtitle">Real stories from real people who found their home on our platform.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-quote" data-i18n="test1Quote">"I found a beautiful 3-bedroom apartment in Yaoundé in just 2 days. The payment via Orange Money was instant and the receipt was sent to my email. Highly recommended!"</p>
+      <div class="testimonial-author">
+        <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=120&q=80" alt="Marie D." loading="lazy">
+        <div class="testimonial-info"><strong>Marie D.</strong><small data-i18n="test1Loc">Yaoundé, Cameroon</small></div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-quote" data-i18n="test2Quote">"As a house owner, I posted my apartment for free and got 15 inquiries in the first week. The 10% commission is very reasonable."</p>
+      <div class="testimonial-author">
+        <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="John O." loading="lazy">
+        <div class="testimonial-info"><strong>John O.</strong><small data-i18n="test2Loc">Douala, Cameroon</small></div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-quote" data-i18n="test3Quote">"I needed a plumber urgently. Posted a request, got 3 responses in 1 hour, and had the sink fixed by the evening. Amazing service!"</p>
+      <div class="testimonial-author">
+        <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="Paul A." loading="lazy">
+        <div class="testimonial-info"><strong>Paul A.</strong><small data-i18n="test3Loc">Bafoussam, Cameroon</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRICING (free with happy people + discount %) ==================== -->
+<section id="pricing" class="fade-in">
+  <div class="section-label"><svg><use href="#i-card"/></svg><span data-i18n="pricingLabel">Pricing</span></div>
+  <h2 class="section-title" data-i18n="pricingTitle">Simple, Transparent Pricing</h2>
+  <p class="section-subtitle" data-i18n="pricingSubtitle">Free to join. Pay only when you unlock a service. All prices in FCFA.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <span class="discount-sticker">100% FREE</span>
+      <img class="pricing-img" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80" alt="Happy people enjoying free browsing" loading="lazy">
+      <div class="pricing-body">
+        <h3 data-i18n="price1Title">House Searcher</h3>
+        <div class="price" data-i18n="price1Cost">Free</div>
+        <div class="price-desc" data-i18n="price1Desc">Browse & explore</div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="price1Feat1">Unlimited browsing</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="price1Feat2">15 free image views</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="price1Feat3">Search by region & street</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="price1Feat4">Save favorites</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="price1Feat5">350 FCFA per unlock</span></li>
+        </ul>
+        <a href="app.html" class="btn-primary" style="width:100%;justify-content:center;" data-i18n="price1Cta">Get Started</a>
+      </div>
+    </div>
+    <div class="pricing-card featured">
+      <span class="popular-badge" data-i18n="pricePopular">POPULAR</span>
+      <span class="discount-sticker">-50% LAUNCH</span>
+      <img class="pricing-img" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=80" alt="Owner signing" loading="lazy">
+      <div class="pricing-body">
+        <h3 data-i18n="price2Title">House Owner</h3>
+        <div class="price">10%<small data-i18n="price2PerTxn">/txn</small></div>
+        <div class="price-desc" data-i18n="price2Desc">Only when you get paid</div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="price2Feat1">Post houses for free</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="price2Feat2">100 free photos</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="price2Feat3">GPS map location</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="price2Feat4">Direct chat with renters</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="price2Feat5">Automatic payouts</span></li>
+        </ul>
+        <a href="app.html" class="btn-primary" style="width:100%;justify-content:center;" data-i18n="price2Cta">Post Your House</a>
+      </div>
+    </div>
+    <div class="pricing-card">
+      <span class="discount-sticker">-20% TODAY</span>
+      <img class="pricing-img" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80" alt="Technician working" loading="lazy">
+      <div class="pricing-body">
+        <h3 data-i18n="price3Title">Technician / Driver</h3>
+        <div class="price">800<small data-i18n="price3Unit">FCFA</small></div>
+        <div class="price-desc" data-i18n="price3Desc">Per verified meeting</div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="price3Feat1">Browse open jobs</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="price3Feat2">10 free meetings</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="price3Feat3">Direct contact reveal</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="price3Feat4">Chat with clients</span></li>
+          <li><svg><use href="#i-check"/></svg><span data-i18n="price3Feat5">Build your reputation</span></li>
+        </ul>
+        <a href="app.html" class="btn-secondary" style="width:100%;justify-content:center;" data-i18n="price3Cta">Start Earning</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA (vibrating Start Now) ==================== -->
+<div class="cta-section fade-in">
+  <h2 data-i18n="ctaTitle">Ready to Find Your Home?</h2>
+  <p data-i18n="ctaDesc">Join thousands of users finding their perfect place across 50 countries. No signup fee. No hidden costs.</p>
+  <div class="cta-buttons">
+    <a href="app.html" class="btn-primary btn-vibrate"><svg><use href="#i-home"/></svg><span data-i18n="ctaPrimary">Start Now — It's Free</span></a>
+    <a href="#faq" class="btn-secondary"><svg><use href="#i-chat"/></svg><span data-i18n="ctaSecondary">Read FAQ</span></a>
+  </div>
+</div>
+
+<!-- ==================== SOCIAL ==================== -->
+<section id="social" class="social-section fade-in">
+  <div class="section-label"><svg><use href="#i-chat"/></svg><span data-i18n="socialLabel">Get in Touch</span></div>
+  <h2 class="section-title" data-i18n="socialTitle">Connect With Us</h2>
+  <p class="section-subtitle" data-i18n="socialSubtitle">Follow us on social media for updates, tips, and new features</p>
+  <div class="social-cards">
+    <a href="https://facebook.com/olivierkum.bame" target="_blank" rel="noopener" class="social-card facebook">
+      <div class="social-card-icon"><svg><use href="#i-facebook"/></svg></div>
+      <h3>Facebook</h3><p data-i18n="socialFacebookDesc">Like our page for updates</p>
+      <span class="social-card-cta">@olivierkum.bame</span>
+    </a>
+    <a href="https://www.tiktok.com/@kumbame8" target="_blank" rel="noopener" class="social-card tiktok">
+      <div class="social-card-icon"><svg><use href="#i-tiktok"/></svg></div>
+      <h3>TikTok</h3><p data-i18n="socialTiktokDesc">Watch short videos & tips</p>
+      <span class="social-card-cta">@kumbame8</span>
+    </a>
+    <a href="https://t.me/ak48olivier" target="_blank" rel="noopener" class="social-card telegram">
+      <div class="social-card-icon"><svg><use href="#i-telegram"/></svg></div>
+      <h3>Telegram</h3><p data-i18n="socialTelegramDesc">Join our channel</p>
+      <span class="social-card-cta">@ak48olivier</span>
+    </a>
+    <a href="https://instagram.com/bameolivier" target="_blank" rel="noopener" class="social-card instagram">
+      <div class="social-card-icon"><svg><use href="#i-instagram"/></svg></div>
+      <h3>Instagram</h3><p data-i18n="socialInstagramDesc">Follow for daily posts</p>
+      <span class="social-card-cta">@bameolivier</span>
+    </a>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section id="faq" class="fade-in">
+  <div class="section-label"><svg><use href="#i-chat"/></svg><span data-i18n="faqLabel">FAQ</span></div>
+  <h2 class="section-title" data-i18n="faqTitle">Frequently Asked Questions</h2>
+  <p class="section-subtitle" data-i18n="faqSubtitle">Everything you need to know before you start.</p>
+  <div class="faq-list">
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question" data-i18n="faq1Q">Is it free to use the platform?</div><div class="faq-answer" data-i18n="faq1A">Yes! Registration and browsing are 100% free. You only pay when you choose to unlock a service.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question" data-i18n="faq2Q">How do payments work?</div><div class="faq-answer" data-i18n="faq2A">We accept Orange Money, MTN Mobile Money, and Bank Transfers. The administrator receives 10% commission.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question" data-i18n="faq3Q">Is my personal information safe?</div><div class="faq-answer" data-i18n="faq3A">Yes. Your phone number is hidden until a payment is made. All transactions are logged with receipts.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question" data-i18n="faq4Q">Which countries are supported?</div><div class="faq-answer" data-i18n="faq4A">We support 50 countries across Africa, Europe, and Asia. The platform is available in 10 languages.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question" data-i18n="faq5Q">How do I contact the administrator?</div><div class="faq-answer" data-i18n="faq5A">You can chat with the administrator directly from the platform, or email us. We respond within 24 hours.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question" data-i18n="faq6Q">Can I post my house for free?</div><div class="faq-answer" data-i18n="faq6A">Yes! House owners can post unlimited listings for free. You get 100 free photos per property.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question" data-i18n="faq7Q">What is the referral program?</div><div class="faq-answer" data-i18n="faq7A">Invite friends and earn 500 FCFA per successful referral. Both you and your friend get 15 extra free views.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question" data-i18n="faq8Q">How do I report a problem?</div><div class="faq-answer" data-i18n="faq8A">Use the in-app chat to message the administrator directly. All reports are reviewed within 24 hours.</div></div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3><svg><use href="#i-home"/></svg> <span data-i18n="footerBrand">I NEED A HOME</span></h3>
+      <p data-i18n="footerDesc">Africa's premier housing and services marketplace. Built with love in Cameroon by BAME OLIVIER K.</p>
+      <p style="font-size:0.8rem;color:var(--text-muted);">
+        <strong data-i18n="footerAuthor">Author:</strong> BAME OLIVIER K.<br>
+        <strong data-i18n="footerVersion">Version:</strong> 6.0<br>
+        <strong data-i18n="footerCopyright">© 2025</strong> — <span data-i18n="footerRights">All rights reserved</span>
+      </p>
+    </div>
+    <div class="footer-column">
+      <h4 data-i18n="footerProduct">Product</h4>
+      <a href="app.html" data-i18n="footerLaunch">Launch App</a>
+      <a href="build-manager.html" data-i18n="footerBuildManager">Build Manager</a>
+      <a href="#features" data-i18n="footerFeatures">Features</a>
+      <a href="#pricing" data-i18n="footerPricing">Pricing</a>
+    </div>
+    <div class="footer-column">
+      <h4 data-i18n="footerSupport">Support</h4>
+      <a href="#faq" data-i18n="footerFaq">FAQ</a>
+      <a href="mailto:kumcmr@gmail.com" data-i18n="footerEmail">Email Us</a>
+      <a href="tel:+237697310223">+237 697 310 223</a>
+      <a href="tel:+237677200149">+237 677 200 149</a>
+    </div>
+    <div class="footer-column">
+      <h4 data-i18n="footerSocial">Social</h4>
+      <a href="https://facebook.com/olivierkum.bame" target="_blank" rel="noopener" class="social-link fb"><span class="social-icon"><svg><use href="#i-facebook"/></svg></span>Facebook</a>
+      <a href="https://www.tiktok.com/@kumbame8" target="_blank" rel="noopener" class="social-link tt"><span class="social-icon"><svg><use href="#i-tiktok"/></svg></span>TikTok</a>
+      <a href="https://t.me/ak48olivier" target="_blank" rel="noopener" class="social-link tg"><span class="social-icon"><svg><use href="#i-telegram"/></svg></span>Telegram</a>
+      <a href="https://instagram.com/bameolivier" target="_blank" rel="noopener" class="social-link ig"><span class="social-icon"><svg><use href="#i-instagram"/></svg></span>Instagram</a>
+    </div>
+    <div class="footer-column">
+      <h4 data-i18n="footerLegal">Legal</h4>
+      <a href="#terms" data-i18n="footerTerms">Terms of Service</a>
+      <a href="#privacy" data-i18n="footerPrivacy">Privacy Policy</a>
+      <a href="#cookies" data-i18n="footerCookies">Cookie Policy</a>
+      <a href="#contact" data-i18n="footerContact">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <strong>BAME OLIVIER K.</strong> — I NEED A HOME / JE VEUX UNE MAISON v6.0</p>
+    <p style="margin-top:8px;" data-i18n="footerMade">Made with 💙 in Cameroon · Serving 50 countries · 10 languages</p>
+  </div>
+</footer>
+
+<!-- ==================== FLOATING WHATSAPP ==================== -->
+<a href="https://wa.me/237697310223?text=Hello%20I%20need%20help%20with%20I%20NEED%20A%20HOME"
+   target="_blank" rel="noopener" class="whatsapp-float" title="Chat on WhatsApp">
+  <svg><use href="#i-whatsapp"/></svg>
+  <span class="whatsapp-text">WhatsApp</span>
+</a>
+
+<script>
+/* ============================================================
+   FULL TRANSLATIONS — 7 languages (EN, FR, ES, DE, PT, AR, NL)
+   ============================================================ */
+const TRANSLATIONS = {
+  en: {
+    navBrand:'I NEED A HOME', navSubtitle:'JE VEUX UNE MAISON',
+    navFeatures:'Features', navHow:'How it Works', navBuildManager:'Build Manager',
+    navPricing:'Pricing', navConnect:'Connect', navFaq:'FAQ', navCta:'Try It Free',
+    badgeLive:'Live in 50 Countries', badgeLang:'10 Languages', badgePay:'Instant Payments',
+    heroH1a:'Find Your', heroH1b:'Perfect Home', heroH1c:'in Africa — Without the Hassle',
+    heroSubtitle:'The all-in-one marketplace connecting renters, house owners, technicians, and drivers across 50 countries. Pay securely via Orange Money, MTN MoMo, or Bank. Every transaction protected.',
+    proofUsers:'happy users across 50 countries',
+    heroCta1:'Start Exploring', heroCta2:'See How It Works',
+    mockHouse:'House', mockHouseTitle:'Modern 3-bedroom apartment',
+    mockTech:'Technician', mockTechTitle:'Fix leaking kitchen sink',
+    mockDriver:'Driver', mockDriverTitle:'Move 3-bedroom apartment',
+    mockBudget:'budget', mockBudget2:'budget',
+    mockPaid:'Payment Received', mockCommission:'Commission 15,000 FCFA → Admin',
+    statCountries:'Countries', statLanguages:'Languages', statUsers:'Active Users', statSatisfaction:'Satisfaction',
+    featuresLabel:'Features', featuresTitle:'Everything You Need to Find & Move Into Your Home',
+    featuresSubtitle:'From browsing houses to hiring movers — every step is built into one seamless platform.',
+    feat1Title:'Browse Houses by Region', feat1Desc:'Search 50 countries with detailed regions, sub-regions, and streets. Interactive maps show exact locations.',
+    feat2Title:'Safe Information Unlock', feat2Desc:'Photos and descriptions are always visible. Pay 350 FCFA only when you want to see the owner\'s contact and chat.',
+    feat3Title:'Orange Money, MTN, Bank', feat3Desc:'Pay how you prefer — mobile money or international bank transfer. Automatic receipts sent instantly.',
+    feat4Title:'Hire Technicians', feat4Desc:'Plumbers, electricians, painters, carpenters — post a job and get contacted by verified professionals.',
+    feat5Title:'Book Drivers & Movers', feat5Desc:'From small cars to large trucks. Post your move, get quotes, and book with GPS-verified drivers.',
+    feat6Title:'Real-Time Chat', feat6Desc:'Message owners and service providers directly. Send photos, voice messages, and coordinate everything in-app.',
+    feat7Title:'Favorites & Ratings', feat7Desc:'Save houses to your favorites. Leave 5-star reviews for owners, technicians, and drivers.',
+    feat8Title:'Referral Program', feat8Desc:'Invite friends and earn 500 FCFA per referral. Plus 15 free views added to your account.',
+    feat9Title:'Admin Dashboard', feat9Desc:'Full control over users, houses, transactions, and bookings. Hide content, block users, track revenue.',
+    howLabel:'How it Works', howTitle:'Your Home in 4 Simple Steps',
+    howSubtitle:'From registration to move-in — the whole process takes minutes.',
+    step1Title:'Create Your Account', step1Desc:'Register with your Gmail address and phone. Verify with a 5-digit OTP sent to your inbox. Takes 30 seconds.',
+    step2Title:'Search & Browse', step2Desc:'Pick your country, region, and street. Browse houses, technicians, and drivers with photos and prices.',
+    step3Title:'Unlock & Chat', step3Desc:'Pay 350 FCFA to unlock the owner\'s contact and activate chat. Discuss details directly in the app.',
+    step4Title:'Pay & Move In', step4Desc:'Pay rent securely via Orange Money, MTN, or bank. Get an instant receipt. Move into your new home!',
+    techLabel:'Services', techTitle:'Hire Verified Technicians & Drivers',
+    techSubtitle:'Real people, real ratings, real jobs — ready to help you.',
+    bmLabel:'Companion App', bmTitle:'BUILD MANAGER — Tenant & Property Management',
+    bmSubtitle:'Once you\'ve found your house on I NEED A HOME, use BUILD MANAGER to manage contracts, payments, and tenants — all in one place.',
+    bmFeat1Title:'Digital Contracts', bmFeat1Desc:'Create professional tenant contracts with automatic date calculations, rent totals, and utility billing.',
+    bmFeat2Title:'QR Code Receipts', bmFeat2Desc:'Every contract generates a scannable QR code with all details — tenant, owner, room, payment terms.',
+    bmFeat3Title:'Smart Notifications', bmFeat3Desc:'5-day advance reminders for rent payments. Overdue alerts in red. Automatic status updates.',
+    bmFeat4Title:'Mobile Money', bmFeat4Desc:'Pay via MTN (*126#) or Orange (#150#) with instant receipts. Bank transfers with 350 FCFA commission.',
+    bmFeat5Title:'5 Languages', bmFeat5Desc:'English, French, Spanish, Dutch, Arabic — full interface translation with RTL support.',
+    bmFeat6Title:'Group Chats', bmFeat6Desc:'Owners create group chats to communicate with all tenants. Private chats between owner and tenant.',
+    bmBadge1:'QR on every receipt', bmBadge2:'5-day alerts', bmBadge3:'MTN · Orange · Bank',
+    bmBadge4:'5 languages', bmBadge5:'Group chats', bmBadge6:'Manager invites',
+    bmCta:'Open BUILD MANAGER',
+    testLabel:'Testimonials', testTitle:'Loved by Users Across Africa & Europe',
+    testSubtitle:'Real stories from real people who found their home on our platform.',
+    test1Quote:'"I found a beautiful 3-bedroom apartment in Yaoundé in just 2 days. The payment via Orange Money was instant and the receipt was sent to my email. Highly recommended!"', test1Loc:'Yaoundé, Cameroon',
+    test2Quote:'"As a house owner, I posted my apartment for free and got 15 inquiries in the first week. The 10% commission is very reasonable."', test2Loc:'Douala, Cameroon',
+    test3Quote:'"I needed a plumber urgently. Posted a request, got 3 responses in 1 hour, and had the sink fixed by the evening. Amazing service!"', test3Loc:'Bafoussam, Cameroon',
+    pricingLabel:'Pricing', pricingTitle:'Simple, Transparent Pricing',
+    pricingSubtitle:'Free to join. Pay only when you unlock a service. All prices in FCFA.',
+    pricePopular:'POPULAR',
+    price1Title:'House Searcher', price1Cost:'Free', price1Desc:'Browse & explore',
+    price1Feat1:'Unlimited browsing', price1Feat2:'15 free image views', price1Feat3:'Search by region & street', price1Feat4:'Save favorites', price1Feat5:'350 FCFA per unlock', price1Cta:'Get Started',
+    price2Title:'House Owner', price2PerTxn:'/txn', price2Desc:'Only when you get paid',
+    price2Feat1:'Post houses for free', price2Feat2:'100 free photos', price2Feat3:'GPS map location', price2Feat4:'Direct chat with renters', price2Feat5:'Automatic payouts', price2Cta:'Post Your House',
+    price3Title:'Technician / Driver', price3Unit:'FCFA', price3Desc:'Per verified meeting',
+    price3Feat1:'Browse open jobs', price3Feat2:'10 free meetings', price3Feat3:'Direct contact reveal', price3Feat4:'Chat with clients', price3Feat5:'Build your reputation', price3Cta:'Start Earning',
+    ctaTitle:'Ready to Find Your Home?', ctaDesc:'Join thousands of users finding their perfect place across 50 countries. No signup fee. No hidden costs.',
+    ctaPrimary:'Start Now — It\'s Free', ctaSecondary:'Read FAQ',
+    socialLabel:'Get in Touch', socialTitle:'Connect With Us',
+    socialSubtitle:'Follow us on social media for updates, tips, and new features',
+    socialFacebookDesc:'Like our page for updates', socialTiktokDesc:'Watch short videos & tips',
+    socialTelegramDesc:'Join our channel', socialInstagramDesc:'Follow for daily posts',
+    faqLabel:'FAQ', faqTitle:'Frequently Asked Questions', faqSubtitle:'Everything you need to know before you start.',
+    faq1Q:'Is it free to use the platform?', faq1A:'Yes! Registration and browsing are 100% free. You only pay when you choose to unlock a service — like paying 350 FCFA to see an owner\'s contact or 800 FCFA for a technician meeting.',
+    faq2Q:'How do payments work?', faq2A:'We accept Orange Money, MTN Mobile Money, and Bank Transfers. All payments are processed securely. The administrator receives 10% commission, and the rest goes to the service provider. Every payment generates an instant receipt.',
+    faq3Q:'Is my personal information safe?', faq3A:'Yes. Your phone number is hidden until a payment is made. All transactions are logged with receipts. Our authentication uses OTP codes that expire in 25 minutes.',
+    faq4Q:'Which countries are supported?', faq4A:'We currently support 50 countries across Africa, Europe, and Asia — including Cameroon, Nigeria, Ghana, France, USA, China, and more. The platform is available in 10 languages.',
+    faq5Q:'How do I contact the administrator?', faq5A:'You can chat with the administrator directly from the platform. Look for the blue bird button on the admin profile bar, or email us at the contact below. We respond within 24 hours.',
+    faq6Q:'Can I post my house for free?', faq6A:'Yes! House owners can post unlimited listings for free. You get 100 free photos per property. Only when a renter pays rent do we charge a 10% commission — no upfront costs.',
+    faq7Q:'What is the referral program?', faq7A:'Invite friends and earn 500 FCFA per successful referral. Both you and your friend get 15 extra free views.',
+    faq8Q:'How do I report a problem?', faq8A:'Use the in-app chat to message the administrator directly. Or email us at the address in the footer. All reports are reviewed within 24 hours.',
+    footerBrand:'I NEED A HOME', footerDesc:'Africa\'s premier housing and services marketplace. Built with love in Cameroon by BAME OLIVIER K.',
+    footerAuthor:'Author:', footerVersion:'Version:', footerCopyright:'© 2025', footerRights:'All rights reserved',
+    footerProduct:'Product', footerLaunch:'Launch App', footerBuildManager:'Build Manager', footerFeatures:'Features', footerPricing:'Pricing',
+    footerSupport:'Support', footerFaq:'FAQ', footerEmail:'Email Us', footerSocial:'Social',
+    footerLegal:'Legal', footerTerms:'Terms of Service', footerPrivacy:'Privacy Policy', footerCookies:'Cookie Policy', footerContact:'Contact',
+    footerMade:'Made with 💙 in Cameroon · Serving 50 countries · 10 languages'
+  },
+  fr: {
+    navBrand:'JE VEUX UNE MAISON', navSubtitle:'I NEED A HOME',
+    navFeatures:'Fonctionnalités', navHow:'Comment ça marche', navBuildManager:'Build Manager',
+    navPricing:'Tarifs', navConnect:'Contact', navFaq:'FAQ', navCta:'Essayer gratuitement',
+    badgeLive:'Disponible dans 50 pays', badgeLang:'10 langues', badgePay:'Paiements instantanés',
+    heroH1a:'Trouvez Votre', heroH1b:'Maison Parfaite', heroH1c:'en Afrique — Sans tracas',
+    heroSubtitle:'La plateforme tout-en-un connectant locataires, propriétaires, techniciens et chauffeurs dans 50 pays. Payez en toute sécurité via Orange Money, MTN MoMo ou Banque.',
+    proofUsers:'utilisateurs satisfaits dans 50 pays',
+    heroCta1:'Commencer à Explorer', heroCta2:'Voir Comment ça Marche',
+    mockHouse:'Maison', mockHouseTitle:'Appartement moderne 3 chambres',
+    mockTech:'Technicien', mockTechTitle:'Réparer évier de cuisine qui fuit',
+    mockDriver:'Chauffeur', mockDriverTitle:'Déménager appartement 3 chambres',
+    mockBudget:'budget', mockBudget2:'budget',
+    mockPaid:'Paiement Reçu', mockCommission:'Commission 15,000 FCFA → Admin',
+    statCountries:'Pays', statLanguages:'Langues', statUsers:'Utilisateurs Actifs', statSatisfaction:'Satisfaction',
+    featuresLabel:'Fonctionnalités', featuresTitle:'Tout Ce Qu\'il Faut pour Trouver et Emménager',
+    featuresSubtitle:'De la recherche de maisons à l\'embauche de déménageurs — chaque étape est intégrée dans une seule plateforme.',
+    feat1Title:'Parcourir les Maisons par Région', feat1Desc:'Recherchez dans 50 pays avec régions, sous-régions et rues détaillées.',
+    feat2Title:'Déverrouillage Sécurisé des Informations', feat2Desc:'Les photos et descriptions sont toujours visibles. Payez 350 FCFA uniquement quand vous voulez voir le contact du propriétaire.',
+    feat3Title:'Orange Money, MTN, Banque', feat3Desc:'Payez comme vous préférez — mobile money ou virement bancaire international.',
+    feat4Title:'Embaucher des Techniciens', feat4Desc:'Plombiers, électriciens, peintres, menuisiers — publiez un travail et soyez contacté par des professionnels vérifiés.',
+    feat5Title:'Réserver Chauffeurs & Déménageurs', feat5Desc:'Des petites voitures aux grands camions. Publiez votre déménagement et réservez avec des chauffeurs vérifiés GPS.',
+    feat6Title:'Chat en Temps Réel', feat6Desc:'Messagez directement propriétaires et prestataires. Envoyez photos, messages vocaux et coordonnez tout.',
+    feat7Title:'Favoris & Notes', feat7Desc:'Sauvegardez des maisons dans vos favoris. Laissez des avis 5 étoiles.',
+    feat8Title:'Programme de Parrainage', feat8Desc:'Invitez des amis et gagnez 500 FCFA par parrainage. Plus 15 vues gratuites.',
+    feat9Title:'Tableau de Bord Admin', feat9Desc:'Contrôle total sur utilisateurs, maisons, transactions et réservations.',
+    howLabel:'Comment ça marche', howTitle:'Votre Maison en 4 Étapes Simples',
+    howSubtitle:'De l\'inscription à l\'emménagement — le processus entier prend quelques minutes.',
+    step1Title:'Créez Votre Compte', step1Desc:'Inscrivez-vous avec votre adresse Gmail et téléphone. Vérifiez avec un code OTP à 5 chiffres.',
+    step2Title:'Rechercher & Parcourir', step2Desc:'Choisissez votre pays, région et rue. Parcourez maisons, techniciens et chauffeurs.',
+    step3Title:'Déverrouiller & Discuter', step3Desc:'Payez 350 FCFA pour déverrouiller le contact du propriétaire et activer le chat.',
+    step4Title:'Payer & Emménager', step4Desc:'Payez le loyer en toute sécurité via Orange Money, MTN ou banque. Obtenez un reçu instantané.',
+    techLabel:'Services', techTitle:'Embaucher Techniciens & Chauffeurs Vérifiés',
+    techSubtitle:'De vraies personnes, de vrais avis, de vrais emplois — prêts à vous aider.',
+    bmLabel:'Application Compagnon', bmTitle:'BUILD MANAGER — Gestion des Propriétés et Locataires',
+    bmSubtitle:'Une fois votre maison trouvée sur I NEED A HOME, utilisez BUILD MANAGER pour gérer contrats, paiements et locataires.',
+    bmFeat1Title:'Contrats Numériques', bmFeat1Desc:'Créez des contrats locatifs professionnels avec calculs automatiques de dates, loyers et factures.',
+    bmFeat2Title:'Reçus avec QR Code', bmFeat2Desc:'Chaque contrat génère un QR code scannable avec tous les détails.',
+    bmFeat3Title:'Notifications Intelligentes', bmFeat3Desc:'Rappels 5 jours avant les paiements de loyer. Alertes de retard en rouge.',
+    bmFeat4Title:'Mobile Money', bmFeat4Desc:'Payez via MTN (*126#) ou Orange (#150#) avec reçus instantanés.',
+    bmFeat5Title:'5 Langues', bmFeat5Desc:'Anglais, Français, Espagnol, Néerlandais, Arabe — traduction complète avec support RTL.',
+    bmFeat6Title:'Chats de Groupe', bmFeat6Desc:'Les propriétaires créent des chats de groupe pour communiquer avec tous les locataires.',
+    bmBadge1:'QR sur chaque reçu', bmBadge2:'Alertes 5 jours', bmBadge3:'MTN · Orange · Banque',
+    bmBadge4:'5 langues', bmBadge5:'Chats de groupe', bmBadge6:'Invitations de gestionnaires',
+    bmCta:'Ouvrir BUILD MANAGER',
+    testLabel:'Témoignages', testTitle:'Aimé par les Utilisateurs à Travers l\'Afrique',
+    testSubtitle:'Histoires réelles de personnes réelles qui ont trouvé leur maison sur notre plateforme.',
+    test1Quote:'"J\'ai trouvé un bel appartement de 3 chambres à Yaoundé en seulement 2 jours. Le paiement via Orange Money a été instantané."', test1Loc:'Yaoundé, Cameroun',
+    test2Quote:'"En tant que propriétaire, j\'ai publié mon appartement gratuitement et j\'ai reçu 15 demandes la première semaine."', test2Loc:'Douala, Cameroun',
+    test3Quote:'"J\'avais besoin d\'un plombier en urgence. Publié une demande, reçu 3 réponses en 1 heure."', test3Loc:'Bafoussam, Cameroun',
+    pricingLabel:'Tarifs', pricingTitle:'Tarification Simple et Transparente',
+    pricingSubtitle:'Gratuit pour rejoindre. Payez uniquement quand vous déverrouillez un service. Tous les prix en FCFA.',
+    pricePopular:'POPULAIRE',
+    price1Title:'Chercheur de Maison', price1Cost:'Gratuit', price1Desc:'Parcourir & explorer',
+    price1Feat1:'Navigation illimitée', price1Feat2:'15 vues gratuites d\'images', price1Feat3:'Recherche par région & rue', price1Feat4:'Sauvegarder les favoris', price1Feat5:'350 FCFA par déverrouillage', price1Cta:'Commencer',
+    price2Title:'Propriétaire', price2PerTxn:'/txn', price2Desc:'Seulement quand vous êtes payé',
+    price2Feat1:'Publier maisons gratuitement', price2Feat2:'100 photos gratuites', price2Feat3:'Localisation GPS sur carte', price2Feat4:'Chat direct avec locataires', price2Feat5:'Paiements automatiques', price2Cta:'Publier Votre Maison',
+    price3Title:'Technicien / Chauffeur', price3Unit:'FCFA', price3Desc:'Par réunion vérifiée',
+    price3Feat1:'Parcourir les emplois ouverts', price3Feat2:'10 réunions gratuites', price3Feat3:'Révélation directe du contact', price3Feat4:'Chat avec clients', price3Feat5:'Construire votre réputation', price3Cta:'Commencer à Gagner',
+    ctaTitle:'Prêt à Trouver Votre Maison?', ctaDesc:'Rejoignez des milliers d\'utilisateurs trouvant leur place parfaite dans 50 pays.',
+    ctaPrimary:'Commencer Maintenant — C\'est Gratuit', ctaSecondary:'Lire la FAQ',
+    socialLabel:'Contactez-Nous', socialTitle:'Connectez-Vous Avec Nous',
+    socialSubtitle:'Suivez-nous sur les réseaux sociaux pour mises à jour, conseils et nouvelles fonctionnalités',
+    socialFacebookDesc:'Aimez notre page pour les mises à jour', socialTiktokDesc:'Regardez des vidéos courtes & conseils',
+    socialTelegramDesc:'Rejoignez notre chaîne', socialInstagramDesc:'Suivez pour des posts quotidiens',
+    faqLabel:'FAQ', faqTitle:'Questions Fréquemment Posées', faqSubtitle:'Tout ce que vous devez savoir avant de commencer.',
+    faq1Q:'Est-ce gratuit d\'utiliser la plateforme?', faq1A:'Oui! L\'inscription et la navigation sont 100% gratuites. Vous payez uniquement quand vous choisissez de déverrouiller un service.',
+    faq2Q:'Comment fonctionnent les paiements?', faq2A:'Nous acceptons Orange Money, MTN Mobile Money et Virements Bancaires. L\'administrateur reçoit 10% de commission.',
+    faq3Q:'Mes informations personnelles sont-elles en sécurité?', faq3A:'Oui. Votre numéro de téléphone est caché jusqu\'à ce qu\'un paiement soit effectué.',
+    faq4Q:'Quels pays sont supportés?', faq4A:'Nous supportons actuellement 50 pays à travers l\'Afrique, l\'Europe et l\'Asie.',
+    faq5Q:'Comment contacter l\'administrateur?', faq5A:'Vous pouvez discuter avec l\'administrateur directement depuis la plateforme.',
+    faq6Q:'Puis-je publier ma maison gratuitement?', faq6A:'Oui! Les propriétaires peuvent publier des annonces illimitées gratuitement.',
+    faq7Q:'Qu\'est-ce que le programme de parrainage?', faq7A:'Invitez des amis et gagnez 500 FCFA par parrainage réussi.',
+    faq8Q:'Comment signaler un problème?', faq8A:'Utilisez le chat dans l\'application pour messagez l\'administrateur directement.',
+    footerBrand:'JE VEUX UNE MAISON', footerDesc:'La première place de marché de logement et de services en Afrique. Construit avec amour au Cameroun par BAME OLIVIER K.',
+    footerAuthor:'Auteur:', footerVersion:'Version:', footerCopyright:'© 2025', footerRights:'Tous droits réservés',
+    footerProduct:'Produit', footerLaunch:'Lancer l\'App', footerBuildManager:'Build Manager', footerFeatures:'Fonctionnalités', footerPricing:'Tarifs',
+    footerSupport:'Support', footerFaq:'FAQ', footerEmail:'Email', footerSocial:'Social',
+    footerLegal:'Légal', footerTerms:'Conditions d\'Utilisation', footerPrivacy:'Politique de Confidentialité', footerCookies:'Politique de Cookies', footerContact:'Contact',
+    footerMade:'Fait avec 💙 au Cameroun · Servant 50 pays · 10 langues'
+  },
+  es: {
+    navBrand:'NECESITO UN HOGAR', navSubtitle:'JE VEUX UNE MAISON',
+    navFeatures:'Características', navHow:'Cómo Funciona', navBuildManager:'Build Manager',
+    navPricing:'Precios', navConnect:'Conectar', navFaq:'FAQ', navCta:'Pruébalo Gratis',
+    badgeLive:'Disponible en 50 Países', badgeLang:'10 Idiomas', badgePay:'Pagos Instantáneos',
+    heroH1a:'Encuentra Tu', heroH1b:'Hogar Perfecto', heroH1c:'en África — Sin Complicaciones',
+    heroSubtitle:'El mercado todo-en-uno que conecta inquilinos, propietarios, técnicos y conductores en 50 países.',
+    proofUsers:'usuarios felices en 50 países',
+    heroCta1:'Empezar a Explorar', heroCta2:'Ver Cómo Funciona',
+    mockHouse:'Casa', mockHouseTitle:'Apartamento moderno 3 dormitorios',
+    mockTech:'Técnico', mockTechTitle:'Reparar fregadero de cocina',
+    mockDriver:'Conductor', mockDriverTitle:'Mudar apartamento 3 dormitorios',
+    mockBudget:'presupuesto', mockBudget2:'presupuesto',
+    mockPaid:'Pago Recibido', mockCommission:'Comisión 15,000 FCFA → Admin',
+    statCountries:'Países', statLanguages:'Idiomas', statUsers:'Usuarios Activos', statSatisfaction:'Satisfacción',
+    featuresLabel:'Características', featuresTitle:'Todo lo que Necesitas para Encontrar Tu Hogar',
+    featuresSubtitle:'Desde navegar casas hasta contratar mudanceros — cada paso está integrado en una sola plataforma.',
+    feat1Title:'Buscar Casas por Región', feat1Desc:'Busca en 50 países con regiones, subregiones y calles detalladas.',
+    feat2Title:'Desbloqueo Seguro de Información', feat2Desc:'Las fotos y descripciones son siempre visibles. Paga 350 FCFA solo cuando quieras ver el contacto del propietario.',
+    feat3Title:'Orange Money, MTN, Banco', feat3Desc:'Paga como prefieras — dinero móvil o transferencia bancaria internacional.',
+    feat4Title:'Contratar Técnicos', feat4Desc:'Fontaneros, electricistas, pintores, carpinteros — publica un trabajo y sé contactado.',
+    feat5Title:'Reservar Conductores y Mudanceros', feat5Desc:'Desde autos pequeños hasta camiones grandes. Publica tu mudanza y reserva.',
+    feat6Title:'Chat en Tiempo Real', feat6Desc:'Envía mensajes a propietarios y proveedores directamente.',
+    feat7Title:'Favoritos y Calificaciones', feat7Desc:'Guarda casas en tus favoritos. Deja reseñas de 5 estrellas.',
+    feat8Title:'Programa de Referidos', feat8Desc:'Invita amigos y gana 500 FCFA por referido.',
+    feat9Title:'Panel de Administrador', feat9Desc:'Control total sobre usuarios, casas, transacciones y reservas.',
+    howLabel:'Cómo Funciona', howTitle:'Tu Hogar en 4 Pasos Simples',
+    howSubtitle:'Desde el registro hasta la mudanza — todo el proceso toma minutos.',
+    step1Title:'Crea Tu Cuenta', step1Desc:'Regístrate con tu dirección Gmail y teléfono. Verifica con un código OTP de 5 dígitos.',
+    step2Title:'Buscar y Explorar', step2Desc:'Elige tu país, región y calle. Explora casas, técnicos y conductores.',
+    step3Title:'Desbloquear y Chatear', step3Desc:'Paga 350 FCFA para desbloquear el contacto del propietario y activar el chat.',
+    step4Title:'Pagar y Mudarte', step4Desc:'Paga el alquiler de forma segura vía Orange Money, MTN o banco.',
+    techLabel:'Servicios', techTitle:'Contratar Técnicos y Conductores Verificados',
+    techSubtitle:'Personas reales, reseñas reales, trabajos reales — listos para ayudarte.',
+    bmLabel:'Aplicación Compañera', bmTitle:'BUILD MANAGER — Gestión de Propiedades e Inquilinos',
+    bmSubtitle:'Una vez que hayas encontrado tu casa en I NEED A HOME, usa BUILD MANAGER para gestionar contratos, pagos e inquilinos.',
+    bmFeat1Title:'Contratos Digitales', bmFeat1Desc:'Crea contratos de inquilino profesionales con cálculos automáticos de fechas, alquileres y facturas.',
+    bmFeat2Title:'Recibos con Código QR', bmFeat2Desc:'Cada contrato genera un código QR escaneable con todos los detalles.',
+    bmFeat3Title:'Notificaciones Inteligentes', bmFeat3Desc:'Recordatorios 5 días antes de los pagos de alquiler. Alertas de vencimiento en rojo.',
+    bmFeat4Title:'Mobile Money', bmFeat4Desc:'Paga vía MTN (*126#) u Orange (#150#) con recibos instantáneos.',
+    bmFeat5Title:'5 Idiomas', bmFeat5Desc:'Inglés, Francés, Español, Holandés, Árabe — traducción completa con soporte RTL.',
+    bmFeat6Title:'Chats Grupales', bmFeat6Desc:'Los propietarios crean chats grupales para comunicarse con todos los inquilinos.',
+    bmBadge1:'QR en cada recibo', bmBadge2:'Alertas 5 días', bmBadge3:'MTN · Orange · Banco',
+    bmBadge4:'5 idiomas', bmBadge5:'Chats grupales', bmBadge6:'Invitaciones de gerentes',
+    bmCta:'Abrir BUILD MANAGER',
+    testLabel:'Testimonios', testTitle:'Amado por Usuarios en Toda África',
+    testSubtitle:'Historias reales de personas reales que encontraron su hogar en nuestra plataforma.',
+    test1Quote:'"Encontré un hermoso apartamento de 3 dormitorios en Yaoundé en solo 2 días."', test1Loc:'Yaoundé, Camerún',
+    test2Quote:'"Como propietario, publiqué mi apartamento gratis y recibí 15 consultas en la primera semana."', test2Loc:'Douala, Camerún',
+    test3Quote:'"Necesitaba un fontanero con urgencia. Publiqué una solicitud, recibí 3 respuestas en 1 hora."', test3Loc:'Bafoussam, Camerún',
+    pricingLabel:'Precios', pricingTitle:'Precios Simples y Transparentes',
+    pricingSubtitle:'Gratis para unirse. Paga solo cuando desbloqueas un servicio. Todos los precios en FCFA.',
+    pricePopular:'POPULAR',
+    price1Title:'Buscador de Casa', price1Cost:'Gratis', price1Desc:'Explorar y navegar',
+    price1Feat1:'Navegación ilimitada', price1Feat2:'15 vistas de imágenes gratis', price1Feat3:'Buscar por región y calle', price1Feat4:'Guardar favoritos', price1Feat5:'350 FCFA por desbloqueo', price1Cta:'Empezar',
+    price2Title:'Propietario', price2PerTxn:'/txn', price2Desc:'Solo cuando te pagan',
+    price2Feat1:'Publicar casas gratis', price2Feat2:'100 fotos gratis', price2Feat3:'Ubicación GPS en mapa', price2Feat4:'Chat directo con inquilinos', price2Feat5:'Pagos automáticos', price2Cta:'Publicar Tu Casa',
+    price3Title:'Técnico / Conductor', price3Unit:'FCFA', price3Desc:'Por reunión verificada',
+    price3Feat1:'Explorar trabajos abiertos', price3Feat2:'10 reuniones gratis', price3Feat3:'Revelación directa de contacto', price3Feat4:'Chatear con clientes', price3Feat5:'Construir tu reputación', price3Cta:'Empezar a Ganar',
+    ctaTitle:'¿Listo para Encontrar Tu Hogar?', ctaDesc:'Únete a miles de usuarios encontrando su lugar perfecto en 50 países.',
+    ctaPrimary:'Empezar Ahora — Es Gratis', ctaSecondary:'Leer FAQ',
+    socialLabel:'Ponte en Contacto', socialTitle:'Conéctate Con Nosotros',
+    socialSubtitle:'Síguenos en redes sociales para actualizaciones, consejos y nuevas funciones',
+    socialFacebookDesc:'Dale like a nuestra página', socialTiktokDesc:'Mira videos cortos y consejos',
+    socialTelegramDesc:'Únete a nuestro canal', socialInstagramDesc:'Síguenos para posts diarios',
+    faqLabel:'FAQ', faqTitle:'Preguntas Frecuentes', faqSubtitle:'Todo lo que necesitas saber antes de empezar.',
+    faq1Q:'¿Es gratis usar la plataforma?', faq1A:'¡Sí! El registro y la navegación son 100% gratis. Solo pagas cuando eliges desbloquear un servicio.',
+    faq2Q:'¿Cómo funcionan los pagos?', faq2A:'Aceptamos Orange Money, MTN Mobile Money y Transferencias Bancarias.',
+    faq3Q:'¿Mi información personal está segura?', faq3A:'Sí. Tu número de teléfono está oculto hasta que se realiza un pago.',
+    faq4Q:'¿Qué países son compatibles?', faq4A:'Actualmente admitimos 50 países en África, Europa y Asia.',
+    faq5Q:'¿Cómo contacto al administrador?', faq5A:'Puedes chatear con el administrador directamente desde la plataforma.',
+    faq6Q:'¿Puedo publicar mi casa gratis?', faq6A:'¡Sí! Los propietarios pueden publicar anuncios ilimitados gratis.',
+    faq7Q:'¿Qué es el programa de referidos?', faq7A:'Invita amigos y gana 500 FCFA por referido exitoso.',
+    faq8Q:'¿Cómo reporto un problema?', faq8A:'Usa el chat de la app para mensajear al administrador directamente.',
+    footerBrand:'NECESITO UN HOGAR', footerDesc:'El principal mercado de vivienda y servicios de África.',
+    footerAuthor:'Autor:', footerVersion:'Versión:', footerCopyright:'© 2025', footerRights:'Todos los derechos reservados',
+    footerProduct:'Producto', footerLaunch:'Lanzar App', footerBuildManager:'Build Manager', footerFeatures:'Características', footerPricing:'Precios',
+    footerSupport:'Soporte', footerFaq:'FAQ', footerEmail:'Email', footerSocial:'Social',
+    footerLegal:'Legal', footerTerms:'Términos de Servicio', footerPrivacy:'Política de Privacidad', footerCookies:'Política de Cookies', footerContact:'Contacto',
+    footerMade:'Hecho con 💙 en Camerún · Sirviendo 50 países · 10 idiomas'
+  },
+  de: {
+    navBrand:'ICH BRAUCHE EIN HAUS', navSubtitle:'JE VEUX UNE MAISON',
+    navFeatures:'Funktionen', navHow:'Wie es funktioniert', navBuildManager:'Build Manager',
+    navPricing:'Preise', navConnect:'Kontakt', navFaq:'FAQ', navCta:'Kostenlos testen',
+    badgeLive:'Live in 50 Ländern', badgeLang:'10 Sprachen', badgePay:'Sofortige Zahlungen',
+    heroH1a:'Finden Sie Ihr', heroH1b:'Perfektes Zuhause', heroH1c:'in Afrika — Ohne Stress',
+    heroSubtitle:'Der All-in-One-Marktplatz, der Mieter, Hausbesitzer, Techniker und Fahrer in 50 Ländern verbindet.',
+    proofUsers:'zufriedene Benutzer in 50 Ländern',
+    heroCta1:'Erkunden starten', heroCta2:'Wie es funktioniert',
+    mockHouse:'Haus', mockHouseTitle:'Moderne 3-Zimmer-Wohnung',
+    mockTech:'Techniker', mockTechTitle:'Undichte Küchenspüle reparieren',
+    mockDriver:'Fahrer', mockDriverTitle:'3-Zimmer-Wohnung umziehen',
+    mockBudget:'Budget', mockBudget2:'Budget',
+    mockPaid:'Zahlung erhalten', mockCommission:'Provision 15.000 FCFA → Admin',
+    statCountries:'Länder', statLanguages:'Sprachen', statUsers:'Aktive Benutzer', statSatisfaction:'Zufriedenheit',
+    featuresLabel:'Funktionen', featuresTitle:'Alles was Sie brauchen, um Ihr Zuhause zu finden',
+    featuresSubtitle:'Vom Durchsuchen von Häusern bis zur Anstellung von Umzugshelfern.',
+    feat1Title:'Häuser nach Region durchsuchen', feat1Desc:'Suchen Sie in 50 Ländern mit detaillierten Regionen, Unterregionen und Straßen.',
+    feat2Title:'Sichere Informationsfreigabe', feat2Desc:'Fotos und Beschreibungen sind immer sichtbar. Zahlen Sie 350 FCFA nur, wenn Sie den Kontakt sehen möchten.',
+    feat3Title:'Orange Money, MTN, Bank', feat3Desc:'Zahlen Sie wie Sie möchten — Mobile Money oder internationale Banküberweisung.',
+    feat4Title:'Techniker einstellen', feat4Desc:'Klempner, Elektriker, Maler, Schreiner — Stellen Sie einen Job ein.',
+    feat5Title:'Fahrer & Umzugshelfer buchen', feat5Desc:'Von kleinen Autos bis zu großen Lastwagen.',
+    feat6Title:'Echtzeit-Chat', feat6Desc:'Nachrichten Sie Besitzer und Dienstleister direkt.',
+    feat7Title:'Favoriten & Bewertungen', feat7Desc:'Speichern Sie Häuser in Ihren Favoriten. Hinterlassen Sie 5-Sterne-Bewertungen.',
+    feat8Title:'Empfehlungsprogramm', feat8Desc:'Laden Sie Freunde ein und verdienen Sie 500 FCFA pro Empfehlung.',
+    feat9Title:'Admin-Dashboard', feat9Desc:'Volle Kontrolle über Benutzer, Häuser, Transaktionen und Buchungen.',
+    howLabel:'Wie es funktioniert', howTitle:'Ihr Zuhause in 4 einfachen Schritten',
+    howSubtitle:'Von der Registrierung bis zum Einzug — der gesamte Prozess dauert Minuten.',
+    step1Title:'Konto erstellen', step1Desc:'Registrieren Sie sich mit Ihrer Gmail-Adresse und Telefon. Verifizieren Sie mit einem 5-stelligen OTP.',
+    step2Title:'Suchen & Durchsuchen', step2Desc:'Wählen Sie Ihr Land, Ihre Region und Straße.',
+    step3Title:'Freischalten & Chatten', step3Desc:'Zahlen Sie 350 FCFA, um den Kontakt des Besitzers freizuschalten und den Chat zu aktivieren.',
+    step4Title:'Zahlen & Einziehen', step4Desc:'Zahlen Sie die Miete sicher über Orange Money, MTN oder Bank.',
+    techLabel:'Dienste', techTitle:'Verifizierte Techniker & Fahrer einstellen',
+    techSubtitle:'Echte Menschen, echte Bewertungen, echte Jobs — bereit zu helfen.',
+    bmLabel:'Companion-App', bmTitle:'BUILD MANAGER — Mieter- & Immobilienverwaltung',
+    bmSubtitle:'Sobald Sie Ihr Haus auf I NEED A HOME gefunden haben, nutzen Sie BUILD MANAGER zur Verwaltung von Verträgen, Zahlungen und Mietern.',
+    bmFeat1Title:'Digitale Verträge', bmFeat1Desc:'Erstellen Sie professionelle Mietverträge mit automatischen Datumsberechnungen, Mietkosten und Nebenkosten.',
+    bmFeat2Title:'QR-Code-Quittungen', bmFeat2Desc:'Jeder Vertrag generiert einen scanbaren QR-Code mit allen Details.',
+    bmFeat3Title:'Intelligente Benachrichtigungen', bmFeat3Desc:'5-Tage-Voraus-Erinnerungen für Mietzahlungen. Überfällige Alarme in Rot.',
+    bmFeat4Title:'Mobile Money', bmFeat4Desc:'Zahlen Sie via MTN (*126#) oder Orange (#150#) mit sofortigen Quittungen.',
+    bmFeat5Title:'5 Sprachen', bmFeat5Desc:'Englisch, Französisch, Spanisch, Niederländisch, Arabisch — vollständige Übersetzung mit RTL-Unterstützung.',
+    bmFeat6Title:'Gruppenchats', bmFeat6Desc:'Eigentümer erstellen Gruppenchats für die Kommunikation mit allen Mietern.',
+    bmBadge1:'QR auf jeder Quittung', bmBadge2:'5-Tage-Alarme', bmBadge3:'MTN · Orange · Bank',
+    bmBadge4:'5 Sprachen', bmBadge5:'Gruppenchats', bmBadge6:'Manager-Einladungen',
+    bmCta:'BUILD MANAGER öffnen',
+    testLabel:'Testimonials', testTitle:'Geliebt von Benutzern in ganz Afrika',
+    testSubtitle:'Echte Geschichten von echten Menschen, die ihr Zuhause auf unserer Plattform gefunden haben.',
+    test1Quote:'"Ich habe in nur 2 Tagen eine wunderschöne 3-Zimmer-Wohnung in Yaoundé gefunden."', test1Loc:'Yaoundé, Kamerun',
+    test2Quote:'"Als Hausbesitzer habe ich meine Wohnung kostenlos inseriert und in der ersten Woche 15 Anfragen erhalten."', test2Loc:'Douala, Kamerun',
+    test3Quote:'"Ich brauchte dringend einen Klempner. Anfrage gepostet, 3 Antworten in 1 Stunde erhalten."', test3Loc:'Bafoussam, Kamerun',
+    pricingLabel:'Preise', pricingTitle:'Einfache, transparente Preise',
+    pricingSubtitle:'Kostenlos beitreten. Zahlen Sie nur, wenn Sie einen Service freischalten.',
+    pricePopular:'BELIEBT',
+    price1Title:'Haussuchender', price1Cost:'Kostenlos', price1Desc:'Durchsuchen & erkunden',
+    price1Feat1:'Unbegrenztes Durchsuchen', price1Feat2:'15 kostenlose Bildaufrufe', price1Feat3:'Suche nach Region & Straße', price1Feat4:'Favoriten speichern', price1Feat5:'350 FCFA pro Freischaltung', price1Cta:'Loslegen',
+    price2Title:'Hausbesitzer', price2PerTxn:'/Txn', price2Desc:'Nur wenn Sie bezahlt werden',
+    price2Feat1:'Häuser kostenlos inserieren', price2Feat2:'100 kostenlose Fotos', price2Feat3:'GPS-Kartenstandort', price2Feat4:'Direkter Chat mit Mietern', price2Feat5:'Automatische Auszahlungen', price2Cta:'Haus inserieren',
+    price3Title:'Techniker / Fahrer', price3Unit:'FCFA', price3Desc:'Pro verifiziertem Treffen',
+    price3Feat1:'Offene Jobs durchsuchen', price3Feat2:'10 kostenlose Treffen', price3Feat3:'Direkte Kontaktfreigabe', price3Feat4:'Chat mit Kunden', price3Feat5:'Reputation aufbauen', price3Cta:'Verdienen starten',
+    ctaTitle:'Bereit, Ihr Zuhause zu finden?', ctaDesc:'Schließen Sie sich Tausenden von Benutzern an, die ihren perfekten Platz in 50 Ländern finden.',
+    ctaPrimary:'Jetzt starten — Kostenlos', ctaSecondary:'FAQ lesen',
+    socialLabel:'Kontakt aufnehmen', socialTitle:'Verbinden Sie sich mit uns',
+    socialSubtitle:'Folgen Sie uns in sozialen Medien für Updates, Tipps und neue Funktionen',
+    socialFacebookDesc:'Liken Sie unsere Seite für Updates', socialTiktokDesc:'Kurze Videos & Tipps ansehen',
+    socialTelegramDesc:'Unserem Kanal beitreten', socialInstagramDesc:'Folgen Sie für tägliche Posts',
+    faqLabel:'FAQ', faqTitle:'Häufig gestellte Fragen', faqSubtitle:'Alles was Sie wissen müssen, bevor Sie starten.',
+    faq1Q:'Ist die Nutzung der Plattform kostenlos?', faq1A:'Ja! Registrierung und Durchsuchen sind 100% kostenlos.',
+    faq2Q:'Wie funktionieren Zahlungen?', faq2A:'Wir akzeptieren Orange Money, MTN Mobile Money und Banküberweisungen.',
+    faq3Q:'Sind meine persönlichen Daten sicher?', faq3A:'Ja. Ihre Telefonnummer ist versteckt, bis eine Zahlung erfolgt.',
+    faq4Q:'Welche Länder werden unterstützt?', faq4A:'Wir unterstützen derzeit 50 Länder in Afrika, Europa und Asien.',
+    faq5Q:'Wie kontaktiere ich den Administrator?', faq5A:'Sie können direkt von der Plattform aus mit dem Administrator chatten.',
+    faq6Q:'Kann ich mein Haus kostenlos inserieren?', faq6A:'Ja! Hausbesitzer können unbegrenzt kostenlose Anzeigen posten.',
+    faq7Q:'Was ist das Empfehlungsprogramm?', faq7A:'Laden Sie Freunde ein und verdienen Sie 500 FCFA pro erfolgreicher Empfehlung.',
+    faq8Q:'Wie melde ich ein Problem?', faq8A:'Verwenden Sie den In-App-Chat, um den Administrator direkt zu benachrichtigen.',
+    footerBrand:'ICH BRAUCHE EIN HAUS', footerDesc:'Afrikas führender Marktplatz für Wohnen und Dienstleistungen.',
+    footerAuthor:'Autor:', footerVersion:'Version:', footerCopyright:'© 2025', footerRights:'Alle Rechte vorbehalten',
+    footerProduct:'Produkt', footerLaunch:'App starten', footerBuildManager:'Build Manager', footerFeatures:'Funktionen', footerPricing:'Preise',
+    footerSupport:'Support', footerFaq:'FAQ', footerEmail:'E-Mail', footerSocial:'Social',
+    footerLegal:'Rechtliches', footerTerms:'Nutzungsbedingungen', footerPrivacy:'Datenschutzrichtlinie', footerCookies:'Cookie-Richtlinie', footerContact:'Kontakt',
+    footerMade:'Mit 💙 in Kamerun gebaut · 50 Länder · 10 Sprachen'
+  },
+  pt: {
+    navBrand:'PRECISO DE UMA CASA', navSubtitle:'JE VEUX UNE MAISON',
+    navFeatures:'Recursos', navHow:'Como Funciona', navBuildManager:'Build Manager',
+    navPricing:'Preços', navConnect:'Conectar', navFaq:'FAQ', navCta:'Teste Grátis',
+    badgeLive:'Ativo em 50 Países', badgeLang:'10 Idiomas', badgePay:'Pagamentos Instantâneos',
+    heroH1a:'Encontre Sua', heroH1b:'Casa Perfeita', heroH1c:'na África — Sem Complicações',
+    heroSubtitle:'O mercado tudo-em-um que conecta inquilinos, proprietários, técnicos e motoristas em 50 países.',
+    proofUsers:'usuários felizes em 50 países',
+    heroCta1:'Começar a Explorar', heroCta2:'Ver Como Funciona',
+    mockHouse:'Casa', mockHouseTitle:'Apartamento moderno 3 quartos',
+    mockTech:'Técnico', mockTechTitle:'Consertar pia de cozinha',
+    mockDriver:'Motorista', mockDriverTitle:'Mudar apartamento 3 quartos',
+    mockBudget:'orçamento', mockBudget2:'orçamento',
+    mockPaid:'Pagamento Recebido', mockCommission:'Comissão 15,000 FCFA → Admin',
+    statCountries:'Países', statLanguages:'Idiomas', statUsers:'Usuários Ativos', statSatisfaction:'Satisfação',
+    featuresLabel:'Recursos', featuresTitle:'Tudo Que Você Precisa para Encontrar Sua Casa',
+    featuresSubtitle:'De navegar casas a contratar mudanças — cada passo está integrado em uma única plataforma.',
+    feat1Title:'Navegar Casas por Região', feat1Desc:'Pesquise em 50 países com regiões, sub-regiões e ruas detalhadas.',
+    feat2Title:'Desbloqueio Seguro de Informação', feat2Desc:'Fotos e descrições são sempre visíveis. Pague 350 FCFA apenas quando quiser ver o contato do proprietário.',
+    feat3Title:'Orange Money, MTN, Banco', feat3Desc:'Pague como preferir — dinheiro móvel ou transferência bancária internacional.',
+    feat4Title:'Contratar Técnicos', feat4Desc:'Encanadores, eletricistas, pintores, carpinteiros — publique um trabalho.',
+    feat5Title:'Reservar Motoristas e Mudanças', feat5Desc:'De carros pequenos a caminhões grandes.',
+    feat6Title:'Chat em Tempo Real', feat6Desc:'Envie mensagens a proprietários e prestadores diretamente.',
+    feat7Title:'Favoritos e Avaliações', feat7Desc:'Salve casas nos seus favoritos. Deixe avaliações de 5 estrelas.',
+    feat8Title:'Programa de Indicação', feat8Desc:'Convide amigos e ganhe 500 FCFA por indicação.',
+    feat9Title:'Painel de Administrador', feat9Desc:'Controle total sobre usuários, casas, transações e reservas.',
+    howLabel:'Como Funciona', howTitle:'Sua Casa em 4 Passos Simples',
+    howSubtitle:'Do registro à mudança — todo o processo leva minutos.',
+    step1Title:'Crie Sua Conta', step1Desc:'Registre-se com seu endereço Gmail e telefone. Verifique com um código OTP de 5 dígitos.',
+    step2Title:'Pesquisar e Navegar', step2Desc:'Escolha seu país, região e rua. Navegue por casas, técnicos e motoristas.',
+    step3Title:'Desbloquear e Conversar', step3Desc:'Pague 350 FCFA para desbloquear o contato do proprietário e ativar o chat.',
+    step4Title:'Pagar e Mudar', step4Desc:'Pague o aluguel com segurança via Orange Money, MTN ou banco.',
+    techLabel:'Serviços', techTitle:'Contratar Técnicos e Motoristas Verificados',
+    techSubtitle:'Pessoas reais, avaliações reais, trabalhos reais — prontos para ajudar.',
+    bmLabel:'Aplicativo Companheiro', bmTitle:'BUILD MANAGER — Gestão de Propriedades e Inquilinos',
+    bmSubtitle:'Depois de encontrar sua casa no I NEED A HOME, use o BUILD MANAGER para gerenciar contratos, pagamentos e inquilinos.',
+    bmFeat1Title:'Contratos Digitais', bmFeat1Desc:'Crie contratos de inquilino profissionais com cálculos automáticos de datas, aluguéis e contas.',
+    bmFeat2Title:'Recibos com Código QR', bmFeat2Desc:'Cada contrato gera um código QR escaneável com todos os detalhes.',
+    bmFeat3Title:'Notificações Inteligentes', bmFeat3Desc:'Lembretes 5 dias antes dos pagamentos de aluguel. Alertas de atraso em vermelho.',
+    bmFeat4Title:'Mobile Money', bmFeat4Desc:'Pague via MTN (*126#) ou Orange (#150#) com recibos instantâneos.',
+    bmFeat5Title:'5 Idiomas', bmFeat5Desc:'Inglês, Francês, Espanhol, Holandês, Árabe — tradução completa com suporte RTL.',
+    bmFeat6Title:'Chats de Grupo', bmFeat6Desc:'Proprietários criam chats de grupo para se comunicar com todos os inquilinos.',
+    bmBadge1:'QR em cada recibo', bmBadge2:'Alertas 5 dias', bmBadge3:'MTN · Orange · Banco',
+    bmBadge4:'5 idiomas', bmBadge5:'Chats de grupo', bmBadge6:'Convites de gerentes',
+    bmCta:'Abrir BUILD MANAGER',
+    testLabel:'Depoimentos', testTitle:'Amado por Usuários em Toda África',
+    testSubtitle:'Histórias reais de pessoas reais que encontraram sua casa em nossa plataforma.',
+    test1Quote:'"Encontrei um lindo apartamento de 3 quartos em Yaoundé em apenas 2 dias."', test1Loc:'Yaoundé, Camarões',
+    test2Quote:'"Como proprietário, publiquei meu apartamento gratuitamente e recebi 15 consultas na primeira semana."', test2Loc:'Douala, Camarões',
+    test3Quote:'"Precisava de um encanador com urgência. Publiquei um pedido, recebi 3 respostas em 1 hora."', test3Loc:'Bafoussam, Camarões',
+    pricingLabel:'Preços', pricingTitle:'Preços Simples e Transparentes',
+    pricingSubtitle:'Grátis para entrar. Pague apenas quando desbloquear um serviço. Todos os preços em FCFA.',
+    pricePopular:'POPULAR',
+    price1Title:'Buscador de Casa', price1Cost:'Grátis', price1Desc:'Explorar e navegar',
+    price1Feat1:'Navegação ilimitada', price1Feat2:'15 visualizações de imagens grátis', price1Feat3:'Pesquisar por região e rua', price1Feat4:'Salvar favoritos', price1Feat5:'350 FCFA por desbloqueio', price1Cta:'Começar',
+    price2Title:'Proprietário', price2PerTxn:'/txn', price2Desc:'Apenas quando você é pago',
+    price2Feat1:'Publicar casas grátis', price2Feat2:'100 fotos grátis', price2Feat3:'Localização GPS no mapa', price2Feat4:'Chat direto com inquilinos', price2Feat5:'Pagamentos automáticos', price2Cta:'Publicar Sua Casa',
+    price3Title:'Técnico / Motorista', price3Unit:'FCFA', price3Desc:'Por reunião verificada',
+    price3Feat1:'Navegar trabalhos abertos', price3Feat2:'10 reuniões grátis', price3Feat3:'Revelação direta do contato', price3Feat4:'Conversar com clientes', price3Feat5:'Construir sua reputação', price3Cta:'Começar a Ganhar',
+    ctaTitle:'Pronto para Encontrar Sua Casa?', ctaDesc:'Junte-se a milhares de usuários encontrando seu lugar perfeito em 50 países.',
+    ctaPrimary:'Começar Agora — É Grátis', ctaSecondary:'Ler FAQ',
+    socialLabel:'Entre em Contato', socialTitle:'Conecte-se Conosco',
+    socialSubtitle:'Siga-nos nas redes sociais para atualizações, dicas e novos recursos',
+    socialFacebookDesc:'Curta nossa página para atualizações', socialTiktokDesc:'Assista vídeos curtos e dicas',
+    socialTelegramDesc:'Junte-se ao nosso canal', socialInstagramDesc:'Siga para posts diários',
+    faqLabel:'FAQ', faqTitle:'Perguntas Frequentes', faqSubtitle:'Tudo que você precisa saber antes de começar.',
+    faq1Q:'É grátis usar a plataforma?', faq1A:'Sim! O registro e a navegação são 100% grátis. Você só paga quando escolhe desbloquear um serviço.',
+    faq2Q:'Como funcionam os pagamentos?', faq2A:'Aceitamos Orange Money, MTN Mobile Money e Transferências Bancárias.',
+    faq3Q:'Minhas informações pessoais estão seguras?', faq3A:'Sim. Seu número de telefone fica oculto até que um pagamento seja feito.',
+    faq4Q:'Quais países são suportados?', faq4A:'Atualmente suportamos 50 países na África, Europa e Ásia.',
+    faq5Q:'Como contatar o administrador?', faq5A:'Você pode conversar com o administrador diretamente pela plataforma.',
+    faq6Q:'Posso publicar minha casa grátis?', faq6A:'Sim! Os proprietários podem publicar anúncios ilimitados grátis.',
+    faq7Q:'O que é o programa de indicação?', faq7A:'Convide amigos e ganhe 500 FCFA por indicação bem-sucedida.',
+    faq8Q:'Como reporto um problema?', faq8A:'Use o chat no app para mensagear o administrador diretamente.',
+    footerBrand:'PRECISO DE UMA CASA', footerDesc:'O principal mercado de habitação e serviços da África.',
+    footerAuthor:'Autor:', footerVersion:'Versão:', footerCopyright:'© 2025', footerRights:'Todos os direitos reservados',
+    footerProduct:'Produto', footerLaunch:'Iniciar App', footerBuildManager:'Build Manager', footerFeatures:'Recursos', footerPricing:'Preços',
+    footerSupport:'Suporte', footerFaq:'FAQ', footerEmail:'Email', footerSocial:'Social',
+    footerLegal:'Legal', footerTerms:'Termos de Serviço', footerPrivacy:'Política de Privacidade', footerCookies:'Política de Cookies', footerContact:'Contato',
+    footerMade:'Feito com 💙 nos Camarões · Servindo 50 países · 10 idiomas'
+  },
+  ar: {
+    navBrand:'أحتاج منزلاً', navSubtitle:'JE VEUX UNE MAISON',
+    navFeatures:'المميزات', navHow:'كيف يعمل', navBuildManager:'مدير البناء',
+    navPricing:'الأسعار', navConnect:'تواصل', navFaq:'الأسئلة', navCta:'جرب مجاناً',
+    badgeLive:'متاح في 50 دولة', badgeLang:'10 لغات', badgePay:'مدفوعات فورية',
+    heroH1a:'اعثر على', heroH1b:'منزلك المثالي', heroH1c:'في أفريقيا — بدون متاعب',
+    heroSubtitle:'السوق الشامل الذي يربط المستأجرين وأصحاب المنازل والفنيين والسائقين في 50 دولة.',
+    proofUsers:'مستخدم سعيد في 50 دولة',
+    heroCta1:'ابدأ الاستكشاف', heroCta2:'كيف يعمل',
+    mockHouse:'منزل', mockHouseTitle:'شقة حديثة 3 غرف نوم',
+    mockTech:'فني', mockTechTitle:'إصلاح حوض المطبخ',
+    mockDriver:'سائق', mockDriverTitle:'نقل شقة 3 غرف نوم',
+    mockBudget:'ميزانية', mockBudget2:'ميزانية',
+    mockPaid:'تم استلام الدفع', mockCommission:'العمولة 15,000 FCFA → المشرف',
+    statCountries:'دولة', statLanguages:'لغة', statUsers:'مستخدم نشط', statSatisfaction:'رضا',
+    featuresLabel:'المميزات', featuresTitle:'كل ما تحتاجه للعثور على منزلك والانتقال إليه',
+    featuresSubtitle:'من تصفح المنازل إلى توظيف عمال النقل — كل خطوة مدمجة في منصة واحدة.',
+    feat1Title:'تصفح المنازل حسب المنطقة', feat1Desc:'ابحث في 50 دولة مع مناطق فرعية وشوارع مفصلة.',
+    feat2Title:'فتح المعلومات الآمن', feat2Desc:'الصور والأوصاف مرئية دائماً. ادفع 350 FCFA فقط عندما تريد رؤية جهة اتصال المالك.',
+    feat3Title:'Orange Money، MTN، البنك', feat3Desc:'ادفع كما تفضل — محفظة موبايل أو تحويل بنكي دولي.',
+    feat4Title:'وظف فنيين', feat4Desc:'سباكين، كهربائيين، دهانين، نجارين — انشر وظيفة وتلقى اتصالاً.',
+    feat5Title:'احجز سائقين ونقل', feat5Desc:'من سيارات صغيرة إلى شاحنات كبيرة.',
+    feat6Title:'دردشة فورية', feat6Desc:'راسل المالكين ومقدمي الخدمات مباشرة.',
+    feat7Title:'المفضلة والتقييمات', feat7Desc:'احفظ المنازل في مفضلتك. اترك تقييمات 5 نجوم.',
+    feat8Title:'برنامج الإحالة', feat8Desc:'ادعُ أصدقاء واربح 500 FCFA لكل إحالة.',
+    feat9Title:'لوحة المشرف', feat9Desc:'تحكم كامل في المستخدمين والمنازل والمعاملات والحجوزات.',
+    howLabel:'كيف يعمل', howTitle:'منزلك في 4 خطوات بسيطة',
+    howSubtitle:'من التسجيل إلى الانتقال — العملية كاملة تستغرق دقائق.',
+    step1Title:'أنشئ حسابك', step1Desc:'سجل ببريد Gmail والهاتف. تحقق برمز OTP مكون من 5 أرقام.',
+    step2Title:'ابحث وتصفح', step2Desc:'اختر بلدك ومنطقتك وشارعك.',
+    step3Title:'افتح و دردش', step3Desc:'ادفع 350 FCFA لفتح جهة اتصال المالك وتفعيل الدردشة.',
+    step4Title:'ادفع وانتقل', step4Desc:'ادفع الإيجار بأمان عبر Orange Money أو MTN أو البنك.',
+    techLabel:'الخدمات', techTitle:'وظف فنيين وسائقين موثوقين',
+    techSubtitle:'أشخاص حقيقيون، تقييمات حقيقية، وظائف حقيقية — جاهزون للمساعدة.',
+    bmLabel:'تطبيق مصاحب', bmTitle:'BUILD MANAGER — إدارة العقارات والمستأجرين',
+    bmSubtitle:'بعد العثور على منزلك في I NEED A HOME، استخدم BUILD MANAGER لإدارة العقود والمدفوعات والمستأجرين.',
+    bmFeat1Title:'عقود رقمية', bmFeat1Desc:'أنشئ عقود مستأجرين احترافية مع حسابات تلقائية للتواريخ والإيجارات والفواتير.',
+    bmFeat2Title:'إيصالات رمز QR', bmFeat2Desc:'كل عقد ينشئ رمز QR قابل للمسح مع كل التفاصيل.',
+    bmFeat3Title:'إشعارات ذكية', bmFeat3Desc:'تذكيرات قبل 5 أيام لمدفوعات الإيجار. تنبيهات التأخير بالأحمر.',
+    bmFeat4Title:'Mobile Money', bmFeat4Desc:'ادفع عبر MTN (*126#) أو Orange (#150#) مع إيصالات فورية.',
+    bmFeat5Title:'5 لغات', bmFeat5Desc:'الإنجليزية والفرنسية والإسبانية والهولندية والعربية — ترجمة كاملة مع دعم RTL.',
+    bmFeat6Title:'دردشات جماعية', bmFeat6Desc:'الملاك ينشئون دردشات جماعية للتواصل مع جميع المستأجرين.',
+    bmBadge1:'QR على كل إيصال', bmBadge2:'تنبيهات 5 أيام', bmBadge3:'MTN · Orange · البنك',
+    bmBadge4:'5 لغات', bmBadge5:'دردشات جماعية', bmBadge6:'دعوات المديرين',
+    bmCta:'افتح BUILD MANAGER',
+    testLabel:'الشهادات', testTitle:'محبوب من المستخدمين في جميع أنحاء أفريقيا',
+    testSubtitle:'قصص حقيقية من أشخاص حقيقيين وجدوا منزلهم على منصتنا.',
+    test1Quote:'"وجدت شقة جميلة من 3 غرف في ياوندي في يومين فقط."', test1Loc:'ياوندي، الكاميرون',
+    test2Quote:'"كمالك منزل، نشرت شقتي مجاناً وتلقيت 15 استفساراً في الأسبوع الأول."', test2Loc:'دوالا، الكاميرون',
+    test3Quote:'"كنت بحاجة إلى سباك بشكل عاجل. نشرت طلباً، تلقيت 3 ردود في ساعة واحدة."', test3Loc:'بافوسام، الكاميرون',
+    pricingLabel:'الأسعار', pricingTitle:'أسعار بسيطة وشفافة',
+    pricingSubtitle:'مجاني للانضمام. ادفع فقط عندما تفتح خدمة. جميع الأسعار بالفرنك.',
+    pricePopular:'شائع',
+    price1Title:'باحث عن منزل', price1Cost:'مجاني', price1Desc:'تصفح واستكشف',
+    price1Feat1:'تصفح غير محدود', price1Feat2:'15 عرض صورة مجاني', price1Feat3:'ابحث حسب المنطقة والشارع', price1Feat4:'احفظ المفضلة', price1Feat5:'350 FCFA لكل فتح', price1Cta:'ابدأ',
+    price2Title:'مالك منزل', price2PerTxn:'/معاملة', price2Desc:'فقط عندما تحصل على أموالك',
+    price2Feat1:'انشر المنازل مجاناً', price2Feat2:'100 صورة مجانية', price2Feat3:'موقع GPS على الخريطة', price2Feat4:'دردشة مباشرة مع المستأجرين', price2Feat5:'مدفوعات تلقائية', price2Cta:'انشر منزلك',
+    price3Title:'فني / سائق', price3Unit:'FCFA', price3Desc:'لكل اجتماع موثق',
+    price3Feat1:'تصفح الوظائف المفتوحة', price3Feat2:'10 اجتماعات مجانية', price3Feat3:'كشف جهة الاتصال المباشر', price3Feat4:'دردشة مع العملاء', price3Feat5:'ابنِ سمعتك', price3Cta:'ابدأ الربح',
+    ctaTitle:'هل أنت مستعد للعثور على منزلك؟', ctaDesc:'انضم إلى آلاف المستخدمين الذين يجدون مكانهم المثالي في 50 دولة.',
+    ctaPrimary:'ابدأ الآن — مجاناً', ctaSecondary:'اقرأ الأسئلة',
+    socialLabel:'تواصل معنا', socialTitle:'اتصل بنا',
+    socialSubtitle:'تابعنا على وسائل التواصل الاجتماعي للتحديثات والنصائح والميزات الجديدة',
+    socialFacebookDesc:'أعجب بصفحتنا للتحديثات', socialTiktokDesc:'شاهد فيديوهات قصيرة ونصائح',
+    socialTelegramDesc:'انضم إلى قناتنا', socialInstagramDesc:'تابع للمنشورات اليومية',
+    faqLabel:'الأسئلة', faqTitle:'الأسئلة المتكررة', faqSubtitle:'كل ما تحتاج معرفته قبل البدء.',
+    faq1Q:'هل استخدام المنصة مجاني؟', faq1A:'نعم! التسجيل والتصفح مجانيان 100%. تدفع فقط عندما تختار فتح خدمة.',
+    faq2Q:'كيف تعمل المدفوعات؟', faq2A:'نقبل Orange Money و MTN Mobile Money والتحويلات البنكية. يتلقى المشرف عمولة 10%.',
+    faq3Q:'هل معلوماتي الشخصية آمنة؟', faq3A:'نعم. رقم هاتفك مخفي حتى يتم الدفع. جميع المعاملات مسجلة مع إيصالات.',
+    faq4Q:'ما الدول المدعومة؟', faq4A:'ندعم حالياً 50 دولة في أفريقيا وأوروبا وآسيا.',
+    faq5Q:'كيف أتواصل مع المشرف؟', faq5A:'يمكنك الدردشة مع المشرف مباشرة من المنصة، أو مراسلتنا عبر البريد الإلكتروني.',
+    faq6Q:'هل يمكنني نشر منزلي مجاناً؟', faq6A:'نعم! يمكن للملاك نشر إعلانات غير محدودة مجاناً.',
+    faq7Q:'ما هو برنامج الإحالة؟', faq7A:'ادعُ أصدقاء واربح 500 FCFA لكل إحالة ناجحة.',
+    faq8Q:'كيف أبلغ عن مشكلة؟', faq8A:'استخدم الدردشة داخل التطبيق لمراسلة المشرف مباشرة.',
+    footerBrand:'أحتاج منزلاً', footerDesc:'السوق الرائد للإسكان والخدمات في أفريقيا. بُني بحب في الكاميرون بواسطة BAME OLIVIER K.',
+    footerAuthor:'المؤلف:', footerVersion:'الإصدار:', footerCopyright:'© 2025', footerRights:'جميع الحقوق محفوظة',
+    footerProduct:'المنتج', footerLaunch:'تشغيل التطبيق', footerBuildManager:'Build Manager', footerFeatures:'المميزات', footerPricing:'الأسعار',
+    footerSupport:'الدعم', footerFaq:'الأسئلة', footerEmail:'راسلنا', footerSocial:'تواصل اجتماعي',
+    footerLegal:'قانوني', footerTerms:'شروط الخدمة', footerPrivacy:'سياسة الخصوصية', footerCookies:'سياسة الكوكيز', footerContact:'اتصل',
+    footerMade:'صُنع بحب 💙 في الكاميرون · يخدم 50 دولة · 10 لغات'
+  },
+  nl: {
+    navBrand:'IK HEB EEN HUIS NODIG', navSubtitle:'JE VEUX UNE MAISON',
+    navFeatures:'Functies', navHow:'Hoe het werkt', navBuildManager:'Build Manager',
+    navPricing:'Prijzen', navConnect:'Contact', navFaq:'FAQ', navCta:'Probeer Gratis',
+    badgeLive:'Live in 50 Landen', badgeLang:'10 Talen', badgePay:'Directe Betalingen',
+    heroH1a:'Vind Uw', heroH1b:'Perfecte Huis', heroH1c:'in Afrika — Zonder Gedoe',
+    heroSubtitle:'De alles-in-één marktplaats die huurders, huiseigenaren, technici en chauffeurs in 50 landen verbindt.',
+    proofUsers:'blije gebruikers in 50 landen',
+    heroCta1:'Begin met Verkennen', heroCta2:'Zie Hoe Het Werkt',
+    mockHouse:'Huis', mockHouseTitle:'Modern 3-kamer appartement',
+    mockTech:'Technicus', mockTechTitle:'Lekkende gootsteen repareren',
+    mockDriver:'Chauffeur', mockDriverTitle:'3-kamer appartement verhuizen',
+    mockBudget:'budget', mockBudget2:'budget',
+    mockPaid:'Betaling Ontvangen', mockCommission:'Commissie 15,000 FCFA → Admin',
+    statCountries:'Landen', statLanguages:'Talen', statUsers:'Actieve Gebruikers', statSatisfaction:'Tevredenheid',
+    featuresLabel:'Functies', featuresTitle:'Alles Wat U Nodig Heeft om Uw Huis te Vinden',
+    featuresSubtitle:'Van huizen doorzoeken tot verhuizers inhuren — elke stap is ingebouwd in één platform.',
+    feat1Title:'Huizen Zoeken per Regio', feat1Desc:'Zoek in 50 landen met gedetailleerde regio\'s, subregio\'s en straten.',
+    feat2Title:'Veilige Informatie Ontgrendeling', feat2Desc:'Foto\'s en beschrijvingen zijn altijd zichtbaar. Betaal 350 FCFA alleen wanneer u het contact van de eigenaar wilt zien.',
+    feat3Title:'Orange Money, MTN, Bank', feat3Desc:'Betaal zoals u wilt — mobiel geld of internationale bankoverschrijving.',
+    feat4Title:'Technici Inhuren', feat4Desc:'Loodgieters, elektriciens, schilders, timmerlieden — plaats een opdracht.',
+    feat5Title:'Chauffeurs & Verhuizers Boeken', feat5Desc:'Van kleine auto\'s tot grote vrachtwagens.',
+    feat6Title:'Realtime Chat', feat6Desc:'Stuur berichten naar eigenaren en dienstverleners direct.',
+    feat7Title:'Favorieten & Beoordelingen', feat7Desc:'Sla huizen op in uw favorieten. Laat 5-sterren beoordelingen achter.',
+    feat8Title:'Verwijzingsprogramma', feat8Desc:'Nodig vrienden uit en verdien 500 FCFA per verwijzing.',
+    feat9Title:'Admin Dashboard', feat9Desc:'Volledige controle over gebruikers, huizen, transacties en boekingen.',
+    howLabel:'Hoe het werkt', howTitle:'Uw Huis in 4 Eenvoudige Stappen',
+    howSubtitle:'Van registratie tot verhuizing — het hele proces duurt minuten.',
+    step1Title:'Maak Uw Account', step1Desc:'Registreer met uw Gmail-adres en telefoon. Verifieer met een 5-cijferige OTP.',
+    step2Title:'Zoeken & Verkennen', step2Desc:'Kies uw land, regio en straat. Blader door huizen, technici en chauffeurs.',
+    step3Title:'Ontgrendelen & Chatten', step3Desc:'Betaal 350 FCFA om het contact van de eigenaar te ontgrendelen en chat te activeren.',
+    step4Title:'Betalen & Verhuizen', step4Desc:'Betaal huur veilig via Orange Money, MTN of bank.',
+    techLabel:'Diensten', techTitle:'Geverifieerde Technici & Chauffeurs Inhuren',
+    techSubtitle:'Echte mensen, echte beoordelingen, echte banen — klaar om te helpen.',
+    bmLabel:'Begeleidende App', bmTitle:'BUILD MANAGER — Huurder- & Vastgoedbeheer',
+    bmSubtitle:'Zodra u uw huis heeft gevonden op I NEED A HOME, gebruik BUILD MANAGER om contracten, betalingen en huurders te beheren.',
+    bmFeat1Title:'Digitale Contracten', bmFeat1Desc:'Maak professionele huurcontracten met automatische datumberekeningen, huurtotalen en nutsvoorzieningen.',
+    bmFeat2Title:'QR-code Bonnen', bmFeat2Desc:'Elk contract genereert een scanbare QR-code met alle details.',
+    bmFeat3Title:'Slimme Meldingen', bmFeat3Desc:'5-dagen vooraf herinneringen voor huurbetalingen. Achterstallige waarschuwingen in rood.',
+    bmFeat4Title:'Mobile Money', bmFeat4Desc:'Betaal via MTN (*126#) of Orange (#150#) met directe bonnen.',
+    bmFeat5Title:'5 Talen', bmFeat5Desc:'Engels, Frans, Spaans, Nederlands, Arabisch — volledige vertaling met RTL-ondersteuning.',
+    bmFeat6Title:'Groepschats', bmFeat6Desc:'Eigenaren maken groepschats om met alle huurders te communiceren.',
+    bmBadge1:'QR op elke bon', bmBadge2:'5-dagen meldingen', bmBadge3:'MTN · Orange · Bank',
+    bmBadge4:'5 talen', bmBadge5:'Groepschats', bmBadge6:'Manager-uitnodigingen',
+    bmCta:'Open BUILD MANAGER',
+    testLabel:'Getuigenissen', testTitle:'Geliefd bij Gebruikers in Heel Afrika',
+    testSubtitle:'Echte verhalen van echte mensen die hun huis op ons platform hebben gevonden.',
+    test1Quote:'"Ik vond in slechts 2 dagen een prachtig 3-kamer appartement in Yaoundé."', test1Loc:'Yaoundé, Kameroen',
+    test2Quote:'"Als huiseigenaar plaatste ik mijn appartement gratis en kreeg 15 aanvragen in de eerste week."', test2Loc:'Douala, Kameroen',
+    test3Quote:'"Ik had dringend een loodgieter nodig. Verzoek geplaatst, 3 reacties in 1 uur."', test3Loc:'Bafoussam, Kameroen',
+    pricingLabel:'Prijzen', pricingTitle:'Eenvoudige, Transparante Prijzen',
+    pricingSubtitle:'Gratis om lid te worden. Betaal alleen wanneer u een dienst ontgrendelt. Alle prijzen in FCFA.',
+    pricePopular:'POPULAIR',
+    price1Title:'Huizenzoeker', price1Cost:'Gratis', price1Desc:'Bladeren & verkennen',
+    price1Feat1:'Onbeperkt browsen', price1Feat2:'15 gratis afbeeldingsweergaven', price1Feat3:'Zoek op regio & straat', price1Feat4:'Favorieten opslaan', price1Feat5:'350 FCFA per ontgrendeling', price1Cta:'Aan de slag',
+    price2Title:'Huiseigenaar', price2PerTxn:'/txn', price2Desc:'Alleen wanneer u betaald wordt',
+    price2Feat1:'Plaats huizen gratis', price2Feat2:'100 gratis foto\'s', price2Feat3:'GPS-kaartlocatie', price2Feat4:'Direct chatten met huurders', price2Feat5:'Automatische uitbetalingen', price2Cta:'Plaats Uw Huis',
+    price3Title:'Technicus / Chauffeur', price3Unit:'FCFA', price3Desc:'Per geverifieerde ontmoeting',
+    price3Feat1:'Blader door open opdrachten', price3Feat2:'10 gratis ontmoetingen', price3Feat3:'Directe contactonthulling', price3Feat4:'Chat met klanten', price3Feat5:'Bouw uw reputatie op', price3Cta:'Begin met Verdienen',
+    ctaTitle:'Klaar om Uw Huis te Vinden?', ctaDesc:'Sluit u aan bij duizenden gebruikers die hun perfecte plek in 50 landen vinden.',
+    ctaPrimary:'Begin Nu — Het is Gratis', ctaSecondary:'Lees FAQ',
+    socialLabel:'Neem Contact Op', socialTitle:'Verbind Met Ons',
+    socialSubtitle:'Volg ons op sociale media voor updates, tips en nieuwe functies',
+    socialFacebookDesc:'Like onze pagina voor updates', socialTiktokDesc:'Bekijk korte video\'s & tips',
+    socialTelegramDesc:'Word lid van ons kanaal', socialInstagramDesc:'Volg voor dagelijkse berichten',
+    faqLabel:'FAQ', faqTitle:'Veelgestelde Vragen', faqSubtitle:'Alles wat u moet weten voordat u begint.',
+    faq1Q:'Is het gratis om het platform te gebruiken?', faq1A:'Ja! Registratie en browsen zijn 100% gratis. U betaalt alleen wanneer u ervoor kiest een dienst te ontgrendelen.',
+    faq2Q:'Hoe werken betalingen?', faq2A:'We accepteren Orange Money, MTN Mobile Money en bankoverschrijvingen.',
+    faq3Q:'Zijn mijn persoonlijke gegevens veilig?', faq3A:'Ja. Uw telefoonnummer is verborgen totdat er een betaling is gedaan.',
+    faq4Q:'Welke landen worden ondersteund?', faq4A:'We ondersteunen momenteel 50 landen in Afrika, Europa en Azië.',
+    faq5Q:'Hoe neem ik contact op met de beheerder?', faq5A:'U kunt rechtstreeks vanuit het platform met de beheerder chatten.',
+    faq6Q:'Kan ik mijn huis gratis plaatsen?', faq6A:'Ja! Huiseigenaren kunnen onbeperkt gratis advertenties plaatsen.',
+    faq7Q:'Wat is het verwijzingsprogramma?', faq7A:'Nodig vrienden uit en verdien 500 FCFA per succesvolle verwijzing.',
+    faq8Q:'Hoe meld ik een probleem?', faq8A:'Gebruik de in-app chat om de beheerder direct te berichten.',
+    footerBrand:'IK HEB EEN HUIS NODIG', footerDesc:'Afrika\'s toonaangevende marktplaats voor wonen en diensten.',
+    footerAuthor:'Auteur:', footerVersion:'Versie:', footerCopyright:'© 2025', footerRights:'Alle rechten voorbehouden',
+    footerProduct:'Product', footerLaunch:'Start App', footerBuildManager:'Build Manager', footerFeatures:'Functies', footerPricing:'Prijzen',
+    footerSupport:'Ondersteuning', footerFaq:'FAQ', footerEmail:'E-mail Ons', footerSocial:'Sociaal',
+    footerLegal:'Juridisch', footerTerms:'Servicevoorwaarden', footerPrivacy:'Privacybeleid', footerCookies:'Cookiebeleid', footerContact:'Contact',
+    footerMade:'Gemaakt met 💙 in Kameroen · 50 landen · 10 talen'
+  }
+};
+
+/* ==================== I18N ==================== */
+let currentLang = 'en';
+function changeLanguage(lang) {
+  if (!TRANSLATIONS[lang]) lang = 'en';
+  currentLang = lang;
+  const t = TRANSLATIONS[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key]) el.textContent = t[key];
+  });
+  document.documentElement.lang = lang;
+  document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  const labels = { en:'EN', fr:'FR', es:'ES', de:'DE', pt:'PT', ar:'AR', nl:'NL' };
+  const flagIds = { en:'f-en', fr:'f-fr', es:'f-es', de:'f-de', pt:'f-pt', ar:'f-ar', nl:'f-nl' };
+  const labelEl = document.getElementById('langLabel');
+  if (labelEl) labelEl.textContent = labels[lang] || 'EN';
+  const flagEl = document.querySelector('.lang-btn svg.flag use');
+  if (flagEl) flagEl.setAttribute('href', '#' + (flagIds[lang] || 'f-en'));
+  document.getElementById('langMenu').classList.remove('open');
+  try { localStorage.setItem('lang', lang); } catch(e) {}
+}
+function toggleLangMenu(e) {
+  e.stopPropagation();
+  document.getElementById('langMenu').classList.toggle('open');
+}
+document.addEventListener('click', () => {
+  const m = document.getElementById('langMenu');
+  if (m) m.classList.remove('open');
+});
+
+/* ==================== NAV ==================== */
+function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+/* ==================== FAQ ==================== */
+function toggleFaq(el) { el.classList.toggle('open'); }
+
+/* ==================== FADE-IN ==================== */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+/* ==================== STAT COUNTERS ==================== */
+const counters = document.querySelectorAll('[data-count]');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = parseInt(el.getAttribute('data-count'), 10);
+    const suffix = el.getAttribute('data-suffix') || '';
+    const duration = 1600;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.floor(target * eased).toLocaleString() + (p === 1 ? suffix : '');
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => counterObserver.observe(c));
+
+/* ==================== HERO FILM SLIDESHOW (5 modern houses/furniture with people) ==================== */
+(function heroFilm() {
+  const slides = document.querySelectorAll('#heroFilm .slide');
+  if (!slides.length) return;
+  let idx = 0;
+  setInterval(() => {
+    slides[idx].classList.remove('active');
+    idx = (idx + 1) % slides.length;
+    slides[idx].classList.add('active');
+  }, 4200);
+})();
+
+/* ==================== RESTORE LANG ==================== */
+try {
+  const saved = localStorage.getItem('lang');
+  if (saved && TRANSLATIONS[saved]) changeLanguage(saved);
+} catch(e) {}
+</script>
+</body>
+</html>

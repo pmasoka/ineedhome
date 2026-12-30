@@ -1,0 +1,3412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="author" content="BAME OLIVIER K.">
+  <title>BUILD MANAGER v3.0 — by BAME OLIVIER K.</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <style>
+/* ==================== RESET & BASE ==================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #0ea5e9;
+  --primary-dark: #0284c7;
+  --accent: #f59e0b;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --bg: #0f172a;
+  --bg-card: #1e293b;
+  --bg-input: #0b1222;
+  --border: #334155;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --nav-height: 68px;
+  --header-height: 64px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding-bottom: calc(var(--nav-height) + 12px);
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, h4 { font-weight: 600; color: #f8fafc; }
+h2 { font-size: 1.3rem; margin-bottom: 4px; }
+h3 { font-size: 1.05rem; margin-bottom: 10px; }
+p { color: var(--text-muted); font-size: 0.9rem; }
+.muted { color: var(--text-muted); }
+.small { font-size: 0.78rem; }
+
+/* ==================== HEADER ==================== */
+.app-header {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  height: var(--header-height); padding: 0 10px;
+  background: linear-gradient(135deg, #0c4a6e, #0f172a);
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+}
+.header-left { display: flex; gap: 4px; }
+.header-right { display: flex; align-items: center; gap: 6px; }
+.nav-arrow {
+  background: var(--bg-input); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text); width: 32px; height: 32px;
+  cursor: pointer; font-size: 1.1rem;
+}
+.nav-arrow:hover { border-color: var(--primary); color: var(--primary); }
+.menu-btn {
+  background: transparent; border: none; font-size: 1.3rem;
+  color: var(--text); cursor: pointer; padding: 4px 8px;
+}
+.logo-area { flex: 1; text-align: center; }
+.logo-area h1 { font-size: 1rem; letter-spacing: 1.2px; color: #fff; }
+.subtitle { font-size: 0.6rem; color: var(--primary); letter-spacing: 1.5px; display: block; }
+.author-credit { font-size: 0.52rem; color: #64748b; display: block; font-style: italic; }
+.live-clock {
+  font-size: 0.68rem; color: var(--accent); font-family: monospace;
+  background: var(--bg-input); padding: 3px 8px; border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.notif-bell {
+  background: transparent; border: none; font-size: 1.15rem;
+  color: var(--text); cursor: pointer; position: relative;
+}
+.notif-count {
+  position: absolute; top: -4px; right: -4px; background: var(--danger);
+  color: #fff; font-size: 0.6rem; border-radius: 50%;
+  width: 16px; height: 16px; display: inline-flex;
+  align-items: center; justify-content: center; font-weight: 700;
+}
+.badge {
+  font-size: 0.66rem; padding: 3px 8px; border-radius: 20px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* ==================== LANGUAGE SWITCHER ==================== */
+.lang-switcher {
+  background: var(--bg-input);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+.lang-switcher:focus { outline: none; border-color: var(--primary); }
+
+/* ==================== RTL SUPPORT (ARABIC) ==================== */
+body[dir="rtl"] { direction: rtl; }
+body[dir="rtl"] .header-left { flex-direction: row-reverse; }
+body[dir="rtl"] .header-right { flex-direction: row-reverse; }
+body[dir="rtl"] .contract-receipt-left,
+body[dir="rtl"] .contract-receipt-right,
+body[dir="rtl"] .contract-receipt-body,
+body[dir="rtl"] .contract-receipt-footer { direction: rtl; }
+body[dir="rtl"] .contract-receipt-right { text-align: left; }
+body[dir="rtl"] .contract-receipt-footer .cr-owner { text-align: left; }
+body[dir="rtl"] .menu-drawer { left: auto; right: -260px; border-right: none; border-left: 1px solid var(--border); }
+body[dir="rtl"] .menu-drawer.open { right: 0; }
+body[dir="rtl"] .notif-panel { right: auto; left: 12px; }
+body[dir="rtl"] .tenant-card { border-left: none; border-right: 4px solid var(--success); }
+body[dir="rtl"] .tenant-card.overdue { border-right-color: var(--danger); }
+body[dir="rtl"] .tenant-card.due-soon { border-right-color: var(--accent); }
+body[dir="rtl"] .notif-item { border-left: none; border-right: 3px solid var(--primary); }
+body[dir="rtl"] .notif-item.unread { border-right-color: var(--accent); }
+body[dir="rtl"] .notif-item.urgent { border-right-color: var(--danger); }
+
+/* ==================== MAIN ==================== */
+#appMain { max-width: 900px; margin: 0 auto; padding: 16px; }
+.page { display: none; animation: fadeIn 0.25s ease; }
+.page.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-header { margin-bottom: 16px; }
+.hidden { display: none !important; }
+
+/* ==================== PANELS ==================== */
+.panel {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px; margin-bottom: 16px;
+}
+
+/* ==================== BUTTONS ==================== */
+button {
+  font-family: inherit; cursor: pointer; border: none;
+  border-radius: 10px; padding: 10px 16px;
+  font-size: 0.88rem; font-weight: 600; transition: all 0.15s;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary {
+  background: var(--bg-input); color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { border-color: var(--primary); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: #dc2626; }
+.btn-large { width: 100%; padding: 14px; font-size: 1rem; }
+.btn-block { display: block; width: 100%; margin-bottom: 8px; }
+.btn-small { padding: 6px 12px; font-size: 0.78rem; }
+
+/* ==================== INPUTS ==================== */
+input, select, textarea {
+  width: 100%; padding: 10px 12px; margin-bottom: 10px;
+  background: var(--bg-input); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--text);
+  font-size: 0.9rem; font-family: inherit;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+label {
+  display: block; font-size: 0.82rem; font-weight: 500;
+  color: var(--text-muted); margin-bottom: 4px; margin-top: 6px;
+}
+.checkbox-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.checkbox-row input { width: auto; margin: 0; }
+.row { display: flex; gap: 8px; }
+.row select { flex: 0 0 100px; }
+.row input { flex: 1; }
+
+/* ==================== ENTRY HERO ==================== */
+.entry-hero {
+  text-align: center; padding: 30px 16px 20px;
+  background: linear-gradient(135deg, #0c4a6e, #082f49);
+  border-radius: 16px; margin-bottom: 20px;
+}
+.entry-hero h1 { font-size: 2rem; color: #fff; letter-spacing: 2px; }
+.entry-hero p { color: #93c5fd; font-size: 0.9rem; margin-top: 4px; }
+.entry-author {
+  display: block; color: #64748b; font-size: 0.7rem;
+  font-style: italic; margin-top: 8px;
+}
+
+/* ==================== STATUS CARDS ==================== */
+.status-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.status-card {
+  background: var(--bg-input); border: 2px solid var(--border);
+  border-radius: 14px; padding: 20px 14px;
+  text-align: center; cursor: pointer; transition: all 0.2s;
+}
+.status-card:hover {
+  border-color: var(--primary); background: #082f49;
+  transform: translateY(-2px);
+}
+.status-card:active { transform: translateY(0); }
+.status-emoji { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+.status-card h4 { color: #fff; font-size: 1rem; margin-bottom: 6px; }
+.status-card p { color: var(--text-muted); font-size: 0.78rem; line-height: 1.4; }
+
+/* ==================== LOGIN TABS ==================== */
+.login-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.login-tab {
+  flex: 1; padding: 10px;
+  background: var(--bg-input); border: 1px solid var(--border);
+  color: var(--text-muted); border-radius: 8px;
+  font-weight: 600; cursor: pointer; transition: all 0.15s;
+}
+.login-tab.active {
+  background: var(--primary); color: #fff;
+  border-color: var(--primary);
+}
+
+/* ==================== BOTTOM NAV ==================== */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: var(--nav-height); display: flex;
+  justify-content: space-around; align-items: center;
+  background: #0b1222; border-top: 1px solid var(--border);
+  z-index: 200;
+}
+.nav-btn {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: transparent; color: var(--text-muted);
+  padding: 6px 2px; font-size: 0.6rem;
+}
+.nav-btn.active { color: var(--primary); }
+.nav-icon { font-size: 1.2rem; }
+.nav-label { font-size: 0.6rem; }
+
+/* ==================== TENANT CARDS ==================== */
+.tenant-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-left: 4px solid var(--success);
+  border-radius: 12px; padding: 14px; margin-bottom: 10px;
+}
+.tenant-card.overdue { border-left-color: var(--danger); background: #1a0a0a; }
+.tenant-card.due-soon { border-left-color: var(--accent); background: #1a1a0a; }
+.tenant-card h4 { color: #fff; font-size: 1rem; margin-bottom: 4px; }
+.tenant-card .tc-meta {
+  font-size: 0.78rem; color: var(--text-muted); margin-bottom: 2px;
+}
+.tenant-card .tc-status {
+  display: inline-block; padding: 2px 8px; border-radius: 10px;
+  font-size: 0.7rem; font-weight: 700; margin-top: 6px;
+}
+.tc-status.paid { background: #052e16; color: var(--success); }
+.tc-status.due { background: #422006; color: var(--accent); }
+.tc-status.overdue { background: #7f1d1d; color: #fecaca; }
+.tenant-card .tc-actions {
+  display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap;
+}
+
+/* ==================== STAT ROW ==================== */
+.stat-row {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px; margin: 10px 0;
+}
+.stat-box {
+  background: var(--bg-input); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px; text-align: center;
+}
+.stat-box .num { font-size: 1.3rem; font-weight: 700; color: var(--primary); }
+.stat-box .lbl { font-size: 0.7rem; color: var(--text-muted); }
+
+/* ==================== CHAT ==================== */
+.chat-container {
+  display: grid; grid-template-columns: 200px 1fr;
+  gap: 12px; height: calc(100vh - var(--header-height) - var(--nav-height) - 64px);
+  min-height: 360px;
+}
+.chat-sidebar {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 10px; overflow-y: auto;
+}
+.chat-main {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 14px; display: flex; flex-direction: column;
+}
+.chat-header {
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  font-weight: 600;
+}
+.chat-messages {
+  flex: 1; overflow-y: auto; padding: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.chat-msg {
+  max-width: 75%; padding: 8px 12px; border-radius: 10px;
+  font-size: 0.85rem;
+}
+.chat-msg.mine { align-self: flex-end; background: var(--primary); color: #fff; }
+.chat-msg.theirs { align-self: flex-start; background: var(--bg-input); }
+.chat-input-area {
+  display: flex; gap: 6px; padding: 10px;
+  border-top: 1px solid var(--border);
+}
+.chat-input-area input { margin: 0; flex: 1; }
+.chat-contact {
+  padding: 8px 10px; border-radius: 8px;
+  cursor: pointer; font-size: 0.85rem; margin-bottom: 4px;
+}
+.chat-contact:hover, .chat-contact.active { background: var(--bg-input); }
+
+/* ==================== GROUP CHATS ==================== */
+.group-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px; margin-bottom: 10px;
+}
+.group-card h4 { color: #fff; margin-bottom: 6px; }
+.group-card .gc-meta { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ==================== MODAL ==================== */
+.modal {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
+  display: none; align-items: center; justify-content: center;
+  z-index: 1100; padding: 16px;
+}
+.modal.open { display: flex; }
+.modal-content {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px; width: 100%;
+  max-width: 420px; max-height: 85vh; max-height: 85dvh; overflow-y: auto;
+  animation: slideUp 0.25s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.modal-content h3 { margin-bottom: 12px; }
+
+/* ==================== CAMERA ==================== */
+#cameraFeed {
+  width: 100%; height: auto; max-height: 320px;
+  object-fit: contain; display: block; border-radius: 12px;
+  margin-bottom: 12px; background: #000;
+}
+.camera-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.camera-controls button { flex: 1; min-width: 100px; }
+
+/* ==================== PREVIEW BOX ==================== */
+.preview-box {
+  background: var(--bg-input); border: 1px dashed var(--border);
+  border-radius: 8px; padding: 6px; min-height: 92px;
+  font-size: 0.8rem; color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 4px;
+}
+.preview-box img { max-height: 80px; max-width: 100%; border-radius: 4px; }
+
+/* ==================== NOTIFICATION PANEL ==================== */
+.notif-panel {
+  position: fixed; top: calc(var(--header-height) + 8px); right: 12px;
+  width: 320px; max-width: calc(100vw - 24px);
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px; z-index: 500;
+  display: none; max-height: 70vh; overflow-y: auto;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+.notif-panel.open { display: block; }
+.notif-header {
+  display: flex; justify-content: space-between; margin-bottom: 8px;
+}
+.notif-item {
+  padding: 8px 10px; border-radius: 8px; background: var(--bg-input);
+  margin-bottom: 6px; font-size: 0.8rem;
+  border-left: 3px solid var(--primary);
+}
+.notif-item.unread { border-left-color: var(--accent); background: #1a1a0a; }
+.notif-item.urgent { border-left-color: var(--danger); background: #1a0a0a; }
+.notif-item .notif-date {
+  font-size: 0.65rem; color: var(--text-muted);
+  display: block; margin-top: 3px;
+}
+
+/* ==================== MENU DRAWER ==================== */
+.menu-drawer {
+  position: fixed; top: 0; left: -260px; width: 260px; height: 100vh;
+  background: #0b1222; border-right: 1px solid var(--border);
+  padding: 20px 16px; z-index: 1000; transition: left 0.25s;
+  overflow-y: auto;
+}
+.menu-drawer.open { left: 0; }
+.menu-drawer h3 { margin-bottom: 16px; }
+.menu-drawer button {
+  display: block; width: 100%; text-align: left;
+  background: transparent; color: var(--text);
+  padding: 10px 12px; border-radius: 8px;
+  margin-bottom: 4px; border: none; font-size: 0.9rem;
+}
+.menu-drawer button:hover { background: var(--bg-card); }
+.menu-drawer hr { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
+.overlay {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  z-index: 999; display: none;
+}
+.overlay.open { display: block; }
+
+/* ==================== NOTIFICATION BAR ==================== */
+.notification-bar {
+  position: fixed; top: -200px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--success); color: #fff;
+  padding: 12px 24px; border-radius: 10px;
+  font-size: 0.88rem; font-weight: 600; z-index: 2000;
+  transition: top 0.3s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  max-width: 500px; width: max-content; text-align: center;
+}
+.notification-bar.show { top: 20px; }
+.notification-bar.error { background: var(--danger); }
+
+/* ==================== ACCESS CODE BOX ==================== */
+.access-code-box {
+  background: #082f49; border: 2px solid var(--primary);
+  border-radius: 12px; padding: 20px; text-align: center;
+  margin: 16px 0;
+}
+.access-code-box .code {
+  font-family: monospace; font-size: 2.5rem;
+  font-weight: 800; color: var(--primary);
+  letter-spacing: 8px; display: block; margin: 10px 0;
+}
+.access-code-box .label { font-size: 0.8rem; color: var(--text-muted); }
+
+/* ==================== RECEIPT ==================== */
+.receipt {
+  background: #052e16; border: 1px solid var(--success);
+  border-radius: 14px; padding: 16px; margin-top: 12px;
+}
+.receipt-row {
+  display: flex; justify-content: space-between;
+  padding: 5px 0; font-size: 0.82rem;
+  border-bottom: 1px dashed rgba(34, 197, 94, 0.25);
+}
+.receipt-row strong { color: #bbf7d0; }
+.receipt-row.total {
+  font-weight: 700; color: var(--success);
+  border-bottom: 2px solid var(--success);
+  padding: 8px 0; font-size: 0.95rem;
+}
+
+/* ==================== CONTRACT RECEIPT ==================== */
+.contract-receipt {
+  background: #ffffff;
+  color: #000000;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 16px;
+  font-family: 'Courier New', 'Segoe UI', Tahoma, monospace;
+  border: 2px dashed #334155;
+  position: relative;
+  min-height: 400px;
+}
+.contract-receipt-header {
+  text-align: center;
+  border-bottom: 2px solid #000;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+.contract-receipt-header h2 {
+  color: #000;
+  font-size: 1.6rem;
+  letter-spacing: 3px;
+  margin-bottom: 4px;
+}
+.contract-receipt-header p {
+  color: #333;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+.contract-receipt-body {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 20px;
+}
+.contract-receipt-left { flex: 1; }
+.contract-receipt-left h3 {
+  color: #000;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  text-decoration: underline;
+}
+.contract-receipt-left .cr-line {
+  font-size: 0.85rem;
+  color: #000;
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+.contract-receipt-left .cr-line strong { color: #000; }
+.contract-receipt-right { text-align: right; flex: 1; }
+.contract-receipt-right .cr-meta {
+  font-size: 0.85rem;
+  color: #000;
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+.contract-receipt-right .cr-meta strong { color: #000; }
+
+.contract-receipt-details {
+  background: #f3f4f6;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 16px 0;
+}
+.contract-receipt-details .cr-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 0.85rem;
+  color: #000;
+  border-bottom: 1px dashed #ccc;
+}
+.contract-receipt-details .cr-row:last-child { border-bottom: none; }
+.contract-receipt-details .cr-row strong { color: #000; }
+.contract-receipt-details .cr-total {
+  font-size: 1rem;
+  font-weight: 800;
+  border-top: 2px solid #000;
+  border-bottom: 2px solid #000;
+  padding: 8px 0;
+  margin-top: 4px;
+}
+.contract-receipt-footer {
+  border-top: 2px solid #000;
+  padding-top: 16px;
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.contract-receipt-footer .cr-sign { flex: 1; }
+.contract-receipt-footer .cr-sign .cr-sign-label {
+  font-size: 0.75rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 30px;
+}
+.contract-receipt-footer .cr-sign .cr-sign-line {
+  border-top: 1px solid #000;
+  padding-top: 4px;
+  font-size: 0.85rem;
+  color: #000;
+}
+.contract-receipt-footer .cr-owner { text-align: right; flex: 1; }
+.contract-receipt-footer .cr-owner .cr-owner-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 4px;
+}
+.contract-receipt-footer .cr-owner .cr-owner-date {
+  font-size: 0.78rem;
+  color: #555;
+}
+
+/* ==================== QR CODE ON RECEIPT ==================== */
+.receipt-qr {
+  text-align: center;
+  margin: 20px 0;
+  padding: 16px;
+  background: #ffffff;
+  border: 2px solid #000;
+  border-radius: 12px;
+}
+.receipt-qr h4 {
+  color: #000;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+.receipt-qr #receiptQrCanvas {
+  display: inline-block;
+  width: 200px;
+  height: 200px;
+  max-width: 100%;
+}
+.receipt-qr #receiptQrCanvas img,
+.receipt-qr #receiptQrCanvas canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  min-width: 180px;
+}
+.receipt-qr .qr-hint {
+  color: #666;
+  font-size: 0.7rem;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* ==================== RECEIPT FOOTER LINK ==================== */
+.receipt-v6-link {
+  text-align: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #999;
+  font-size: 0.75rem;
+  color: #555;
+}
+.receipt-v6-link a {
+  color: #0ea5e9;
+  text-decoration: none;
+  font-weight: 600;
+}
+.receipt-v6-link a:hover { text-decoration: underline; }
+
+/* ==================== RECEIPT ACTIONS ==================== */
+.receipt-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.receipt-actions button { flex: 1; min-width: 120px; }
+
+/* ==================== PRINT STYLE ==================== */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+    padding: 0;
+  }
+  .app-header, .bottom-nav, .menu-drawer, .overlay, .notif-panel,
+  .notification-bar, .page-header, button, .receipt-actions {
+    display: none !important;
+  }
+  #appMain {
+    padding: 0;
+    max-width: 100%;
+  }
+  .page { display: none !important; }
+  .page.active { display: block !important; }
+  .contract-receipt {
+    border: 2px solid #000;
+    page-break-inside: avoid;
+    min-height: auto;
+  }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+  .chat-container { grid-template-columns: 1fr; height: auto; min-height: 420px; }
+  .chat-sidebar { max-height: 120px; }
+}
+
+@media (max-width: 600px) {
+  #appMain { padding: 12px; }
+  .nav-label { display: none; }
+  .nav-icon { font-size: 1.35rem; }
+  .live-clock { display: none; }
+  .row { flex-direction: column; }
+  .row select { flex: auto; }
+  .status-cards { grid-template-columns: 1fr; }
+  .contract-receipt-body { flex-direction: column; }
+  .contract-receipt-right { text-align: left; }
+  .contract-receipt-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .contract-receipt-footer .cr-owner { text-align: left; }
+  .receipt-actions button { min-width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .logo-area h1 { font-size: 0.82rem; }
+  .author-credit { display: none; }
+  .notif-panel { width: calc(100vw - 16px); right: 8px; }
+  .entry-hero h1 { font-size: 1.4rem; }
+  .access-code-box .code { font-size: 1.9rem; letter-spacing: 4px; }
+}
+
+/* ==================== SCROLLBAR ==================== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* ==================== FOCUS VISIBLE ==================== */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .page { animation: none; }
+}
+  </style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-left">
+    <button class="nav-arrow" onclick="goBack()">←</button>
+    <button class="nav-arrow" onclick="goForward()">→</button>
+  </div>
+  <div class="logo-area">
+    <h1 data-i18n="appTitle">BUILD MANAGER</h1>
+    <span class="subtitle" data-i18n="appSubtitle">Property & Tenant Management</span>
+    <span class="author-credit">by BAME OLIVIER K.</span>
+  </div>
+  <div class="header-right">
+    <span id="liveClock" class="live-clock">—</span>
+    <select class="lang-switcher" onchange="changeLanguage(this.value)">
+      <option value="en">🇬🇧 EN</option>
+      <option value="fr">🇫🇷 FR</option>
+      <option value="es">🇪🇸 ES</option>
+      <option value="nl">🇳🇱 NL</option>
+      <option value="ar">🇸🇦 AR</option>
+    </select>
+    <button class="notif-bell" onclick="toggleNotifPanel()" id="notifBell" style="position:relative;">
+      🔔<span id="notifCount" class="notif-count" style="display:none;">0</span>
+    </button>
+    <button class="menu-btn" onclick="toggleMenu()" title="Menu">☰</button>
+    <span id="userBadge" class="badge">GUEST</span>
+  </div>
+</header>
+
+<div id="notifPanel" class="notif-panel">
+  <div class="notif-header">
+    <strong data-i18n="notifications">Notifications</strong>
+    <button onclick="markNotifsRead()" class="btn-small" data-i18n="markRead">Mark read</button>
+  </div>
+  <div id="notifList"></div>
+</div>
+
+<div id="menuOverlay" class="overlay" onclick="toggleMenu()"></div>
+<div id="menuDrawer" class="menu-drawer">
+  <h3 data-i18n="menu">Menu</h3>
+  <button onclick="menuGo('page-dashboard')">📊 <span data-i18n="navDashboard">Dashboard</span></button>
+  <button onclick="menuGo('page-tenants')">👥 <span data-i18n="navTenants">My Tenants</span></button>
+  <button onclick="menuGo('page-contract')">📝 <span data-i18n="navContract">New Contract</span></button>
+  <button onclick="menuGo('page-payments')">💳 <span data-i18n="navPayments">Payments</span></button>
+  <button onclick="menuGo('page-billing')">💧 <span data-i18n="navBilling">Water/Light/Gas</span></button>
+  <button onclick="menuGo('page-chat')">💬 <span data-i18n="navChat">Chat</span></button>
+  <button onclick="menuGo('page-groups')">👥 <span data-i18n="navGroups">Group Chats</span></button>
+  <button onclick="menuGo('page-managers')">🔑 <span data-i18n="navManagers">Managers</span></button>
+  <button onclick="menuGo('page-notifications')">🔔 <span data-i18n="navNotifications">Notifications</span></button>
+  <button onclick="menuGo('page-settings')">⚙️ <span data-i18n="navSettings">Settings</span></button>
+  <button onclick="menuGo('page-profile')">👤 <span data-i18n="navProfile">Profile</span></button>
+  <hr>
+  <button onclick="logout()">🚪 <span data-i18n="navLogout">Logout</span></button>
+  <button onclick="goToIneedHome()">🏠 <span data-i18n="navGoToApp">Go to I NEED A HOME</span></button>
+</div>
+
+<main id="appMain">
+
+  <section id="page-entry" class="page active">
+    <div class="entry-hero">
+      <h1 data-i18n="appTitle">BUILD MANAGER</h1>
+      <p data-i18n="appSubtitle">Property & Tenant Management</p>
+      <span class="entry-author">by BAME OLIVIER K.</span>
+    </div>
+    <div class="panel">
+      <h3 style="text-align:center;" data-i18n="selectStatus">Select your status</h3>
+      <p class="muted" style="text-align:center;margin-bottom:20px;" data-i18n="selectStatusDesc">Choose how you want to use the app</p>
+      <div class="status-cards">
+        <div class="status-card" onclick="selectStatus('owner')">
+          <span class="status-emoji">🏢</span>
+          <h4 data-i18n="iAmOwner">I am a House Owner</h4>
+          <p data-i18n="iAmOwnerDesc">Register your property, manage tenants, track payments</p>
+        </div>
+        <div class="status-card" onclick="selectStatus('tenant')">
+          <span class="status-emoji">👤</span>
+          <h4 data-i18n="iAmTenant">I am a House Tenant</h4>
+          <p data-i18n="iAmTenantDesc">Register with your owner's code, pay rent, view contracts</p>
+        </div>
+      </div>
+      <hr style="margin:20px 0;">
+      <button onclick="showLoginModal()" class="btn-secondary btn-block" data-i18n="haveAccount">🔑 Already have an account? Login</button>
+      <hr style="margin:20px 0;">
+      <button onclick="goToIneedHome()" class="btn-secondary btn-block" data-i18n="searchHouseLink">🏠 Looking for a house? Go to I NEED A HOME</button>
+    </div>
+  </section>
+
+  <section id="page-register-owner" class="page">
+    <div class="page-header">
+      <h2 data-i18n="registerOwnerTitle">🏢 Register as House Owner</h2>
+      <p data-i18n="registerOwnerDesc">Create your Build Manager account</p>
+    </div>
+    <div class="panel">
+      <label data-i18n="fullName">Full Name *</label>
+      <input type="text" id="ownName">
+      <label data-i18n="gmail">Gmail Address *</label>
+      <input type="email" id="ownEmail">
+      <label data-i18n="country">Country *</label>
+      <select id="ownCountry"></select>
+      <label data-i18n="contactPhone">Contact Phone *</label>
+      <input type="tel" id="ownPhone">
+      <label data-i18n="houseType">Type of House *</label>
+      <select id="ownHouseType">
+        <option value="apartment" data-i18n="houseApartment">🏢 Apartment Building</option>
+        <option value="villa" data-i18n="houseVilla">🏡 Villa</option>
+        <option value="house" data-i18n="houseHouse">🏠 Single House</option>
+        <option value="rooms" data-i18n="houseRooms">🚪 Rooms</option>
+        <option value="compound" data-i18n="houseCompound">🏘️ Compound</option>
+      </select>
+      <label data-i18n="region">Location (Region) *</label>
+      <select id="ownRegion"></select>
+      <label data-i18n="street">Street / Address *</label>
+      <input type="text" id="ownStreet">
+      <label data-i18n="loginName">Login Name *</label>
+      <input type="text" id="ownLogin">
+      <label data-i18n="password">Password *</label>
+      <input type="password" id="ownPass">
+      <button onclick="registerOwner()" class="btn-primary btn-large" data-i18n="btnRegister">📤 Register</button>
+      <hr>
+      <button onclick="navigateTo('page-entry')" class="btn-secondary btn-block" data-i18n="backToEntry">← Back to Entry</button>
+    </div>
+  </section>
+
+  <section id="page-register-tenant" class="page">
+    <div class="page-header">
+      <h2 data-i18n="registerTenantTitle">👤 Register as House Tenant</h2>
+      <p data-i18n="registerTenantDesc">Use the access code from your house owner</p>
+    </div>
+    <div class="panel">
+      <label data-i18n="fullName">Full Name *</label>
+      <input type="text" id="tenName">
+      <label data-i18n="email">Email *</label>
+      <input type="email" id="tenEmail">
+      <label data-i18n="country">Country *</label>
+      <select id="tenCountry"></select>
+      <label data-i18n="contactPhone">Contact Phone *</label>
+      <input type="tel" id="tenPhone">
+      <label data-i18n="loginName">Login Name *</label>
+      <input type="text" id="tenLogin">
+      <label data-i18n="password">Password *</label>
+      <input type="password" id="tenPass">
+      <label data-i18n="ownerAccessCode">Owner's Access Code (5 digits) *</label>
+      <input type="text" id="tenOwnerCode" maxlength="5" inputmode="numeric">
+      <button onclick="registerTenant()" class="btn-primary btn-large" data-i18n="btnRegister">📤 Register</button>
+      <hr>
+      <button onclick="navigateTo('page-entry')" class="btn-secondary btn-block" data-i18n="backToEntry">← Back to Entry</button>
+    </div>
+  </section>
+
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <h3 data-i18n="login">🔑 Login</h3>
+      <div class="login-tabs">
+        <button class="login-tab active" data-type="owner" onclick="switchLoginTab('owner')" data-i18n="ownerTab">🏢 Owner</button>
+        <button class="login-tab" data-type="tenant" onclick="switchLoginTab('tenant')" data-i18n="tenantTab">👤 Tenant</button>
+      </div>
+      <div id="ownerLoginForm">
+        <label data-i18n="loginName">Login Name</label>
+        <input type="text" id="loginOwnName">
+        <label data-i18n="password">Password</label>
+        <input type="password" id="loginOwnPass">
+        <button onclick="loginOwner()" class="btn-primary btn-large" data-i18n="loginAsOwner">Login as Owner</button>
+      </div>
+      <div id="tenantLoginForm" class="hidden">
+        <label data-i18n="loginName">Login Name</label>
+        <input type="text" id="loginTenName">
+        <label data-i18n="password">Password</label>
+        <input type="password" id="loginTenPass">
+        <label data-i18n="ownerAccessCode">Owner's Access Code (5 digits)</label>
+        <input type="text" id="loginTenCode" maxlength="5" inputmode="numeric">
+        <button onclick="loginTenant()" class="btn-primary btn-large" data-i18n="loginAsTenant">Login as Tenant</button>
+        <button onclick="regenerateTenantCode()" class="btn-secondary btn-block" data-i18n="regenerateCode">🔄 Regenerate Code</button>
+      </div>
+      <hr>
+      <button onclick="closeModal('loginModal')" class="btn-secondary btn-block" data-i18n="cancel">Cancel</button>
+    </div>
+  </div>
+
+  <section id="page-dashboard" class="page">
+    <div class="page-header"><h2 data-i18n="dashboard">📊 Dashboard</h2></div>
+    <div id="dashboardContent"></div>
+  </section>
+
+  <section id="page-tenants" class="page">
+    <div class="page-header"><h2 data-i18n="myTenants">👥 My Tenants</h2></div>
+    <div id="tenantList"></div>
+  </section>
+
+  <section id="page-contract" class="page">
+    <div class="page-header"><h2 data-i18n="newContract">📝 New Tenant Contract</h2></div>
+    <div id="contractForm"></div>
+  </section>
+
+  <section id="page-receipt" class="page">
+    <div class="page-header"><h2 data-i18n="contractReceipt">📄 Contract Receipt</h2></div>
+    <div id="receiptContent"></div>
+  </section>
+
+  <section id="page-payments" class="page">
+    <div class="page-header"><h2 data-i18n="payments">💳 Payments</h2></div>
+    <div id="paymentsContent"></div>
+  </section>
+
+  <section id="page-billing" class="page">
+    <div class="page-header"><h2 data-i18n="billing">💧 Water / Light / Gas Billing</h2></div>
+    <div id="billingContent"></div>
+  </section>
+
+  <section id="page-chat" class="page">
+    <div class="page-header"><h2 data-i18n="chat">💬 Chat</h2></div>
+    <div class="chat-container">
+      <div class="chat-sidebar" id="chatSidebar"></div>
+      <div class="chat-main">
+        <div id="chatHeader" class="chat-header" data-i18n="selectConversation">Select a conversation</div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <div class="chat-input-area">
+          <input type="text" id="chatInput" placeholder="Message..." onkeydown="if(event.key==='Enter')sendChatMessage()">
+          <button onclick="sendChatMessage()" class="btn-primary btn-small">➤</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-groups" class="page">
+    <div class="page-header"><h2 data-i18n="groupChats">👥 Group Chats</h2></div>
+    <div id="groupsContent"></div>
+  </section>
+
+  <section id="page-managers" class="page">
+    <div class="page-header"><h2 data-i18n="managers">🔑 Managers</h2></div>
+    <div id="managersContent"></div>
+  </section>
+
+  <section id="page-notifications" class="page">
+    <div class="page-header"><h2 data-i18n="notifications">🔔 Notifications</h2></div>
+    <div id="fullNotifList"></div>
+  </section>
+
+  <section id="page-settings" class="page">
+    <div class="page-header"><h2 data-i18n="settings">⚙️ Settings</h2></div>
+    <div id="settingsContent"></div>
+  </section>
+
+  <section id="page-profile" class="page">
+    <div class="page-header"><h2 data-i18n="profile">👤 Profile</h2></div>
+    <div id="profileContent"></div>
+  </section>
+
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="page-dashboard" onclick="navigateTo('page-dashboard')"><span class="nav-icon">📊</span><span class="nav-label" data-i18n="navDashboard">Dashboard</span></button>
+  <button class="nav-btn" data-page="page-tenants" onclick="navigateTo('page-tenants')"><span class="nav-icon">👥</span><span class="nav-label" data-i18n="navTenants">Tenants</span></button>
+  <button class="nav-btn" data-page="page-contract" onclick="navigateTo('page-contract')"><span class="nav-icon">📝</span><span class="nav-label" data-i18n="navContract">Contract</span></button>
+  <button class="nav-btn" data-page="page-payments" onclick="navigateTo('page-payments')"><span class="nav-icon">💳</span><span class="nav-label" data-i18n="navPayments">Payments</span></button>
+  <button class="nav-btn" data-page="page-chat" onclick="navigateTo('page-chat')"><span class="nav-icon">💬</span><span class="nav-label" data-i18n="navChat">Chat</span></button>
+  <button class="nav-btn" data-page="page-settings" onclick="navigateTo('page-settings')"><span class="nav-icon">⚙️</span><span class="nav-label" data-i18n="navSettings">Settings</span></button>
+</nav>
+
+<div id="paymentModal" class="modal">
+  <div class="modal-content">
+    <h3 data-i18n="payment">💳 Payment</h3>
+    <div id="paymentModalContent"></div>
+  </div>
+</div>
+
+<div id="cameraModal" class="modal">
+  <div class="modal-content">
+    <h3 data-i18n="capturePhoto">📷 Capture Photo</h3>
+    <video id="cameraFeed" autoplay playsinline muted></video>
+    <canvas id="cameraCanvas" class="hidden"></canvas>
+    <div class="camera-controls">
+      <button onclick="startCamera()" class="btn-secondary" data-i18n="start">📹 Start</button>
+      <button onclick="capturePhoto()" class="btn-primary" data-i18n="capture">📸 Capture</button>
+      <button onclick="stopCamera()" class="btn-secondary" data-i18n="stop">⏹ Stop</button>
+      <button onclick="closeModal('cameraModal')" class="btn-secondary" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="notificationBar" class="notification-bar"></div>
+
+<script>
+/* ============================================================
+   BUILD MANAGER v3.0 — Tenant & Property Management
+   Author: BAME OLIVIER K.
+   © 2025 BAME OLIVIER K. All rights reserved.
+   ============================================================ */
+
+/* ---------- 5-LANGUAGE TRANSLATIONS ---------- */
+const TRANSLATIONS = {
+  en: {
+    appTitle: 'BUILD MANAGER',
+    appSubtitle: 'Property & Tenant Management',
+    menu: 'Menu',
+    navDashboard: 'Dashboard',
+    navTenants: 'My Tenants',
+    navContract: 'New Contract',
+    navPayments: 'Payments',
+    navBilling: 'Water/Light/Gas',
+    navChat: 'Chat',
+    navGroups: 'Group Chats',
+    navManagers: 'Managers',
+    navNotifications: 'Notifications',
+    navSettings: 'Settings',
+    navProfile: 'Profile',
+    navLogout: 'Logout',
+    navGoToApp: 'Go to I NEED A HOME',
+    selectStatus: 'Select your status',
+    selectStatusDesc: 'Choose how you want to use the app',
+    iAmOwner: 'I am a House Owner',
+    iAmOwnerDesc: 'Register your property, manage tenants, track payments',
+    iAmTenant: 'I am a House Tenant',
+    iAmTenantDesc: "Register with your owner's code, pay rent, view contracts",
+    haveAccount: '🔑 Already have an account? Login',
+    searchHouseLink: '🏠 Looking for a house? Go to I NEED A HOME',
+    registerOwnerTitle: '🏢 Register as House Owner',
+    registerOwnerDesc: 'Create your Build Manager account',
+    fullName: 'Full Name *',
+    gmail: 'Gmail Address *',
+    country: 'Country *',
+    contactPhone: 'Contact Phone *',
+    houseType: 'Type of House *',
+    houseApartment: '🏢 Apartment Building',
+    houseVilla: '🏡 Villa',
+    houseHouse: '🏠 Single House',
+    houseRooms: '🚪 Rooms',
+    houseCompound: '🏘️ Compound',
+    region: 'Location (Region) *',
+    street: 'Street / Address *',
+    loginName: 'Login Name *',
+    password: 'Password *',
+    btnRegister: '📤 Register',
+    backToEntry: '← Back to Entry',
+    registerTenantTitle: '👤 Register as House Tenant',
+    registerTenantDesc: "Use the access code from your house owner",
+    email: 'Email *',
+    ownerAccessCode: "Owner's Access Code (5 digits) *",
+    login: '🔑 Login',
+    ownerTab: '🏢 Owner',
+    tenantTab: '👤 Tenant',
+    loginAsOwner: 'Login as Owner',
+    loginAsTenant: 'Login as Tenant',
+    regenerateCode: '🔄 Regenerate Code',
+    cancel: 'Cancel',
+    close: 'Close',
+    dashboard: '📊 Dashboard',
+    myTenants: '👥 My Tenants',
+    newContract: '📝 New Tenant Contract',
+    contractReceipt: '📄 Contract Receipt',
+    payments: '💳 Payments',
+    billing: '💧 Water / Light / Gas Billing',
+    chat: '💬 Chat',
+    selectConversation: 'Select a conversation',
+    groupChats: '👥 Group Chats',
+    managers: '🔑 Managers',
+    notifications: '🔔 Notifications',
+    markRead: 'Mark read',
+    settings: '⚙️ Settings',
+    profile: '👤 Profile',
+    payment: '💳 Payment',
+    capturePhoto: '📷 Capture Photo',
+    start: '📹 Start',
+    capture: '📸 Capture',
+    stop: '⏹ Stop',
+    yourAccessCode: '🔑 YOUR ACCESS CODE (share with tenants)',
+    tenantShareCode: 'Tenants use this 5-digit code to register',
+    overview: '📊 Overview',
+    tenants: 'Tenants',
+    contracts: 'Contracts',
+    paymentsCount: 'Payments',
+    totalReceived: 'Total Received',
+    overduePayments: 'OVERDUE PAYMENT(S)',
+    dueSoonPayments: 'PAYMENT(S) DUE SOON',
+    sendPayment: 'Send Payment',
+    dueIn: 'Due in',
+    days: 'days',
+    quickActions: 'Quick Actions',
+    newTenantContract: '📝 New Tenant Contract',
+    viewAllTenants: '👥 View All Tenants',
+    tenantInfo: '👤 Tenant Information',
+    fullNameReq: 'Full Name *',
+    nationality: 'Nationality *',
+    profession: 'Profession *',
+    customProfession: 'Custom profession (if not in list)',
+    contactPhoneReq: 'Contact Phone *',
+    nationalId: 'National ID Number *',
+    idPhotoUpload: 'ID Photo Upload *',
+    cameraBtn: '📷 Camera',
+    roomNumber: 'Room / Apartment Number *',
+    paymentDuration: 'Payment Duration *',
+    month1: '1 Month',
+    month3: '3 Months',
+    month6: '6 Months',
+    month12: '12 Months',
+    monthlyAmount: 'Monthly Amount (FCFA) *',
+    customOptions: 'Custom Options (optional)',
+    startDate: 'Start Date *',
+    paymentDueDate: 'Payment Due Date *',
+    waterLabel: '💧 Water',
+    lightLabel: '⚡ Light',
+    gasLabel: '🔥 Gas',
+    createContract: '📝 Create Contract',
+    contractId: 'Contract ID',
+    date: 'Date',
+    time: 'Time',
+    houseStyle: 'House Style',
+    regionLabel: 'Region',
+    streetLabel: 'Street',
+    leaseDuration: 'Lease Duration',
+    monthlyRent: 'Monthly Rent',
+    rentTotal: 'Rent Total',
+    totalToPay: 'Total to Pay',
+    startDateLabel: 'Start Date',
+    nextPaymentDue: 'Next Payment Due',
+    tenantSignature: 'Tenant Signature',
+    owner: 'Owner',
+    qrCodeTitle: '📱 SCAN QR CODE',
+    qrCodeHint: 'Scan with any QR reader to view contract details',
+    viewInV6: 'View in I NEED A HOME',
+    saveToPdf: '📄 Save to PDF',
+    send: '📤 Send',
+    back: '← Back',
+    noContract: 'No contract found.',
+    contractCreated: '✅ Contract created for',
+    ownerRegistered: '✅ Owner registered! Access code:',
+    sharedSuccess: '✅ Shared',
+    copied: '📋 Copied to clipboard',
+    copyFailed: 'Copy failed',
+    noContractShare: 'No contract to share',
+    enterTenantName: 'Enter tenant name',
+    selectNationality: 'Select nationality',
+    selectProfession: 'Select profession',
+    enterPhone: 'Enter phone',
+    enterIdNumber: 'Enter ID number',
+    uploadIdPhoto: 'Upload ID photo',
+    enterRoomNumber: 'Enter room number',
+    enterMonthlyAmount: 'Enter monthly amount',
+    selectStartDate: 'Select start date',
+    selectDueDate: 'Select due date',
+    invalidOwnerCode: 'Invalid owner access code',
+    loginTaken: 'Login taken',
+    emailRegistered: 'Email registered',
+    welcomeBack: '✅ Welcome back,',
+    tenantRegistered: '✅ Tenant registered! Welcome,',
+    registerOwnerSuccess: '✅ Owner registered! Access code:',
+    cameraDenied: 'Camera denied',
+    cameraStarted: '📹 Camera started',
+    photoCaptured: '📸 Photo captured',
+    startCameraFirst: 'Start camera first',
+    styleApartment: '🏢 Apartment Building',
+    styleVilla: '🏡 Villa',
+    styleHouse: '🏠 Single House',
+    styleRooms: '🚪 Rooms',
+    styleCompound: '🏘️ Compound'
+  },
+  fr: {
+    appTitle: 'GESTIONNAIRE DE BÂTIMENT',
+    appSubtitle: 'Gestion des Propriétés et Locataires',
+    menu: 'Menu',
+    navDashboard: 'Tableau de Bord',
+    navTenants: 'Mes Locataires',
+    navContract: 'Nouveau Contrat',
+    navPayments: 'Paiements',
+    navBilling: 'Eau/Lumière/Gaz',
+    navChat: 'Chat',
+    navGroups: 'Chats de Groupe',
+    navManagers: 'Gestionnaires',
+    navNotifications: 'Notifications',
+    navSettings: 'Paramètres',
+    navProfile: 'Profil',
+    navLogout: 'Déconnexion',
+    navGoToApp: 'Aller à I NEED A HOME',
+    selectStatus: 'Sélectionnez votre statut',
+    selectStatusDesc: "Choisissez comment utiliser l'application",
+    iAmOwner: 'Je suis un Propriétaire',
+    iAmOwnerDesc: 'Enregistrez votre propriété, gérez vos locataires',
+    iAmTenant: 'Je suis un Locataire',
+    iAmTenantDesc: 'Enregistrez-vous avec le code de votre propriétaire',
+    haveAccount: '🔑 Déjà un compte? Connexion',
+    searchHouseLink: '🏠 Vous cherchez une maison? Aller à I NEED A HOME',
+    registerOwnerTitle: '🏢 Enregistrez-vous comme Propriétaire',
+    registerOwnerDesc: 'Créez votre compte Build Manager',
+    fullName: 'Nom Complet *',
+    gmail: 'Adresse Gmail *',
+    country: 'Pays *',
+    contactPhone: 'Téléphone de Contact *',
+    houseType: 'Type de Maison *',
+    houseApartment: "🏢 Immeuble d'Appartements",
+    houseVilla: '🏡 Villa',
+    houseHouse: '🏠 Maison Individuelle',
+    houseRooms: '🚪 Chambres',
+    houseCompound: '🏘️ Concession',
+    region: 'Emplacement (Région) *',
+    street: 'Rue / Adresse *',
+    loginName: 'Nom de Connexion *',
+    password: 'Mot de passe *',
+    btnRegister: '📤 Enregistrer',
+    backToEntry: "← Retour à l'Entrée",
+    registerTenantTitle: '👤 Enregistrez-vous comme Locataire',
+    registerTenantDesc: "Utilisez le code d'accès de votre propriétaire",
+    email: 'Email *',
+    ownerAccessCode: "Code d'Accès du Propriétaire (5 chiffres) *",
+    login: '🔑 Connexion',
+    ownerTab: '🏢 Propriétaire',
+    tenantTab: '👤 Locataire',
+    loginAsOwner: 'Connexion Propriétaire',
+    loginAsTenant: 'Connexion Locataire',
+    regenerateCode: '🔄 Régénérer le Code',
+    cancel: 'Annuler',
+    close: 'Fermer',
+    dashboard: '📊 Tableau de Bord',
+    myTenants: '👥 Mes Locataires',
+    newContract: '📝 Nouveau Contrat de Location',
+    contractReceipt: '📄 Reçu de Contrat',
+    payments: '💳 Paiements',
+    billing: '💧 Eau / Lumière / Gaz',
+    chat: '💬 Chat',
+    selectConversation: 'Sélectionnez une conversation',
+    groupChats: '👥 Chats de Groupe',
+    managers: '🔑 Gestionnaires',
+    notifications: '🔔 Notifications',
+    markRead: 'Marquer lu',
+    settings: '⚙️ Paramètres',
+    profile: '👤 Profil',
+    payment: '💳 Paiement',
+    capturePhoto: '📷 Capturer Photo',
+    start: '📹 Démarrer',
+    capture: '📸 Capturer',
+    stop: '⏹ Arrêter',
+    yourAccessCode: "🔑 VOTRE CODE D'ACCÈS (partagez avec les locataires)",
+    tenantShareCode: "Les locataires utilisent ce code à 5 chiffres pour s'enregistrer",
+    overview: '📊 Aperçu',
+    tenants: 'Locataires',
+    contracts: 'Contrats',
+    paymentsCount: 'Paiements',
+    totalReceived: 'Total Reçu',
+    overduePayments: 'PAIEMENT(S) EN RETARD',
+    dueSoonPayments: 'PAIEMENT(S) BIENTÔT DUS',
+    sendPayment: 'Envoyer Paiement',
+    dueIn: 'Dans',
+    days: 'jours',
+    quickActions: 'Actions Rapides',
+    newTenantContract: '📝 Nouveau Contrat',
+    viewAllTenants: '👥 Voir Tous les Locataires',
+    tenantInfo: '👤 Informations du Locataire',
+    fullNameReq: 'Nom Complet *',
+    nationality: 'Nationalité *',
+    profession: 'Profession *',
+    customProfession: 'Profession personnalisée (si pas dans la liste)',
+    contactPhoneReq: 'Téléphone de Contact *',
+    nationalId: "Numéro de Pièce d'Identité *",
+    idPhotoUpload: "Photo de Pièce d'Identité *",
+    cameraBtn: '📷 Caméra',
+    roomNumber: 'Numéro de Chambre / Appartement *',
+    paymentDuration: 'Durée de Paiement *',
+    month1: '1 Mois',
+    month3: '3 Mois',
+    month6: '6 Mois',
+    month12: '12 Mois',
+    monthlyAmount: 'Montant Mensuel (FCFA) *',
+    customOptions: 'Options Personnalisées (optionnel)',
+    startDate: 'Date de Début *',
+    paymentDueDate: "Date d'Échéance *",
+    waterLabel: '💧 Eau',
+    lightLabel: '⚡ Électricité',
+    gasLabel: '🔥 Gaz',
+    createContract: '📝 Créer le Contrat',
+    contractId: 'ID du Contrat',
+    date: 'Date',
+    time: 'Heure',
+    houseStyle: 'Style de Maison',
+    regionLabel: 'Région',
+    streetLabel: 'Rue',
+    leaseDuration: 'Durée du Bail',
+    monthlyRent: 'Loyer Mensuel',
+    rentTotal: 'Total du Loyer',
+    totalToPay: 'Total à Payer',
+    startDateLabel: 'Date de Début',
+    nextPaymentDue: 'Prochain Paiement Dû',
+    tenantSignature: 'Signature du Locataire',
+    owner: 'Propriétaire',
+    qrCodeTitle: '📱 SCANNER LE CODE QR',
+    qrCodeHint: "Scannez avec n'importe quel lecteur QR pour voir les détails",
+    viewInV6: 'Voir dans I NEED A HOME',
+    saveToPdf: '📄 Sauvegarder en PDF',
+    send: '📤 Envoyer',
+    back: '← Retour',
+    noContract: 'Aucun contrat trouvé.',
+    contractCreated: '✅ Contrat créé pour',
+    ownerRegistered: "✅ Propriétaire enregistré! Code d'accès:",
+    sharedSuccess: '✅ Partagé',
+    copied: '📋 Copié dans le presse-papiers',
+    copyFailed: 'Échec de la copie',
+    noContractShare: 'Aucun contrat à partager',
+    enterTenantName: 'Entrez le nom du locataire',
+    selectNationality: 'Sélectionnez la nationalité',
+    selectProfession: 'Sélectionnez la profession',
+    enterPhone: 'Entrez le téléphone',
+    enterIdNumber: "Entrez le numéro d'identité",
+    uploadIdPhoto: "Téléchargez la photo d'identité",
+    enterRoomNumber: 'Entrez le numéro de chambre',
+    enterMonthlyAmount: 'Entrez le montant mensuel',
+    selectStartDate: 'Sélectionnez la date de début',
+    selectDueDate: "Sélectionnez la date d'échéance",
+    invalidOwnerCode: "Code d'accès propriétaire invalide",
+    loginTaken: 'Nom de connexion pris',
+    emailRegistered: 'Email déjà enregistré',
+    welcomeBack: '✅ Bon retour,',
+    tenantRegistered: '✅ Locataire enregistré! Bienvenue,',
+    registerOwnerSuccess: "✅ Propriétaire enregistré! Code d'accès:",
+    cameraDenied: 'Caméra refusée',
+    cameraStarted: '📹 Caméra démarrée',
+    photoCaptured: '📸 Photo capturée',
+    startCameraFirst: "Démarrez la caméra d'abord",
+    styleApartment: "🏢 Immeuble d'Appartements",
+    styleVilla: '🏡 Villa',
+    styleHouse: '🏠 Maison Individuelle',
+    styleRooms: '🚪 Chambres',
+    styleCompound: '🏘️ Concession'
+  },
+  es: {
+    appTitle: 'GESTOR DE EDIFICIOS',
+    appSubtitle: 'Gestión de Propiedades e Inquilinos',
+    menu: 'Menú',
+    navDashboard: 'Panel',
+    navTenants: 'Mis Inquilinos',
+    navContract: 'Nuevo Contrato',
+    navPayments: 'Pagos',
+    navBilling: 'Agua/Luz/Gas',
+    navChat: 'Chat',
+    navGroups: 'Chats Grupales',
+    navManagers: 'Gerentes',
+    navNotifications: 'Notificaciones',
+    navSettings: 'Configuración',
+    navProfile: 'Perfil',
+    navLogout: 'Cerrar Sesión',
+    navGoToApp: 'Ir a I NEED A HOME',
+    selectStatus: 'Selecciona tu estado',
+    selectStatusDesc: 'Elige cómo quieres usar la aplicación',
+    iAmOwner: 'Soy Propietario',
+    iAmOwnerDesc: 'Registra tu propiedad, gestiona inquilinos, rastrea pagos',
+    iAmTenant: 'Soy Inquilino',
+    iAmTenantDesc: 'Regístrate con el código de tu propietario, paga alquiler',
+    haveAccount: '🔑 ¿Ya tienes cuenta? Iniciar Sesión',
+    searchHouseLink: '🏠 ¿Buscas una casa? Ir a I NEED A HOME',
+    registerOwnerTitle: '🏢 Regístrate como Propietario',
+    registerOwnerDesc: 'Crea tu cuenta de Build Manager',
+    fullName: 'Nombre Completo *',
+    gmail: 'Dirección Gmail *',
+    country: 'País *',
+    contactPhone: 'Teléfono de Contacto *',
+    houseType: 'Tipo de Casa *',
+    houseApartment: '🏢 Edificio de Apartamentos',
+    houseVilla: '🏡 Villa',
+    houseHouse: '🏠 Casa Individual',
+    houseRooms: '🚪 Habitaciones',
+    houseCompound: '🏘️ Compuesto',
+    region: 'Ubicación (Región) *',
+    street: 'Calle / Dirección *',
+    loginName: 'Nombre de Usuario *',
+    password: 'Contraseña *',
+    btnRegister: '📤 Registrarse',
+    backToEntry: '← Volver a Entrada',
+    registerTenantTitle: '👤 Regístrate como Inquilino',
+    registerTenantDesc: 'Usa el código de acceso de tu propietario',
+    email: 'Correo *',
+    ownerAccessCode: 'Código de Acceso del Propietario (5 dígitos) *',
+    login: '🔑 Iniciar Sesión',
+    ownerTab: '🏢 Propietario',
+    tenantTab: '👤 Inquilino',
+    loginAsOwner: 'Iniciar como Propietario',
+    loginAsTenant: 'Iniciar como Inquilino',
+    regenerateCode: '🔄 Regenerar Código',
+    cancel: 'Cancelar',
+    close: 'Cerrar',
+    dashboard: '📊 Panel',
+    myTenants: '👥 Mis Inquilinos',
+    newContract: '📝 Nuevo Contrato de Alquiler',
+    contractReceipt: '📄 Recibo de Contrato',
+    payments: '💳 Pagos',
+    billing: '💧 Agua / Luz / Gas',
+    chat: '💬 Chat',
+    selectConversation: 'Selecciona una conversación',
+    groupChats: '👥 Chats Grupales',
+    managers: '🔑 Gerentes',
+    notifications: '🔔 Notificaciones',
+    markRead: 'Marcar leído',
+    settings: '⚙️ Configuración',
+    profile: '👤 Perfil',
+    payment: '💳 Pago',
+    capturePhoto: '📷 Capturar Foto',
+    start: '📹 Iniciar',
+    capture: '📸 Capturar',
+    stop: '⏹ Detener',
+    yourAccessCode: '🔑 TU CÓDIGO DE ACCESO (comparte con inquilinos)',
+    tenantShareCode: 'Los inquilinos usan este código de 5 dígitos para registrarse',
+    overview: '📊 Resumen',
+    tenants: 'Inquilinos',
+    contracts: 'Contratos',
+    paymentsCount: 'Pagos',
+    totalReceived: 'Total Recibido',
+    overduePayments: 'PAGO(S) VENCIDO(S)',
+    dueSoonPayments: 'PAGO(S) PRÓXIMO(S)',
+    sendPayment: 'Enviar Pago',
+    dueIn: 'En',
+    days: 'días',
+    quickActions: 'Acciones Rápidas',
+    newTenantContract: '📝 Nuevo Contrato',
+    viewAllTenants: '👥 Ver Todos los Inquilinos',
+    tenantInfo: '👤 Información del Inquilino',
+    fullNameReq: 'Nombre Completo *',
+    nationality: 'Nacionalidad *',
+    profession: 'Profesión *',
+    customProfession: 'Profesión personalizada (si no está en la lista)',
+    contactPhoneReq: 'Teléfono de Contacto *',
+    nationalId: 'Número de Identificación Nacional *',
+    idPhotoUpload: 'Foto de Identificación *',
+    cameraBtn: '📷 Cámara',
+    roomNumber: 'Número de Habitación / Apartamento *',
+    paymentDuration: 'Duración del Pago *',
+    month1: '1 Mes',
+    month3: '3 Meses',
+    month6: '6 Meses',
+    month12: '12 Meses',
+    monthlyAmount: 'Monto Mensual (FCFA) *',
+    customOptions: 'Opciones Personalizadas (opcional)',
+    startDate: 'Fecha de Inicio *',
+    paymentDueDate: 'Fecha de Vencimiento *',
+    waterLabel: '💧 Agua',
+    lightLabel: '⚡ Luz',
+    gasLabel: '🔥 Gas',
+    createContract: '📝 Crear Contrato',
+    contractId: 'ID del Contrato',
+    date: 'Fecha',
+    time: 'Hora',
+    houseStyle: 'Estilo de Casa',
+    regionLabel: 'Región',
+    streetLabel: 'Calle',
+    leaseDuration: 'Duración del Arrendamiento',
+    monthlyRent: 'Alquiler Mensual',
+    rentTotal: 'Total del Alquiler',
+    totalToPay: 'Total a Pagar',
+    startDateLabel: 'Fecha de Inicio',
+    nextPaymentDue: 'Próximo Pago Debido',
+    tenantSignature: 'Firma del Inquilino',
+    owner: 'Propietario',
+    qrCodeTitle: '📱 ESCANEAR CÓDIGO QR',
+    qrCodeHint: 'Escanea con cualquier lector QR para ver los detalles',
+    viewInV6: 'Ver en I NEED A HOME',
+    saveToPdf: '📄 Guardar como PDF',
+    send: '📤 Enviar',
+    back: '← Volver',
+    noContract: 'No se encontró contrato.',
+    contractCreated: '✅ Contrato creado para',
+    ownerRegistered: '✅ ¡Propietario registrado! Código de acceso:',
+    sharedSuccess: '✅ Compartido',
+    copied: '📋 Copiado al portapapeles',
+    copyFailed: 'Error al copiar',
+    noContractShare: 'No hay contrato para compartir',
+    enterTenantName: 'Ingrese el nombre del inquilino',
+    selectNationality: 'Seleccione la nacionalidad',
+    selectProfession: 'Seleccione la profesión',
+    enterPhone: 'Ingrese el teléfono',
+    enterIdNumber: 'Ingrese el número de identificación',
+    uploadIdPhoto: 'Suba la foto de identificación',
+    enterRoomNumber: 'Ingrese el número de habitación',
+    enterMonthlyAmount: 'Ingrese el monto mensual',
+    selectStartDate: 'Seleccione la fecha de inicio',
+    selectDueDate: 'Seleccione la fecha de vencimiento',
+    invalidOwnerCode: 'Código de acceso del propietario inválido',
+    loginTaken: 'Nombre de usuario tomado',
+    emailRegistered: 'Correo ya registrado',
+    welcomeBack: '✅ Bienvenido de nuevo,',
+    tenantRegistered: '✅ ¡Inquilino registrado! Bienvenido,',
+    registerOwnerSuccess: '✅ ¡Propietario registrado! Código de acceso:',
+    cameraDenied: 'Cámara denegada',
+    cameraStarted: '📹 Cámara iniciada',
+    photoCaptured: '📸 Foto capturada',
+    startCameraFirst: 'Inicie la cámara primero',
+    styleApartment: '🏢 Edificio de Apartamentos',
+    styleVilla: '🏡 Villa',
+    styleHouse: '🏠 Casa Individual',
+    styleRooms: '🚪 Habitaciones',
+    styleCompound: '🏘️ Compuesto'
+  },
+  nl: {
+    appTitle: 'GEBOUW BEHEERDER',
+    appSubtitle: 'Vastgoed & Huurder Beheer',
+    menu: 'Menu',
+    navDashboard: 'Dashboard',
+    navTenants: 'Mijn Huurders',
+    navContract: 'Nieuw Contract',
+    navPayments: 'Betalingen',
+    navBilling: 'Water/Licht/Gas',
+    navChat: 'Chat',
+    navGroups: 'Groepschats',
+    navManagers: 'Beheerders',
+    navNotifications: 'Meldingen',
+    navSettings: 'Instellingen',
+    navProfile: 'Profiel',
+    navLogout: 'Uitloggen',
+    navGoToApp: 'Ga naar I NEED A HOME',
+    selectStatus: 'Selecteer uw status',
+    selectStatusDesc: 'Kies hoe u de app wilt gebruiken',
+    iAmOwner: 'Ik ben een Huiseigenaar',
+    iAmOwnerDesc: 'Registreer uw eigendom, beheer huurders, volg betalingen',
+    iAmTenant: 'Ik ben een Huurder',
+    iAmTenantDesc: 'Registreer met de code van uw eigenaar, betaal huur',
+    haveAccount: '🔑 Al een account? Inloggen',
+    searchHouseLink: '🏠 Op zoek naar een huis? Ga naar I NEED A HOME',
+    registerOwnerTitle: '🏢 Registreer als Huiseigenaar',
+    registerOwnerDesc: 'Maak uw Build Manager-account aan',
+    fullName: 'Volledige Naam *',
+    gmail: 'Gmail-adres *',
+    country: 'Land *',
+    contactPhone: 'Contacttelefoon *',
+    houseType: 'Type Huis *',
+    houseApartment: '🏢 Appartementengebouw',
+    houseVilla: '🏡 Villa',
+    houseHouse: '🏠 Eengezinswoning',
+    houseRooms: '🚪 Kamers',
+    houseCompound: '🏘️ Erf',
+    region: 'Locatie (Regio) *',
+    street: 'Straat / Adres *',
+    loginName: 'Inlognaam *',
+    password: 'Wachtwoord *',
+    btnRegister: '📤 Registreren',
+    backToEntry: '← Terug naar Ingang',
+    registerTenantTitle: '👤 Registreer als Huurder',
+    registerTenantDesc: 'Gebruik de toegangscode van uw huiseigenaar',
+    email: 'E-mail *',
+    ownerAccessCode: 'Toegangscode Eigenaar (5 cijfers) *',
+    login: '🔑 Inloggen',
+    ownerTab: '🏢 Eigenaar',
+    tenantTab: '👤 Huurder',
+    loginAsOwner: 'Inloggen als Eigenaar',
+    loginAsTenant: 'Inloggen als Huurder',
+    regenerateCode: '🔄 Code Opnieuw Genereren',
+    cancel: 'Annuleren',
+    close: 'Sluiten',
+    dashboard: '📊 Dashboard',
+    myTenants: '👥 Mijn Huurders',
+    newContract: '📝 Nieuw Huurcontract',
+    contractReceipt: '📄 Contractbewijs',
+    payments: '💳 Betalingen',
+    billing: '💧 Water / Licht / Gas',
+    chat: '💬 Chat',
+    selectConversation: 'Selecteer een gesprek',
+    groupChats: '👥 Groepschats',
+    managers: '🔑 Beheerders',
+    notifications: '🔔 Meldingen',
+    markRead: 'Markeer gelezen',
+    settings: '⚙️ Instellingen',
+    profile: '👤 Profiel',
+    payment: '💳 Betaling',
+    capturePhoto: '📷 Foto Maken',
+    start: '📹 Starten',
+    capture: '📸 Vastleggen',
+    stop: '⏹ Stoppen',
+    yourAccessCode: '🔑 UW TOEGANGSCODE (deel met huurders)',
+    tenantShareCode: 'Huurders gebruiken deze 5-cijferige code om te registreren',
+    overview: '📊 Overzicht',
+    tenants: 'Huurders',
+    contracts: 'Contracten',
+    paymentsCount: 'Betalingen',
+    totalReceived: 'Totaal Ontvangen',
+    overduePayments: 'ACHTERSTALLIGE BETALING(EN)',
+    dueSoonPayments: 'BETALING(EN) BINNENKORT VERSCHULDIGD',
+    sendPayment: 'Betaling Verzenden',
+    dueIn: 'Over',
+    days: 'dagen',
+    quickActions: 'Snelle Acties',
+    newTenantContract: '📝 Nieuw Contract',
+    viewAllTenants: '👥 Alle Huurders Bekijken',
+    tenantInfo: '👤 Huurder Informatie',
+    fullNameReq: 'Volledige Naam *',
+    nationality: 'Nationaliteit *',
+    profession: 'Beroep *',
+    customProfession: 'Aangepast beroep (indien niet in lijst)',
+    contactPhoneReq: 'Contacttelefoon *',
+    nationalId: 'Nationaal Identiteitsnummer *',
+    idPhotoUpload: 'ID-foto Uploaden *',
+    cameraBtn: '📷 Camera',
+    roomNumber: 'Kamer / Appartement Nummer *',
+    paymentDuration: 'Betalingsduur *',
+    month1: '1 Maand',
+    month3: '3 Maanden',
+    month6: '6 Maanden',
+    month12: '12 Maanden',
+    monthlyAmount: 'Maandelijks Bedrag (FCFA) *',
+    customOptions: 'Aangepaste Opties (optioneel)',
+    startDate: 'Startdatum *',
+    paymentDueDate: 'Betaling Vervaldatum *',
+    waterLabel: '💧 Water',
+    lightLabel: '⚡ Licht',
+    gasLabel: '🔥 Gas',
+    createContract: '📝 Contract Aanmaken',
+    contractId: 'Contract ID',
+    date: 'Datum',
+    time: 'Tijd',
+    houseStyle: 'Huisstijl',
+    regionLabel: 'Regio',
+    streetLabel: 'Straat',
+    leaseDuration: 'Huurovereenkomst Duur',
+    monthlyRent: 'Maandelijkse Huur',
+    rentTotal: 'Totale Huur',
+    totalToPay: 'Totaal te Betalen',
+    startDateLabel: 'Startdatum',
+    nextPaymentDue: 'Volgende Betaling Verschuldigd',
+    tenantSignature: 'Handtekening Huurder',
+    owner: 'Eigenaar',
+    qrCodeTitle: '📱 SCAN QR-CODE',
+    qrCodeHint: 'Scan met elke QR-lezer om contractdetails te zien',
+    viewInV6: 'Bekijken in I NEED A HOME',
+    saveToPdf: '📄 Opslaan als PDF',
+    send: '📤 Verzenden',
+    back: '← Terug',
+    noContract: 'Geen contract gevonden.',
+    contractCreated: '✅ Contract aangemaakt voor',
+    ownerRegistered: '✅ Eigenaar geregistreerd! Toegangscode:',
+    sharedSuccess: '✅ Gedeeld',
+    copied: '📋 Gekopieerd naar klembord',
+    copyFailed: 'Kopiëren mislukt',
+    noContractShare: 'Geen contract om te delen',
+    enterTenantName: 'Voer huurder naam in',
+    selectNationality: 'Selecteer nationaliteit',
+    selectProfession: 'Selecteer beroep',
+    enterPhone: 'Voer telefoon in',
+    enterIdNumber: 'Voer identiteitsnummer in',
+    uploadIdPhoto: 'Upload ID-foto',
+    enterRoomNumber: 'Voer kamernummer in',
+    enterMonthlyAmount: 'Voer maandelijks bedrag in',
+    selectStartDate: 'Selecteer startdatum',
+    selectDueDate: 'Selecteer vervaldatum',
+    invalidOwnerCode: 'Ongeldige eigenaar toegangscode',
+    loginTaken: 'Inlognaam al in gebruik',
+    emailRegistered: 'E-mail al geregistreerd',
+    welcomeBack: '✅ Welkom terug,',
+    tenantRegistered: '✅ Huurder geregistreerd! Welkom,',
+    registerOwnerSuccess: '✅ Eigenaar geregistreerd! Toegangscode:',
+    cameraDenied: 'Camera geweigerd',
+    cameraStarted: '📹 Camera gestart',
+    photoCaptured: '📸 Foto vastgelegd',
+    startCameraFirst: 'Start eerst de camera',
+    styleApartment: '🏢 Appartementengebouw',
+    styleVilla: '🏡 Villa',
+    styleHouse: '🏠 Eengezinswoning',
+    styleRooms: '🚪 Kamers',
+    styleCompound: '🏘️ Erf'
+  },
+  ar: {
+    appTitle: 'مدير المباني',
+    appSubtitle: 'إدارة العقارات والمستأجرين',
+    menu: 'القائمة',
+    navDashboard: 'لوحة التحكم',
+    navTenants: 'مستأجري',
+    navContract: 'عقد جديد',
+    navPayments: 'المدفوعات',
+    navBilling: 'ماء/كهرباء/غاز',
+    navChat: 'دردشة',
+    navGroups: 'دردشات جماعية',
+    navManagers: 'المديرون',
+    navNotifications: 'الإشعارات',
+    navSettings: 'الإعدادات',
+    navProfile: 'الملف الشخصي',
+    navLogout: 'تسجيل الخروج',
+    navGoToApp: 'الذهاب إلى I NEED A HOME',
+    selectStatus: 'اختر حالتك',
+    selectStatusDesc: 'اختر كيف تريد استخدام التطبيق',
+    iAmOwner: 'أنا مالك منزل',
+    iAmOwnerDesc: 'سجل عقارك، أدر المستأجرين، تتبع المدفوعات',
+    iAmTenant: 'أنا مستأجر',
+    iAmTenantDesc: 'سجل برمز مالك المنزل، ادفع الإيجار، عرض العقود',
+    haveAccount: '🔑 لديك حساب بالفعل؟ تسجيل الدخول',
+    searchHouseLink: '🏠 تبحث عن منزل؟ اذهب إلى I NEED A HOME',
+    registerOwnerTitle: '🏢 سجل كمالك منزل',
+    registerOwnerDesc: 'أنشئ حساب Build Manager الخاص بك',
+    fullName: 'الاسم الكامل *',
+    gmail: 'عنوان Gmail *',
+    country: 'البلد *',
+    contactPhone: 'هاتف الاتصال *',
+    houseType: 'نوع المنزل *',
+    houseApartment: '🏢 مبنى شقق',
+    houseVilla: '🏡 فيلا',
+    houseHouse: '🏠 منزل فردي',
+    houseRooms: '🚪 غرف',
+    houseCompound: '🏘️ مجمع',
+    region: 'الموقع (المنطقة) *',
+    street: 'الشارع / العنوان *',
+    loginName: 'اسم تسجيل الدخول *',
+    password: 'كلمة المرور *',
+    btnRegister: '📤 تسجيل',
+    backToEntry: '← العودة إلى الدخول',
+    registerTenantTitle: '👤 سجل كمستأجر',
+    registerTenantDesc: 'استخدم رمز الوصول من مالك منزلك',
+    email: 'البريد الإلكتروني *',
+    ownerAccessCode: 'رمز وصول المالك (5 أرقام) *',
+    login: '🔑 تسجيل الدخول',
+    ownerTab: '🏢 مالك',
+    tenantTab: '👤 مستأجر',
+    loginAsOwner: 'دخول كمالك',
+    loginAsTenant: 'دخول كمستأجر',
+    regenerateCode: '🔄 إعادة إنشاء الرمز',
+    cancel: 'إلغاء',
+    close: 'إغلاق',
+    dashboard: '📊 لوحة التحكم',
+    myTenants: '👥 مستأجري',
+    newContract: '📝 عقد إيجار جديد',
+    contractReceipt: '📄 إيصال العقد',
+    payments: '💳 المدفوعات',
+    billing: '💧 ماء / كهرباء / غاز',
+    chat: '💬 دردشة',
+    selectConversation: 'اختر محادثة',
+    groupChats: '👥 دردشات جماعية',
+    managers: '🔑 المديرون',
+    notifications: '🔔 الإشعارات',
+    markRead: 'تحديد كمقروء',
+    settings: '⚙️ الإعدادات',
+    profile: '👤 الملف الشخصي',
+    payment: '💳 الدفع',
+    capturePhoto: '📷 التقاط صورة',
+    start: '📹 بدء',
+    capture: '📸 التقاط',
+    stop: '⏹ إيقاف',
+    yourAccessCode: '🔑 رمز الوصول الخاص بك (شاركه مع المستأجرين)',
+    tenantShareCode: 'يستخدم المستأجرون هذا الرمز المكون من 5 أرقام للتسجيل',
+    overview: '📊 نظرة عامة',
+    tenants: 'المستأجرون',
+    contracts: 'العقود',
+    paymentsCount: 'المدفوعات',
+    totalReceived: 'إجمالي المستلم',
+    overduePayments: 'دفعة(دفعات) متأخرة',
+    dueSoonPayments: 'دفعة(دفعات) مستحقة قريباً',
+    sendPayment: 'إرسال الدفعة',
+    dueIn: 'خلال',
+    days: 'أيام',
+    quickActions: 'إجراءات سريعة',
+    newTenantContract: '📝 عقد جديد',
+    viewAllTenants: '👥 عرض جميع المستأجرين',
+    tenantInfo: '👤 معلومات المستأجر',
+    fullNameReq: 'الاسم الكامل *',
+    nationality: 'الجنسية *',
+    profession: 'المهنة *',
+    customProfession: 'مهنة مخصصة (إذا لم تكن في القائمة)',
+    contactPhoneReq: 'هاتف الاتصال *',
+    nationalId: 'رقم الهوية الوطنية *',
+    idPhotoUpload: 'صورة الهوية *',
+    cameraBtn: '📷 كاميرا',
+    roomNumber: 'رقم الغرفة / الشقة *',
+    paymentDuration: 'مدة الدفع *',
+    month1: 'شهر واحد',
+    month3: '3 أشهر',
+    month6: '6 أشهر',
+    month12: '12 شهراً',
+    monthlyAmount: 'المبلغ الشهري (FCFA) *',
+    customOptions: 'خيارات مخصصة (اختياري)',
+    startDate: 'تاريخ البدء *',
+    paymentDueDate: 'تاريخ الاستحقاق *',
+    waterLabel: '💧 ماء',
+    lightLabel: '⚡ كهرباء',
+    gasLabel: '🔥 غاز',
+    createContract: '📝 إنشاء العقد',
+    contractId: 'معرف العقد',
+    date: 'التاريخ',
+    time: 'الوقت',
+    houseStyle: 'نمط المنزل',
+    regionLabel: 'المنطقة',
+    streetLabel: 'الشارع',
+    leaseDuration: 'مدة الإيجار',
+    monthlyRent: 'الإيجار الشهري',
+    rentTotal: 'إجمالي الإيجار',
+    totalToPay: 'الإجمالي للدفع',
+    startDateLabel: 'تاريخ البدء',
+    nextPaymentDue: 'الدفعة التالية المستحقة',
+    tenantSignature: 'توقيع المستأجر',
+    owner: 'المالك',
+    qrCodeTitle: '📱 مسح رمز QR',
+    qrCodeHint: 'امسح باستخدام أي قارئ QR لعرض تفاصيل العقد',
+    viewInV6: 'عرض في I NEED A HOME',
+    saveToPdf: '📄 حفظ كملف PDF',
+    send: '📤 إرسال',
+    back: '← رجوع',
+    noContract: 'لم يتم العثور على عقد.',
+    contractCreated: '✅ تم إنشاء العقد لـ',
+    ownerRegistered: '✅ تم تسجيل المالك! رمز الوصول:',
+    sharedSuccess: '✅ تم المشاركة',
+    copied: '📋 تم النسخ إلى الحافظة',
+    copyFailed: 'فشل النسخ',
+    noContractShare: 'لا يوجد عقد لمشاركته',
+    enterTenantName: 'أدخل اسم المستأجر',
+    selectNationality: 'اختر الجنسية',
+    selectProfession: 'اختر المهنة',
+    enterPhone: 'أدخل الهاتف',
+    enterIdNumber: 'أدخل رقم الهوية',
+    uploadIdPhoto: 'ارفع صورة الهوية',
+    enterRoomNumber: 'أدخل رقم الغرفة',
+    enterMonthlyAmount: 'أدخل المبلغ الشهري',
+    selectStartDate: 'اختر تاريخ البدء',
+    selectDueDate: 'اختر تاريخ الاستحقاق',
+    invalidOwnerCode: 'رمز وصول المالك غير صالح',
+    loginTaken: 'اسم تسجيل الدخول مستخدم',
+    emailRegistered: 'البريد الإلكتروني مسجل',
+    welcomeBack: '✅ مرحباً بعودتك،',
+    tenantRegistered: '✅ تم تسجيل المستأجر! مرحباً،',
+    registerOwnerSuccess: '✅ تم تسجيل المالك! رمز الوصول:',
+    cameraDenied: 'تم رفض الكاميرا',
+    cameraStarted: '📹 تم بدء الكاميرا',
+    photoCaptured: '📸 تم التقاط الصورة',
+    startCameraFirst: 'ابدأ الكاميرا أولاً',
+    styleApartment: '🏢 مبنى شقق',
+    styleVilla: '🏡 فيلا',
+    styleHouse: '🏠 منزل فردي',
+    styleRooms: '🚪 غرف',
+    styleCompound: '🏘️ مجمع'
+  }
+};
+
+let currentLang = 'en';
+
+function t(key) {
+  return TRANSLATIONS[currentLang]?.[key] || TRANSLATIONS.en?.[key] || key;
+}
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  localStorage.setItem('bm_lang', lang);
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    const val = TRANSLATIONS[lang]?.[key];
+    if (val) el.textContent = val;
+  });
+  document.querySelectorAll('.lang-switcher').forEach(s => s.value = lang);
+  if (lang === 'ar') document.body.setAttribute('dir', 'rtl');
+  else document.body.setAttribute('dir', 'ltr');
+}
+
+function changeLanguage(lang) {
+  applyLanguage(lang);
+  notify('🌐 ' + lang.toUpperCase());
+}
+
+/* ---------- 50 COUNTRIES ---------- */
+const COUNTRIES = [
+  { code:'CM', name:'Cameroon', flag:'🇨🇲', dial:'+237' },
+  { code:'NG', name:'Nigeria', flag:'🇳🇬', dial:'+234' },
+  { code:'GH', name:'Ghana', flag:'🇬🇭', dial:'+233' },
+  { code:'CI', name:"Côte d'Ivoire", flag:'🇨🇮', dial:'+225' },
+  { code:'SN', name:'Senegal', flag:'🇸🇳', dial:'+221' },
+  { code:'ML', name:'Mali', flag:'🇲🇱', dial:'+223' },
+  { code:'BF', name:'Burkina Faso', flag:'🇧🇫', dial:'+226' },
+  { code:'TG', name:'Togo', flag:'🇹🇬', dial:'+228' },
+  { code:'BJ', name:'Benin', flag:'🇧🇯', dial:'+229' },
+  { code:'GA', name:'Gabon', flag:'🇬🇦', dial:'+241' },
+  { code:'CG', name:'Congo', flag:'🇨🇬', dial:'+242' },
+  { code:'CD', name:'DR Congo', flag:'🇨🇩', dial:'+243' },
+  { code:'KE', name:'Kenya', flag:'🇰🇪', dial:'+254' },
+  { code:'TZ', name:'Tanzania', flag:'🇹🇿', dial:'+255' },
+  { code:'UG', name:'Uganda', flag:'🇺🇬', dial:'+256' },
+  { code:'RW', name:'Rwanda', flag:'🇷🇼', dial:'+250' },
+  { code:'ET', name:'Ethiopia', flag:'🇪🇹', dial:'+251' },
+  { code:'ZA', name:'South Africa', flag:'🇿🇦', dial:'+27' },
+  { code:'MA', name:'Morocco', flag:'🇲🇦', dial:'+212' },
+  { code:'EG', name:'Egypt', flag:'🇪🇬', dial:'+20' },
+  { code:'FR', name:'France', flag:'🇫🇷', dial:'+33' },
+  { code:'BE', name:'Belgium', flag:'🇧🇪', dial:'+32' },
+  { code:'CH', name:'Switzerland', flag:'🇨🇭', dial:'+41' },
+  { code:'DE', name:'Germany', flag:'🇩🇪', dial:'+49' },
+  { code:'AT', name:'Austria', flag:'🇦🇹', dial:'+43' },
+  { code:'IT', name:'Italy', flag:'🇮🇹', dial:'+39' },
+  { code:'ES', name:'Spain', flag:'🇪🇸', dial:'+34' },
+  { code:'PT', name:'Portugal', flag:'🇵🇹', dial:'+351' },
+  { code:'NL', name:'Netherlands', flag:'🇳🇱', dial:'+31' },
+  { code:'GB', name:'United Kingdom', flag:'🇬🇧', dial:'+44' },
+  { code:'IE', name:'Ireland', flag:'🇮🇪', dial:'+353' },
+  { code:'SE', name:'Sweden', flag:'🇸🇪', dial:'+46' },
+  { code:'NO', name:'Norway', flag:'🇳🇴', dial:'+47' },
+  { code:'DK', name:'Denmark', flag:'🇩🇰', dial:'+45' },
+  { code:'FI', name:'Finland', flag:'🇫🇮', dial:'+358' },
+  { code:'PL', name:'Poland', flag:'🇵🇱', dial:'+48' },
+  { code:'CZ', name:'Czech Republic', flag:'🇨🇿', dial:'+420' },
+  { code:'GR', name:'Greece', flag:'🇬🇷', dial:'+30' },
+  { code:'TR', name:'Turkey', flag:'🇹🇷', dial:'+90' },
+  { code:'RU', name:'Russia', flag:'🇷🇺', dial:'+7' },
+  { code:'UA', name:'Ukraine', flag:'🇺🇦', dial:'+380' },
+  { code:'US', name:'United States', flag:'🇺🇸', dial:'+1' },
+  { code:'CA', name:'Canada', flag:'🇨🇦', dial:'+1' },
+  { code:'MX', name:'Mexico', flag:'🇲🇽', dial:'+52' },
+  { code:'BR', name:'Brazil', flag:'🇧🇷', dial:'+55' },
+  { code:'AR', name:'Argentina', flag:'🇦🇷', dial:'+54' },
+  { code:'IN', name:'India', flag:'🇮🇳', dial:'+91' },
+  { code:'CN', name:'China', flag:'🇨🇳', dial:'+86' },
+  { code:'JP', name:'Japan', flag:'🇯🇵', dial:'+81' },
+  { code:'KR', name:'South Korea', flag:'🇰🇷', dial:'+82' },
+  { code:'AU', name:'Australia', flag:'🇦🇺', dial:'+61' }
+];
+
+const PROFESSIONS = [
+  'Accountant', 'Architect', 'Banker', 'Barber', 'Bricklayer',
+  'Business Owner', 'Carpenter', 'Cashier', 'Chef', 'Cleaner',
+  'Construction Worker', 'Cook', 'Driver', 'Electrician', 'Engineer',
+  'Farmer', 'Firefighter', 'Fisherman', 'Guard', 'Hairdresser',
+  'IT Specialist', 'Journalist', 'Lawyer', 'Mechanic', 'Nurse',
+  'Painter', 'Pharmacist', 'Photographer', 'Plumber', 'Police Officer',
+  'Receptionist', 'Salesperson', 'Security Guard', 'Shopkeeper', 'Tailor',
+  'Teacher', 'Technician', 'Truck Driver', 'Waiter/Waitress', 'Welder',
+  'Student', 'Unemployed'
+];
+
+const CAMEROON_REGIONS = [
+  'Adamawa', 'Centre', 'East', 'Far North', 'Littoral',
+  'North', 'Northwest', 'South', 'Southwest', 'West'
+];
+
+const STORE = {
+  owners: 'bm_owners',
+  tenants: 'bm_tenants',
+  contracts: 'bm_contracts',
+  payments: 'bm_payments',
+  billing: 'bm_billing',
+  notifications: 'bm_notifications',
+  chat: 'bm_chat',
+  groups: 'bm_groups',
+  managers: 'bm_managers',
+  session: 'bm_session',
+  settings: 'bm_settings'
+};
+
+const DEFAULT_SETTINGS = {
+  alarmDaysBefore: 5,
+  ownerNotifyOn: true,
+  adminOrange: '+237697310223',
+  adminMTN: '+237677200149',
+  bankCommission: 350,
+  ownerFloatNumber: '677200149'
+};
+
+let currentOwner = null;
+let currentTenant = null;
+let currentUserType = null;
+let settings = {};
+let currentChatContact = null;
+let currentGroupChat = null;
+let cameraStream = null;
+let pageHistory = ['page-entry'];
+let historyIndex = 0;
+let lastContractId = null;
+
+let contractFormData = {
+  tenantName: '', nationality: '', profession: '', customProfession: '',
+  phoneCode: '+237', phoneNumber: '', idNumber: '', idPhoto: null,
+  roomNumber: '', paymentDuration: '1', monthlyAmount: 0,
+  customOptions: '', startDate: '', dueDate: '',
+  waterAmount: 0, lightAmount: 0, gasAmount: 0
+};
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  const savedLang = localStorage.getItem('bm_lang') || 'en';
+  applyLanguage(savedLang);
+  loadSettings();
+  populateCountrySelects();
+  populateRegionSelects();
+  startClock();
+  loadSession();
+  renderNotifications();
+  if (!currentOwner && !currentTenant) navigateTo('page-entry');
+});
+
+/* ============================================================
+   UTILS
+   ============================================================ */
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+function loadJSON(k, f) { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(f)); } catch { return f; } }
+function saveJSON(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+function fmtMoney(n) { return Number(n || 0).toLocaleString('fr-FR') + ' FCFA'; }
+function nowISO() { return new Date().toISOString(); }
+function genId(p = 'ID') { return p + '-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2,6).toUpperCase(); }
+function notify(msg, isErr = false) { const b = $('notificationBar'); if (!b) return; b.textContent = msg; b.className = 'notification-bar show' + (isErr ? ' error' : ''); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('show'), 3200); }
+function gen5Digit() { return String(Math.floor(10000 + Math.random() * 90000)); }
+
+function startClock() {
+  const update = () => {
+    const now = new Date();
+    const t = now.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+    const d = now.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+    if ($('liveClock')) $('liveClock').textContent = `${d} · ${t}`;
+  };
+  update(); setInterval(update, 1000);
+}
+
+function populateCountrySelects() {
+  ['ownCountry', 'tenCountry'].forEach(id => {
+    const el = $(id); if (!el) return;
+    el.innerHTML = '<option value="">— Select Country —</option>';
+    COUNTRIES.forEach(c => {
+      const o = document.createElement('option');
+      o.value = c.code;
+      o.textContent = `${c.flag} ${c.name}`;
+      el.appendChild(o);
+    });
+  });
+}
+
+function populateRegionSelects() {
+  const el = $('ownRegion'); if (!el) return;
+  el.innerHTML = '<option value="">— Select Region —</option>';
+  CAMEROON_REGIONS.forEach(r => {
+    const o = document.createElement('option');
+    o.value = r; o.textContent = r;
+    el.appendChild(o);
+  });
+}
+
+function loadSettings() { settings = Object.assign({}, DEFAULT_SETTINGS, loadJSON(STORE.settings, {})); }
+
+/* ============================================================
+   SESSION
+   ============================================================ */
+function loadSession() {
+  const session = loadJSON(STORE.session, null);
+  if (!session) return;
+  if (session.type === 'owner') {
+    const owners = loadJSON(STORE.owners, []);
+    const o = owners.find(x => x.id === session.id);
+    if (o) { currentOwner = o; currentUserType = 'owner'; updateUserUI(); navigateTo('page-dashboard'); }
+    else { localStorage.removeItem(STORE.session); }
+  } else if (session.type === 'tenant') {
+    const tenants = loadJSON(STORE.tenants, []);
+    const t = tenants.find(x => x.id === session.id);
+    if (t) { currentTenant = t; currentUserType = 'tenant'; updateUserUI(); navigateTo('page-dashboard'); }
+    else { localStorage.removeItem(STORE.session); }
+  }
+}
+
+function saveSession() {
+  if (currentOwner) saveJSON(STORE.session, { type: 'owner', id: currentOwner.id });
+  else if (currentTenant) saveJSON(STORE.session, { type: 'tenant', id: currentTenant.id });
+  else localStorage.removeItem(STORE.session);
+}
+
+function updateUserUI() {
+  if (currentOwner) $('userBadge').textContent = '🏢 ' + currentOwner.name;
+  else if (currentTenant) $('userBadge').textContent = '👤 ' + currentTenant.name;
+  else $('userBadge').textContent = 'GUEST';
+}
+
+function logout() {
+  currentOwner = null; currentTenant = null; currentUserType = null;
+  saveSession(); updateUserUI();
+  navigateTo('page-entry'); toggleMenu();
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function navigateTo(pageId) {
+  if (pageHistory[historyIndex] !== pageId) {
+    pageHistory = pageHistory.slice(0, historyIndex + 1);
+    pageHistory.push(pageId);
+    historyIndex = pageHistory.length - 1;
+  }
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = $(pageId); if (el) el.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+  if (pageId === 'page-dashboard') renderDashboard();
+  if (pageId === 'page-tenants') renderTenants();
+  if (pageId === 'page-contract') renderContractForm();
+  if (pageId === 'page-receipt') renderContractReceipt();
+  if (pageId === 'page-payments') renderPayments();
+  if (pageId === 'page-billing') renderBilling();
+  if (pageId === 'page-chat') renderChatSidebar();
+  if (pageId === 'page-groups') renderGroups();
+  if (pageId === 'page-managers') renderManagers();
+  if (pageId === 'page-notifications') renderFullNotifications();
+  if (pageId === 'page-settings') renderSettings();
+  if (pageId === 'page-profile') renderProfile();
+  window.scrollTo(0, 0);
+}
+
+function goBack() { if (historyIndex > 0) { historyIndex--; navigateTo(pageHistory[historyIndex]); } }
+function goForward() { if (historyIndex < pageHistory.length - 1) { historyIndex++; navigateTo(pageHistory[historyIndex]); } }
+
+function toggleMenu() { $('menuDrawer').classList.toggle('open'); $('menuOverlay').classList.toggle('open'); }
+function menuGo(pageId) { toggleMenu(); navigateTo(pageId); }
+function toggleNotifPanel() { $('notifPanel').classList.toggle('open'); if ($('notifPanel').classList.contains('open')) renderNotifications(); }
+function goToIneedHome() { window.open('index.html', '_blank'); }
+
+/* ============================================================
+   ENTRY
+   ============================================================ */
+function selectStatus(type) {
+  if (type === 'owner') navigateTo('page-register-owner');
+  else if (type === 'tenant') navigateTo('page-register-tenant');
+}
+
+function showLoginModal() { $('loginModal').classList.add('open'); switchLoginTab('owner'); }
+function switchLoginTab(type) {
+  document.querySelectorAll('.login-tab').forEach(t => t.classList.toggle('active', t.dataset.type === type));
+  $('ownerLoginForm').classList.toggle('hidden', type !== 'owner');
+  $('tenantLoginForm').classList.toggle('hidden', type !== 'tenant');
+}
+
+/* ============================================================
+   OWNER REGISTRATION
+   ============================================================ */
+function registerOwner() {
+  const name = $('ownName').value.trim();
+  const email = $('ownEmail').value.trim().toLowerCase();
+  const country = $('ownCountry').value;
+  const phone = $('ownPhone').value.trim();
+  const houseType = $('ownHouseType').value;
+  const region = $('ownRegion').value;
+  const street = $('ownStreet').value.trim();
+  const login = $('ownLogin').value.trim().toLowerCase();
+  const pass = $('ownPass').value;
+
+  if (!name) return notify(t('fullName'), true);
+  if (!/^[^\s@]+@gmail\.com$/.test(email)) return notify('Gmail required', true);
+  if (!country) return notify(t('country'), true);
+  if (!phone) return notify(t('contactPhone'), true);
+  if (!region) return notify(t('region'), true);
+  if (!login) return notify(t('loginName'), true);
+  if (!pass || pass.length < 4) return notify('Password too short', true);
+
+  const owners = loadJSON(STORE.owners, []);
+  if (owners.find(o => o.login === login)) return notify(t('loginTaken'), true);
+  if (owners.find(o => o.email === email)) return notify(t('emailRegistered'), true);
+
+  const accessCode = gen5Digit();
+  const owner = {
+    id: genId('OWN'), name, email, country, phone, houseType, region, street,
+    login, password: pass, accessCode, createdAt: nowISO()
+  };
+  owners.push(owner);
+  saveJSON(STORE.owners, owners);
+  currentOwner = owner;
+  currentUserType = 'owner';
+  saveSession();
+  updateUserUI();
+  notify(t('registerOwnerSuccess') + ' ' + accessCode);
+  alert(`✅ Account created!\n\nYour Access Code: ${accessCode}\n\nShare this code with your tenants so they can register.`);
+  navigateTo('page-dashboard');
+}
+
+/* ============================================================
+   TENANT REGISTRATION
+   ============================================================ */
+function registerTenant() {
+  const name = $('tenName').value.trim();
+  const email = $('tenEmail').value.trim().toLowerCase();
+  const country = $('tenCountry').value;
+  const phone = $('tenPhone').value.trim();
+  const login = $('tenLogin').value.trim().toLowerCase();
+  const pass = $('tenPass').value;
+  const ownerCode = $('tenOwnerCode').value.trim();
+
+  if (!name) return notify(t('enterTenantName'), true);
+  if (!email) return notify(t('email'), true);
+  if (!country) return notify(t('country'), true);
+  if (!phone) return notify(t('contactPhone'), true);
+  if (!login) return notify(t('loginName'), true);
+  if (!pass || pass.length < 4) return notify('Password too short', true);
+  if (ownerCode.length !== 5) return notify(t('ownerAccessCode'), true);
+
+  const owners = loadJSON(STORE.owners, []);
+  const owner = owners.find(o => o.accessCode === ownerCode);
+  if (!owner) return notify(t('invalidOwnerCode'), true);
+
+  const tenants = loadJSON(STORE.tenants, []);
+  if (tenants.find(t => t.login === login)) return notify(t('loginTaken'), true);
+  if (tenants.find(t => t.email === email)) return notify(t('emailRegistered'), true);
+
+  const tenant = {
+    id: genId('TEN'), name, email, country, phone,
+    login, password: pass, ownerId: owner.id, ownerCode,
+    createdAt: nowISO(), notifyOn: true
+  };
+  tenants.push(tenant);
+  saveJSON(STORE.tenants, tenants);
+  currentTenant = tenant;
+  currentUserType = 'tenant';
+  saveSession();
+  updateUserUI();
+  notify(t('tenantRegistered') + ' ' + name);
+  navigateTo('page-dashboard');
+}
+
+function regenerateTenantCode() {
+  if (currentUserType !== 'owner') {
+    notify('Ask your house owner for a new access code');
+    return;
+  }
+  const newCode = gen5Digit();
+  const owners = loadJSON(STORE.owners, []);
+  const owner = owners.find(o => o.id === currentOwner.id);
+  if (!owner) return;
+  owner.accessCode = newCode;
+  saveJSON(STORE.owners, owners);
+  currentOwner.accessCode = newCode;
+
+  const tenants = loadJSON(STORE.tenants, []);
+  tenants.forEach(t => { if (t.ownerId === owner.id) t.ownerCode = newCode; });
+  saveJSON(STORE.tenants, tenants);
+
+  notify('🔄 New access code: ' + newCode);
+  if (currentUserType === 'owner') navigateTo('page-dashboard');
+}
+
+/* ============================================================
+   LOGIN
+   ============================================================ */
+function loginOwner() {
+  const login = $('loginOwnName').value.trim().toLowerCase();
+  const pass = $('loginOwnPass').value;
+  if (!login || !pass) return notify('Enter login and password', true);
+  const owners = loadJSON(STORE.owners, []);
+  const owner = owners.find(o => o.login === login);
+  if (!owner) return notify('No account found', true);
+  if (owner.password !== pass) return notify('Wrong password', true);
+  currentOwner = owner;
+  currentUserType = 'owner';
+  saveSession();
+  updateUserUI();
+  closeModal('loginModal');
+  notify(t('welcomeBack') + ' ' + owner.name);
+  navigateTo('page-dashboard');
+}
+
+function loginTenant() {
+  const login = $('loginTenName').value.trim().toLowerCase();
+  const pass = $('loginTenPass').value;
+  const code = $('loginTenCode').value.trim();
+  if (!login || !pass) return notify('Enter login and password', true);
+  if (code.length !== 5) return notify(t('ownerAccessCode'), true);
+  const tenants = loadJSON(STORE.tenants, []);
+  const tenant = tenants.find(t => t.login === login);
+  if (!tenant) return notify('No tenant found', true);
+  if (tenant.password !== pass) return notify('Wrong password', true);
+  if (tenant.ownerCode !== code) return notify(t('invalidOwnerCode'), true);
+  currentTenant = tenant;
+  currentUserType = 'tenant';
+  saveSession();
+  updateUserUI();
+  closeModal('loginModal');
+  notify(t('welcomeBack') + ' ' + tenant.name);
+  navigateTo('page-dashboard');
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+function renderDashboard() {
+  const content = $('dashboardContent');
+  if (!content) return;
+
+  if (currentUserType === 'owner') {
+    const tenants = loadJSON(STORE.tenants, []).filter(t => t.ownerId === currentOwner.id);
+    const contracts = loadJSON(STORE.contracts, []).filter(c => c.ownerId === currentOwner.id);
+    const payments = loadJSON(STORE.payments, []).filter(p => p.ownerId === currentOwner.id);
+    const totalPaid = payments.reduce((s, p) => s + (p.amount || 0), 0);
+    const overdue = contracts.filter(c => isOverdue(c));
+    const dueSoon = contracts.filter(c => isDueSoon(c));
+
+    let html = `
+      <div class="access-code-box">
+        <div class="label">${t('yourAccessCode')}</div>
+        <span class="code">${currentOwner.accessCode}</span>
+        <div class="label">${t('tenantShareCode')}</div>
+      </div>
+      <div class="panel">
+        <h3>${t('overview')}</h3>
+        <div class="stat-row">
+          <div class="stat-box"><div class="num">${tenants.length}</div><div class="lbl">${t('tenants')}</div></div>
+          <div class="stat-box"><div class="num">${contracts.length}</div><div class="lbl">${t('contracts')}</div></div>
+          <div class="stat-box"><div class="num">${payments.length}</div><div class="lbl">${t('paymentsCount')}</div></div>
+          <div class="stat-box"><div class="num">${fmtMoney(totalPaid)}</div><div class="lbl">${t('totalReceived')}</div></div>
+        </div>
+      </div>
+    `;
+
+    if (overdue.length) {
+      html += `
+        <div class="panel" style="border-color:var(--danger);background:#1a0a0a;">
+          <h3 style="color:var(--danger);">⚠️ ${overdue.length} ${t('overduePayments')}</h3>
+          ${overdue.map(c => `
+            <div class="tenant-card overdue">
+              <h4>${esc(c.tenantName)}</h4>
+              <div class="tc-meta">🏠 Room ${esc(c.roomNumber)} · ${esc(c.tenantPhone)}</div>
+              <div class="tc-meta">📅 ${new Date(c.nextPaymentDate).toLocaleDateString()}</div>
+              <div class="tc-meta">💰 ${fmtMoney(c.totalAmount)}</div>
+              <div class="tc-actions">
+                <button onclick="openPayment('${c.id}')" class="btn-primary btn-small">${t('sendPayment')}</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    if (dueSoon.length) {
+      html += `
+        <div class="panel" style="border-color:var(--accent);background:#1a1a0a;">
+          <h3 style="color:var(--accent);">⏰ ${dueSoon.length} ${t('dueSoonPayments')}</h3>
+          ${dueSoon.map(c => `
+            <div class="tenant-card due-soon">
+              <h4>${esc(c.tenantName)}</h4>
+              <div class="tc-meta">🏠 Room ${esc(c.roomNumber)} · ${t('dueIn')} ${daysUntil(c.nextPaymentDate)} ${t('days')}</div>
+              <div class="tc-meta">💰 ${fmtMoney(c.totalAmount)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    html += `
+      <div class="panel">
+        <h3>${t('quickActions')}</h3>
+        <button onclick="navigateTo('page-contract')" class="btn-primary btn-block">${t('newTenantContract')}</button>
+        <button onclick="navigateTo('page-tenants')" class="btn-secondary btn-block">${t('viewAllTenants')}</button>
+        <button onclick="goToIneedHome()" class="btn-secondary btn-block">${t('navGoToApp')}</button>
+      </div>
+    `;
+    content.innerHTML = html;
+
+  } else if (currentUserType === 'tenant') {
+    const contracts = loadJSON(STORE.contracts, []).filter(c => c.tenantId === currentTenant.id);
+    const payments = loadJSON(STORE.payments, []).filter(p => p.tenantId === currentTenant.id);
+    const totalPaid = payments.reduce((s, p) => s + (p.amount || 0), 0);
+    const owner = loadJSON(STORE.owners, []).find(o => o.id === currentTenant.ownerId);
+    const overdue = contracts.filter(c => isOverdue(c));
+
+    let html = '';
+    if (overdue.length) {
+      html += `
+        <div class="panel" style="border-color:var(--danger);background:#1a0a0a;">
+          <h3 style="color:var(--danger);">🚨 RENT EXHAUSTED!</h3>
+          <p style="color:#fecaca;">Your rent payment has expired. Please pay immediately.</p>
+          ${overdue.map(c => `
+            <div class="tenant-card overdue">
+              <h4>${esc(c.roomNumber)}</h4>
+              <div class="tc-meta">💰 ${fmtMoney(c.totalAmount)}</div>
+              <div class="tc-meta">📅 ${new Date(c.nextPaymentDate).toLocaleDateString()}</div>
+              <div class="tc-actions">
+                <button onclick="openPayment('${c.id}')" class="btn-primary">Pay Now</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    html += `
+      <div class="panel">
+        <h3>👤 ${t('profile')}</h3>
+        <div class="receipt-row"><span>Name:</span><strong>${esc(currentTenant.name)}</strong></div>
+        <div class="receipt-row"><span>Owner:</span><strong>${esc(owner?.name || '—')}</strong></div>
+        <div class="receipt-row"><span>Phone:</span><strong>${esc(owner?.phone || '—')}</strong></div>
+        <div class="receipt-row"><span>Access Code:</span><strong>${esc(currentTenant.ownerCode)}</strong></div>
+      </div>
+      <div class="panel">
+        <h3>${t('payments')}</h3>
+        <div class="stat-row">
+          <div class="stat-box"><div class="num">${payments.length}</div><div class="lbl">${t('paymentsCount')}</div></div>
+          <div class="stat-box"><div class="num">${fmtMoney(totalPaid)}</div><div class="lbl">Total Paid</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>🏠 ${t('contracts')}</h3>
+        ${contracts.length ? contracts.map(c => `
+          <div class="tenant-card ${isOverdue(c) ? 'overdue' : isDueSoon(c) ? 'due-soon' : ''}">
+            <h4>Room ${esc(c.roomNumber)}</h4>
+            <div class="tc-meta">📅 ${new Date(c.nextPaymentDate).toLocaleDateString()}</div>
+            <div class="tc-meta">💰 ${fmtMoney(c.monthlyAmount)} × ${c.monthsSelected} month(s)</div>
+            <div class="tc-meta">💧 ${fmtMoney(c.waterAmount)} · ⚡ ${fmtMoney(c.lightAmount)} · 🔥 ${fmtMoney(c.gasAmount)}</div>
+            <div class="tc-status ${isOverdue(c) ? 'overdue' : isDueSoon(c) ? 'due' : 'paid'}">
+              ${isOverdue(c) ? '🚨 OVERDUE' : isDueSoon(c) ? '⏰ DUE SOON' : '✅ PAID'}
+            </div>
+            <div class="tc-actions">
+              <button onclick="openPayment('${c.id}')" class="btn-primary btn-small">💳 Pay</button>
+              <button onclick="startChatWith('${c.ownerId}')" class="btn-secondary btn-small">💬 Chat Owner</button>
+              <button onclick="viewContractReceipt('${c.id}')" class="btn-secondary btn-small">📄 Receipt</button>
+            </div>
+          </div>
+        `).join('') : '<p class="muted">No contracts yet. Wait for your owner to create one.</p>'}
+      </div>
+      <div class="panel">
+        <h3>🔗 ${t('navGoToApp')}</h3>
+        <button onclick="goToIneedHome()" class="btn-primary btn-block">🏠 I NEED A HOME</button>
+      </div>
+    `;
+    content.innerHTML = html;
+  }
+}
+
+function isOverdue(contract) { return new Date(contract.nextPaymentDate) < new Date(); }
+function isDueSoon(contract) {
+  const days = daysUntil(contract.nextPaymentDate);
+  return days >= 0 && days <= (settings.alarmDaysBefore || 5);
+}
+function daysUntil(dateStr) { return Math.ceil((new Date(dateStr) - new Date()) / (1000 * 60 * 60 * 24)); }
+
+/* ============================================================
+   TENANTS LIST
+   ============================================================ */
+function renderTenants() {
+  const content = $('tenantList');
+  if (!content) return;
+  if (currentUserType !== 'owner') {
+    content.innerHTML = '<div class="panel"><p class="muted">Only owners can view tenants</p></div>';
+    return;
+  }
+  const tenants = loadJSON(STORE.tenants, []).filter(t => t.ownerId === currentOwner.id);
+  const contracts = loadJSON(STORE.contracts, []).filter(c => c.ownerId === currentOwner.id);
+
+  let html = `<div class="panel"><button onclick="navigateTo('page-contract')" class="btn-primary btn-block">${t('newTenantContract')}</button></div>`;
+  if (!tenants.length) {
+    html += '<div class="panel"><p class="muted">No tenants registered yet.</p></div>';
+  } else {
+    tenants.forEach(t => {
+      const contract = contracts.find(c => c.tenantId === t.id);
+      const overdue = contract && isOverdue(contract);
+      const dueSoon = contract && isDueSoon(contract);
+      html += `
+        <div class="tenant-card ${overdue ? 'overdue' : dueSoon ? 'due-soon' : ''}">
+          <h4>${esc(t.name)} ${overdue ? '🚨' : dueSoon ? '⏰' : '✅'}</h4>
+          <div class="tc-meta">📧 ${esc(t.email)}</div>
+          <div class="tc-meta">📱 ${esc(t.phone)}</div>
+          <div class="tc-meta">🌍 ${esc(t.country)}</div>
+          ${contract ? `
+            <div class="tc-meta">🏠 Room ${esc(contract.roomNumber)}</div>
+            <div class="tc-meta">💰 ${fmtMoney(contract.monthlyAmount)} × ${contract.monthsSelected} months</div>
+            <div class="tc-meta">📅 ${new Date(contract.nextPaymentDate).toLocaleDateString()}</div>
+            <div class="tc-status ${overdue ? 'overdue' : dueSoon ? 'due' : 'paid'}">
+              ${overdue ? '🚨 PAYMENT EXHAUSTED' : dueSoon ? '⏰ DUE SOON' : '✅ ACTIVE'}
+            </div>
+          ` : '<div class="tc-meta">⚠️ No contract yet</div>'}
+          <div class="tc-actions">
+            ${contract ? `<button onclick="openPayment('${contract.id}')" class="btn-primary btn-small">💳 View Payment</button>` : ''}
+            ${contract ? `<button onclick="viewContractReceipt('${contract.id}')" class="btn-secondary btn-small">📄 Receipt</button>` : ''}
+            <button onclick="startChatWith('${t.id}')" class="btn-secondary btn-small">💬 Chat</button>
+            <button onclick="toggleTenantNotify('${t.id}')" class="btn-secondary btn-small">🔔 ${t.notifyOn !== false ? 'ON' : 'OFF'}</button>
+          </div>
+        </div>
+      `;
+    });
+  }
+  content.innerHTML = html;
+}
+
+function toggleTenantNotify(tenantId) {
+  const tenants = loadJSON(STORE.tenants, []);
+  const t = tenants.find(x => x.id === tenantId);
+  if (!t) return;
+  t.notifyOn = t.notifyOn === false ? true : false;
+  saveJSON(STORE.tenants, tenants);
+  notify(t.notifyOn ? '🔔 Notifications ON' : '🔕 Notifications OFF');
+  renderTenants();
+}
+
+/* ============================================================
+   CONTRACT FORM
+   ============================================================ */
+function renderContractForm() {
+  const content = $('contractForm');
+  if (!content) return;
+  if (currentUserType !== 'owner') {
+    content.innerHTML = '<div class="panel"><p class="muted">Only house owners can create contracts</p></div>';
+    return;
+  }
+
+  const html = `
+    <div class="panel">
+      <h3>${t('tenantInfo')}</h3>
+      <label>${t('fullNameReq')}</label>
+      <input type="text" id="cfTenantName" value="${esc(contractFormData.tenantName)}" placeholder="John Doe">
+      <label>${t('nationality')}</label>
+      <select id="cfNationality">
+        <option value="">— Select —</option>
+        ${COUNTRIES.map(c => `<option value="${c.code}" ${contractFormData.nationality === c.code ? 'selected' : ''}>${c.flag} ${c.name}</option>`).join('')}
+      </select>
+      <label>${t('profession')}</label>
+      <select id="cfProfession">
+        <option value="">— Select —</option>
+        ${PROFESSIONS.map(p => `<option value="${p}" ${contractFormData.profession === p ? 'selected' : ''}>${p}</option>`).join('')}
+      </select>
+      <input type="text" id="cfCustomProfession" placeholder="${t('customProfession')}" value="${esc(contractFormData.customProfession)}">
+      <label>${t('contactPhoneReq')}</label>
+      <div class="row">
+        <select id="cfPhoneCode">
+          ${COUNTRIES.map(c => `<option value="${c.dial}" ${contractFormData.phoneCode === c.dial ? 'selected' : ''}>${c.flag} ${c.dial}</option>`).join('')}
+        </select>
+        <input type="tel" id="cfPhoneNumber" value="${esc(contractFormData.phoneNumber)}" placeholder="6XX XXX XXX">
+      </div>
+      <label>${t('nationalId')}</label>
+      <input type="text" id="cfIdNumber" value="${esc(contractFormData.idNumber)}" placeholder="ID number">
+      <label>${t('idPhotoUpload')}</label>
+      <input type="file" id="cfIdPhoto" accept="image/*">
+      <button onclick="$('cameraModal').classList.add('open')" class="btn-secondary btn-small">${t('cameraBtn')}</button>
+      <div id="cfIdPhotoPreview" class="preview-box">
+        ${contractFormData.idPhoto ? `<img src="${contractFormData.idPhoto}" style="max-height:80px;">` : 'No photo'}
+      </div>
+      <label>${t('roomNumber')}</label>
+      <input type="text" id="cfRoomNumber" value="${esc(contractFormData.roomNumber)}" placeholder="e.g., 101">
+      <h3 style="margin-top:16px;">💰 ${t('payments')}</h3>
+      <label>${t('paymentDuration')}</label>
+      <select id="cfDuration">
+        <option value="1" ${contractFormData.paymentDuration === '1' ? 'selected' : ''}>${t('month1')}</option>
+        <option value="3" ${contractFormData.paymentDuration === '3' ? 'selected' : ''}>${t('month3')}</option>
+        <option value="6" ${contractFormData.paymentDuration === '6' ? 'selected' : ''}>${t('month6')}</option>
+        <option value="12" ${contractFormData.paymentDuration === '12' ? 'selected' : ''}>${t('month12')}</option>
+      </select>
+      <label>${t('monthlyAmount')}</label>
+      <input type="number" id="cfMonthlyAmount" value="${contractFormData.monthlyAmount}" placeholder="0">
+      <label>${t('customOptions')}</label>
+      <textarea id="cfCustomOptions" rows="2" placeholder="...">${esc(contractFormData.customOptions)}</textarea>
+      <label>${t('startDate')}</label>
+      <input type="date" id="cfStartDate" value="${contractFormData.startDate}">
+      <label>${t('paymentDueDate')}</label>
+      <input type="date" id="cfDueDate" value="${contractFormData.dueDate}">
+      <div style="background:#052e16;border:1px solid var(--success);border-radius:10px;padding:12px;margin-top:10px;">
+        <div style="font-size:0.85rem;color:var(--success);font-weight:700;">${t('waterLabel')}</div>
+        <input type="number" id="cfWater" value="${contractFormData.waterAmount}" placeholder="Water amount">
+        <div style="font-size:0.85rem;color:var(--success);font-weight:700;">${t('lightLabel')}</div>
+        <input type="number" id="cfLight" value="${contractFormData.lightAmount}" placeholder="Light amount">
+        <div style="font-size:0.85rem;color:var(--success);font-weight:700;">${t('gasLabel')}</div>
+        <input type="number" id="cfGas" value="${contractFormData.gasAmount}" placeholder="Gas amount">
+        <div id="cfTotalDisplay" style="font-size:1.1rem;font-weight:800;color:var(--success);margin-top:10px;"></div>
+      </div>
+      <button onclick="saveContract()" class="btn-primary btn-large" style="margin-top:16px;">${t('createContract')}</button>
+    </div>
+  `;
+  content.innerHTML = html;
+
+  setTimeout(() => {
+    ['cfTenantName','cfNationality','cfProfession','cfCustomProfession','cfPhoneNumber','cfIdNumber','cfRoomNumber','cfMonthlyAmount','cfCustomOptions','cfStartDate','cfDueDate','cfWater','cfLight','cfGas','cfDuration','cfPhoneCode'].forEach(id => {
+      const el = $(id);
+      if (el) { el.addEventListener('change', updateContractFormData); el.addEventListener('input', updateContractFormData); }
+    });
+    const fileInput = $('cfIdPhoto');
+    if (fileInput) fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          contractFormData.idPhoto = reader.result;
+          $('cfIdPhotoPreview').innerHTML = `<img src="${reader.result}" style="max-height:80px;">`;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+    updateContractTotals();
+  }, 100);
+}
+
+function updateContractFormData() {
+  contractFormData.tenantName = $('cfTenantName')?.value || '';
+  contractFormData.nationality = $('cfNationality')?.value || '';
+  contractFormData.profession = $('cfProfession')?.value || '';
+  contractFormData.customProfession = $('cfCustomProfession')?.value || '';
+  contractFormData.phoneCode = $('cfPhoneCode')?.value || '+237';
+  contractFormData.phoneNumber = $('cfPhoneNumber')?.value || '';
+  contractFormData.idNumber = $('cfIdNumber')?.value || '';
+  contractFormData.roomNumber = $('cfRoomNumber')?.value || '';
+  contractFormData.paymentDuration = $('cfDuration')?.value || '1';
+  contractFormData.monthlyAmount = Number($('cfMonthlyAmount')?.value) || 0;
+  contractFormData.customOptions = $('cfCustomOptions')?.value || '';
+  contractFormData.startDate = $('cfStartDate')?.value || '';
+  contractFormData.dueDate = $('cfDueDate')?.value || '';
+  contractFormData.waterAmount = Number($('cfWater')?.value) || 0;
+  contractFormData.lightAmount = Number($('cfLight')?.value) || 0;
+  contractFormData.gasAmount = Number($('cfGas')?.value) || 0;
+  updateContractTotals();
+}
+
+function updateContractTotals() {
+  const months = Number($('cfDuration')?.value) || 1;
+  const monthly = Number($('cfMonthlyAmount')?.value) || 0;
+  const water = Number($('cfWater')?.value) || 0;
+  const light = Number($('cfLight')?.value) || 0;
+  const gas = Number($('cfGas')?.value) || 0;
+  const rentTotal = monthly * months;
+  const total = rentTotal + water + light + gas;
+  const display = $('cfTotalDisplay');
+  if (display) {
+    display.innerHTML = `
+      💰 ${t('monthlyRent')}: ${fmtMoney(monthly)} × ${months} = ${fmtMoney(rentTotal)}<br>
+      ${t('waterLabel')}: ${fmtMoney(water)}<br>
+      ${t('lightLabel')}: ${fmtMoney(light)}<br>
+      ${t('gasLabel')}: ${fmtMoney(gas)}<br>
+      <strong>${t('totalToPay')}: ${fmtMoney(total)}</strong>
+    `;
+  }
+}
+
+function saveContract() {
+  updateContractFormData();
+  const d = contractFormData;
+  if (!d.tenantName) return notify(t('enterTenantName'), true);
+  if (!d.nationality) return notify(t('selectNationality'), true);
+  if (!d.profession && !d.customProfession) return notify(t('selectProfession'), true);
+  if (!d.phoneNumber) return notify(t('enterPhone'), true);
+  if (!d.idNumber) return notify(t('enterIdNumber'), true);
+  if (!d.idPhoto) return notify(t('uploadIdPhoto'), true);
+  if (!d.roomNumber) return notify(t('enterRoomNumber'), true);
+  if (!d.monthlyAmount || d.monthlyAmount <= 0) return notify(t('enterMonthlyAmount'), true);
+  if (!d.startDate) return notify(t('selectStartDate'), true);
+  if (!d.dueDate) return notify(t('selectDueDate'), true);
+  if (new Date(d.dueDate) <= new Date(d.startDate)) return notify('Due date must be after start date', true);
+
+  const months = Number(d.paymentDuration) || 1;
+  const totalRent = d.monthlyAmount * months;
+  const totalAmount = totalRent + d.waterAmount + d.lightAmount + d.gasAmount;
+
+  const tenants = loadJSON(STORE.tenants, []);
+  let tenant = tenants.find(t => t.ownerId === currentOwner.id && t.name.toLowerCase() === d.tenantName.toLowerCase());
+  if (!tenant) {
+    const autoPass = genId('P').slice(-8);
+    tenant = {
+      id: genId('TEN'), name: d.tenantName, email: '', country: d.nationality,
+      phone: d.phoneCode + d.phoneNumber,
+      login: d.tenantName.toLowerCase().replace(/\s/g, ''),
+      password: autoPass, ownerId: currentOwner.id, ownerCode: currentOwner.accessCode,
+      notifyOn: true, createdAt: nowISO()
+    };
+    tenants.push(tenant);
+    saveJSON(STORE.tenants, tenants);
+    alert(`👤 Tenant account auto-created!\n\nLogin: ${tenant.login}\nPassword: ${autoPass}\n\nShare these with the tenant.`);
+  }
+
+  const contract = {
+    id: genId('CON'), ownerId: currentOwner.id,
+    ownerName: currentOwner.name, ownerPhone: currentOwner.phone,
+    ownerHouseType: currentOwner.houseType,
+    ownerRegion: currentOwner.region, ownerStreet: currentOwner.street,
+    tenantId: tenant.id, tenantName: d.tenantName,
+    tenantNationality: d.nationality,
+    tenantProfession: d.customProfession || d.profession,
+    tenantPhone: d.phoneCode + d.phoneNumber,
+    tenantIdNumber: d.idNumber, tenantIdPhoto: d.idPhoto,
+    roomNumber: d.roomNumber, monthsSelected: months,
+    monthlyAmount: d.monthlyAmount,
+    waterAmount: d.waterAmount, lightAmount: d.lightAmount, gasAmount: d.gasAmount,
+    totalAmount: totalAmount, customOptions: d.customOptions,
+    startDate: d.startDate, nextPaymentDate: d.dueDate,
+    createdAt: nowISO(), status: 'active'
+  };
+
+  const contracts = loadJSON(STORE.contracts, []);
+  contracts.push(contract);
+  saveJSON(STORE.contracts, contracts);
+
+  notify(t('contractCreated') + ' ' + d.tenantName);
+  contractFormData = {
+    tenantName: '', nationality: '', profession: '', customProfession: '',
+    phoneCode: '+237', phoneNumber: '', idNumber: '', idPhoto: null,
+    roomNumber: '', paymentDuration: '1', monthlyAmount: 0,
+    customOptions: '', startDate: '', dueDate: '',
+    waterAmount: 0, lightAmount: 0, gasAmount: 0
+  };
+  lastContractId = contract.id;
+  navigateTo('page-receipt');
+}
+
+/* ============================================================
+   CONTRACT RECEIPT WITH QR CODE
+   ============================================================ */
+function renderContractReceipt() {
+  const content = $('receiptContent');
+  if (!content) return;
+
+  const contracts = loadJSON(STORE.contracts, []);
+  const contract = contracts.find(c => c.id === lastContractId) || contracts[contracts.length - 1];
+  if (!contract) {
+    content.innerHTML = `<div class="panel"><p class="muted">${t('noContract')}</p></div>`;
+    return;
+  }
+
+  const houseStyleLabels = {
+    apartment: t('styleApartment'),
+    villa: t('styleVilla'),
+    house: t('styleHouse'),
+    rooms: t('styleRooms'),
+    compound: t('styleCompound')
+  };
+
+  const owner = loadJSON(STORE.owners, []).find(o => o.id === contract.ownerId);
+  const houseType = owner?.houseType || contract.ownerHouseType || 'apartment';
+  const dateObj = new Date(contract.createdAt);
+
+  content.innerHTML = `
+    <div class="contract-receipt" id="contractReceiptPrint">
+      <div class="contract-receipt-header">
+        <h2>${t('appTitle')}</h2>
+        <p>${t('contractReceipt').toUpperCase()}</p>
+      </div>
+      <div class="contract-receipt-body">
+        <div class="contract-receipt-left">
+          <h3>👤 TENANT</h3>
+          <div class="cr-line"><strong>${t('fullName')}:</strong> ${esc(contract.tenantName)}</div>
+          <div class="cr-line"><strong>${t('contactPhone')}:</strong> ${esc(contract.tenantPhone)}</div>
+          <div class="cr-line"><strong>${t('nationality')}:</strong> ${esc(contract.tenantNationality)}</div>
+          <div class="cr-line"><strong>${t('profession')}:</strong> ${esc(contract.tenantProfession)}</div>
+          <div class="cr-line"><strong>${t('nationalId')}:</strong> ${esc(contract.tenantIdNumber)}</div>
+          <div class="cr-line"><strong>${t('roomNumber')}:</strong> ${esc(contract.roomNumber)}</div>
+        </div>
+        <div class="contract-receipt-right">
+          <div class="cr-meta"><strong>${t('contractId')}:</strong> ${esc(contract.id)}</div>
+          <div class="cr-meta"><strong>${t('date')}:</strong> ${dateObj.toLocaleDateString()}</div>
+          <div class="cr-meta"><strong>${t('time')}:</strong> ${dateObj.toLocaleTimeString()}</div>
+          <div class="cr-meta"><strong>${t('houseStyle')}:</strong> ${esc(houseStyleLabels[houseType] || houseType)}</div>
+          <div class="cr-meta"><strong>${t('regionLabel')}:</strong> ${esc(contract.ownerRegion || '—')}</div>
+          <div class="cr-meta"><strong>${t('streetLabel')}:</strong> ${esc(contract.ownerStreet || '—')}</div>
+        </div>
+      </div>
+      <div class="contract-receipt-details">
+        <div class="cr-row"><span>${t('leaseDuration')}:</span><strong>${contract.monthsSelected} month(s)</strong></div>
+        <div class="cr-row"><span>${t('monthlyRent')}:</span><strong>${fmtMoney(contract.monthlyAmount)}</strong></div>
+        <div class="cr-row"><span>${t('rentTotal')}:</span><strong>${fmtMoney(contract.monthlyAmount * contract.monthsSelected)}</strong></div>
+        <div class="cr-row"><span>${t('waterLabel')}:</span><strong>${fmtMoney(contract.waterAmount)}</strong></div>
+        <div class="cr-row"><span>${t('lightLabel')}:</span><strong>${fmtMoney(contract.lightAmount)}</strong></div>
+        <div class="cr-row"><span>${t('gasLabel')}:</span><strong>${fmtMoney(contract.gasAmount)}</strong></div>
+        <div class="cr-row cr-total"><span>${t('totalToPay')}:</span><strong>${fmtMoney(contract.totalAmount)}</strong></div>
+        <div class="cr-row"><span>${t('startDateLabel')}:</span><strong>${new Date(contract.startDate).toLocaleDateString()}</strong></div>
+        <div class="cr-row"><span>${t('nextPaymentDue')}:</span><strong>${new Date(contract.nextPaymentDate).toLocaleDateString()}</strong></div>
+        ${contract.customOptions ? `<div class="cr-row"><span>${t('customOptions')}:</span><strong>${esc(contract.customOptions)}</strong></div>` : ''}
+      </div>
+      <div class="receipt-qr">
+        <h4>${t('qrCodeTitle')}</h4>
+        <div id="receiptQrCanvas"></div>
+        <div class="qr-hint">${t('qrCodeHint')}</div>
+      </div>
+      <div class="contract-receipt-footer">
+        <div class="cr-sign">
+          <div class="cr-sign-label">${t('tenantSignature')}</div>
+          <div class="cr-sign-line">${esc(contract.tenantName)}</div>
+        </div>
+        <div class="cr-owner">
+          <div class="cr-owner-name">${esc(contract.ownerName)}</div>
+          <div class="cr-owner-date">${t('owner')} · ${dateObj.toLocaleDateString()} ${dateObj.toLocaleTimeString()}</div>
+        </div>
+      </div>
+      <div class="receipt-v6-link">
+        <a href="index.html" target="_blank">🏠 ${t('viewInV6')}</a>
+      </div>
+    </div>
+    <div class="receipt-actions">
+      <button onclick="saveContractPDF()" class="btn-primary">${t('saveToPdf')}</button>
+      <button onclick="sendContractReceipt()" class="btn-secondary">${t('send')}</button>
+      <button onclick="navigateTo('page-dashboard')" class="btn-secondary">${t('back')}</button>
+    </div>
+  `;
+
+  setTimeout(() => {
+    const qrData = JSON.stringify({
+      app: 'BUILD MANAGER v3.0',
+      contractId: contract.id,
+      tenantName: contract.tenantName,
+      tenantPhone: contract.tenantPhone,
+      tenantNationality: contract.tenantNationality,
+      tenantProfession: contract.tenantProfession,
+      tenantIdNumber: contract.tenantIdNumber,
+      roomNumber: contract.roomNumber,
+      ownerName: contract.ownerName,
+      ownerPhone: contract.ownerPhone,
+      ownerRegion: contract.ownerRegion,
+      ownerStreet: contract.ownerStreet,
+      houseType: contract.ownerHouseType || houseType,
+      monthsSelected: contract.monthsSelected,
+      monthlyAmount: contract.monthlyAmount,
+      waterAmount: contract.waterAmount,
+      lightAmount: contract.lightAmount,
+      gasAmount: contract.gasAmount,
+      totalAmount: contract.totalAmount,
+      startDate: contract.startDate,
+      nextPaymentDate: contract.nextPaymentDate,
+      createdAt: contract.createdAt,
+      author: 'BAME OLIVIER K.'
+    });
+
+    if (typeof QRCode !== 'undefined') {
+      const qrContainer = $('receiptQrCanvas');
+      if (qrContainer) {
+        QRCode.toCanvas(qrData, { width: 200, margin: 1 }, (error, canvas) => {
+          if (error) { console.error(error); return; }
+          qrContainer.innerHTML = '';
+          qrContainer.appendChild(canvas);
+        });
+      }
+    }
+  }, 100);
+}
+
+function viewContractReceipt(contractId) {
+  lastContractId = contractId;
+  navigateTo('page-receipt');
+}
+
+function saveContractPDF() { window.print(); }
+
+function sendContractReceipt() {
+  const contracts = loadJSON(STORE.contracts, []);
+  const contract = contracts.find(c => c.id === lastContractId) || contracts[contracts.length - 1];
+  if (!contract) return notify(t('noContractShare'), true);
+
+  const dateObj = new Date(contract.createdAt);
+  const text = `
+${t('appTitle')} — ${t('contractReceipt')}
+=======================================
+${t('contractId')}: ${contract.id}
+${t('date')}: ${dateObj.toLocaleDateString()} ${dateObj.toLocaleTimeString()}
+
+TENANT:
+${t('fullName')}: ${contract.tenantName}
+${t('contactPhone')}: ${contract.tenantPhone}
+${t('roomNumber')}: ${contract.roomNumber}
+
+OWNER:
+${contract.ownerName}
+${dateObj.toLocaleDateString()} ${dateObj.toLocaleTimeString()}
+
+${t('totalToPay')}: ${fmtMoney(contract.totalAmount)}
+${t('leaseDuration')}: ${contract.monthsSelected} month(s)
+${t('nextPaymentDue')}: ${new Date(contract.nextPaymentDate).toLocaleDateString()}
+
+by BAME OLIVIER K.
+`.trim();
+
+  if (navigator.share) {
+    navigator.share({ title: 'Contract Receipt', text })
+      .then(() => notify(t('sharedSuccess')))
+      .catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text)
+      .then(() => notify(t('copied')))
+      .catch(() => notify(t('copyFailed'), true));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    notify(t('copied'));
+  }
+}
+
+/* ============================================================
+   PAYMENTS
+   ============================================================ */
+function renderPayments() {
+  const content = $('paymentsContent');
+  if (!content) return;
+  const payments = loadJSON(STORE.payments, []).filter(p =>
+    (currentOwner && p.ownerId === currentOwner.id) ||
+    (currentTenant && p.tenantId === currentTenant.id)
+  );
+  let html = '';
+  if (!payments.length) {
+    html = '<div class="panel"><p class="muted">No payments yet.</p></div>';
+  } else {
+    html = '<div class="panel"><h3>Payment History</h3>';
+    payments.slice().reverse().forEach(p => {
+      html += `
+        <div class="tenant-card">
+          <h4>${fmtMoney(p.amount)} ${p.type === 'rent' ? '🏠' : '💧'}</h4>
+          <div class="tc-meta">👤 ${esc(p.payerName)}</div>
+          <div class="tc-meta">📅 ${new Date(p.date).toLocaleString()}</div>
+          <div class="tc-meta">💳 ${esc(p.method)}</div>
+          <div class="tc-meta">🔖 ${esc(p.id)}</div>
+        </div>
+      `;
+    });
+    html += '</div>';
+  }
+  content.innerHTML = html;
+}
+
+function openPayment(contractId) {
+  const contracts = loadJSON(STORE.contracts, []);
+  const contract = contracts.find(c => c.id === contractId);
+  if (!contract) return notify('Contract not found', true);
+  const modal = $('paymentModal');
+  const content = $('paymentModalContent');
+  const total = contract.totalAmount;
+  const ownerFloat = settings.ownerFloatNumber;
+  const overdue = isOverdue(contract);
+  content.innerHTML = `
+    <div class="receipt-row"><span>Tenant:</span><strong>${esc(contract.tenantName)}</strong></div>
+    <div class="receipt-row"><span>Room:</span><strong>${esc(contract.roomNumber)}</strong></div>
+    <div class="receipt-row"><span>Duration:</span><strong>${contract.monthsSelected} month(s)</strong></div>
+    <div class="receipt-row"><span>Monthly:</span><strong>${fmtMoney(contract.monthlyAmount)}</strong></div>
+    <div class="receipt-row"><span>Water:</span><strong>${fmtMoney(contract.waterAmount)}</strong></div>
+    <div class="receipt-row"><span>Light:</span><strong>${fmtMoney(contract.lightAmount)}</strong></div>
+    <div class="receipt-row"><span>Gas:</span><strong>${fmtMoney(contract.gasAmount)}</strong></div>
+    <div class="receipt-row total"><span>Total:</span><strong>${fmtMoney(total)}</strong></div>
+    ${overdue ? '<p style="color:var(--danger);font-weight:700;">🚨 PAYMENT OVERDUE!</p>' : ''}
+    <h4 style="margin-top:16px;">Select Payment Method</h4>
+    <label style="display:flex;align-items:center;gap:8px;padding:10px;background:#0b1222;border-radius:8px;margin-bottom:8px;cursor:pointer;">
+      <input type="radio" name="pm" value="mtn" checked style="width:auto;">
+      <div><strong>📱 MTN Mobile Money</strong><br><small style="color:var(--text-muted);">Dial *126#677200149*${ownerFloat}*${total}#</small></div>
+    </label>
+    <label style="display:flex;align-items:center;gap:8px;padding:10px;background:#0b1222;border-radius:8px;margin-bottom:8px;cursor:pointer;">
+      <input type="radio" name="pm" value="orange" style="width:auto;">
+      <div><strong>🟠 Orange Money</strong><br><small style="color:var(--text-muted);">Dial #150#${ownerFloat}*${total}#</small></div>
+    </label>
+    <label style="display:flex;align-items:center;gap:8px;padding:10px;background:#0b1222;border-radius:8px;margin-bottom:8px;cursor:pointer;">
+      <input type="radio" name="pm" value="bank" style="width:auto;">
+      <div><strong>🏦 Bank Transfer</strong><br><small style="color:var(--text-muted);">+${fmtMoney(settings.bankCommission)} commission to admin</small></div>
+    </label>
+    <button onclick="processPayment('${contractId}')" class="btn-primary btn-large" style="margin-top:12px;">💸 Pay ${fmtMoney(total)}</button>
+    <button onclick="closeModal('paymentModal')" class="btn-secondary btn-block">Cancel</button>
+  `;
+  modal.classList.add('open');
+}
+
+function processPayment(contractId) {
+  const contracts = loadJSON(STORE.contracts, []);
+  const contract = contracts.find(c => c.id === contractId);
+  if (!contract) return;
+  const method = document.querySelector('input[name="pm"]:checked')?.value || 'mtn';
+  const payment = {
+    id: genId('PAY'), ownerId: contract.ownerId, tenantId: contract.tenantId,
+    contractId: contract.id, amount: contract.totalAmount, method,
+    payerName: currentOwner?.name || currentTenant?.name || 'Unknown',
+    date: nowISO()
+  };
+  const payments = loadJSON(STORE.payments, []);
+  payments.push(payment);
+  saveJSON(STORE.payments, payments);
+  const months = contract.monthsSelected;
+  const base = new Date(Math.max(new Date(contract.nextPaymentDate).getTime(), Date.now()));
+  base.setMonth(base.getMonth() + months);
+  contract.nextPaymentDate = base.toISOString();
+  saveJSON(STORE.contracts, contracts);
+  pushNotification(contract.tenantId, `✅ Payment received: ${fmtMoney(contract.totalAmount)}. Next payment: ${base.toLocaleDateString()}`, 'success');
+  pushNotification(contract.ownerId, `💰 Payment received from ${contract.tenantName}: ${fmtMoney(contract.totalAmount)}`, 'success');
+  closeModal('paymentModal');
+  notify('✅ Payment successful!');
+  if (currentUserType === 'owner') navigateTo('page-tenants');
+  else navigateTo('page-dashboard');
+}
+
+/* ============================================================
+   BILLING
+   ============================================================ */
+function renderBilling() {
+  const content = $('billingContent');
+  if (!content) return;
+  if (currentUserType === 'owner') {
+    const contracts = loadJSON(STORE.contracts, []).filter(c => c.ownerId === currentOwner.id);
+    let html = '<div class="panel"><h3>Add Utility Bills</h3></div>';
+    contracts.forEach(c => {
+      html += `
+        <div class="tenant-card">
+          <h4>${esc(c.tenantName)} - Room ${esc(c.roomNumber)}</h4>
+          <label>${t('waterLabel')}</label>
+          <input type="number" value="${c.waterAmount}" onchange="updateBilling('${c.id}','water',this.value)">
+          <label>${t('lightLabel')}</label>
+          <input type="number" value="${c.lightAmount}" onchange="updateBilling('${c.id}','light',this.value)">
+          <label>${t('gasLabel')}</label>
+          <input type="number" value="${c.gasAmount}" onchange="updateBilling('${c.id}','gas',this.value)">
+        </div>
+      `;
+    });
+    content.innerHTML = html;
+  } else {
+    const contracts = loadJSON(STORE.contracts, []).filter(c => c.tenantId === currentTenant.id);
+    let html = '';
+    contracts.forEach(c => {
+      html += `
+        <div class="tenant-card">
+          <h4>Room ${esc(c.roomNumber)}</h4>
+          <div class="receipt-row"><span>${t('waterLabel')}:</span><strong>${fmtMoney(c.waterAmount)}</strong></div>
+          <div class="receipt-row"><span>${t('lightLabel')}:</span><strong>${fmtMoney(c.lightAmount)}</strong></div>
+          <div class="receipt-row"><span>${t('gasLabel')}:</span><strong>${fmtMoney(c.gasAmount)}</strong></div>
+          <div class="receipt-row total"><span>Total:</span><strong>${fmtMoney(c.waterAmount + c.lightAmount + c.gasAmount)}</strong></div>
+        </div>
+      `;
+    });
+    content.innerHTML = html;
+  }
+}
+
+function updateBilling(contractId, field, value) {
+  const contracts = loadJSON(STORE.contracts, []);
+  const c = contracts.find(x => x.id === contractId);
+  if (!c) return;
+  if (currentUserType !== 'owner' || c.ownerId !== currentOwner.id) {
+    notify('Not authorized', true);
+    return;
+  }
+  c[field + 'Amount'] = Number(value) || 0;
+  c.totalAmount = c.monthlyAmount * c.monthsSelected + c.waterAmount + c.lightAmount + c.gasAmount;
+  saveJSON(STORE.contracts, contracts);
+  notify('✅ Updated');
+}
+
+/* ============================================================
+   CHAT
+   ============================================================ */
+function renderChatSidebar() {
+  const sidebar = $('chatSidebar');
+  if (!sidebar) return;
+  const chats = loadJSON(STORE.chat, []);
+  const myId = currentOwner?.id || currentTenant?.id;
+  const contacts = new Set();
+  chats.forEach(c => {
+    if (c.from === myId) contacts.add(c.to);
+    if (c.to === myId) contacts.add(c.from);
+  });
+  sidebar.innerHTML = '';
+  if (!contacts.size) {
+    sidebar.innerHTML = '<p class="muted small">No conversations yet.</p>';
+    return;
+  }
+  contacts.forEach(id => {
+    const div = document.createElement('div');
+    div.className = 'chat-contact';
+    div.textContent = id;
+    div.onclick = () => openChat(id);
+    sidebar.appendChild(div);
+  });
+}
+
+function openChat(contactId) {
+  currentChatContact = contactId;
+  $('chatHeader').textContent = '💬 ' + contactId;
+  renderChatMessages();
+}
+
+function renderChatMessages() {
+  const box = $('chatMessages');
+  if (!box) return;
+  const myId = currentOwner?.id || currentTenant?.id;
+  const msgs = loadJSON(STORE.chat, []).filter(c =>
+    (c.from === myId && c.to === currentChatContact) ||
+    (c.to === myId && c.from === currentChatContact)
+  );
+  box.innerHTML = '';
+  msgs.forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + (m.from === myId ? 'mine' : 'theirs');
+    div.textContent = m.text;
+    box.appendChild(div);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+function sendChatMessage() {
+  const input = $('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const myId = currentOwner?.id || currentTenant?.id;
+  if (!myId || !currentChatContact) return;
+  const chats = loadJSON(STORE.chat, []);
+  chats.push({ id: genId('MSG'), from: myId, to: currentChatContact, text, date: nowISO() });
+  saveJSON(STORE.chat, chats);
+  input.value = '';
+  renderChatMessages();
+}
+
+function startChatWith(id) { navigateTo('page-chat'); setTimeout(() => openChat(id), 100); }
+
+/* ============================================================
+   GROUP CHATS
+   ============================================================ */
+function renderGroups() {
+  const content = $('groupsContent');
+  if (!content) return;
+  if (currentUserType !== 'owner') {
+    content.innerHTML = '<div class="panel"><p class="muted">Only owners can manage group chats</p></div>';
+    return;
+  }
+  const groups = loadJSON(STORE.groups, []).filter(g => g.ownerId === currentOwner.id);
+  let html = `<div class="panel"><h3>Create Group Chat</h3><label>Group Name</label><input type="text" id="newGroupName"><button onclick="createGroup()" class="btn-primary btn-block">➕ Create Group</button></div>`;
+  groups.forEach(g => {
+    html += `
+      <div class="group-card">
+        <h4>👥 ${esc(g.name)}</h4>
+        <div class="gc-meta">${g.members.length} member(s) · ${new Date(g.createdAt).toLocaleDateString()}</div>
+        <div class="tc-actions">
+          <button onclick="openGroupChat('${g.id}')" class="btn-primary btn-small">💬 Open</button>
+          <button onclick="deleteGroup('${g.id}')" class="btn-danger btn-small">🗑️ Delete</button>
+        </div>
+      </div>
+    `;
+  });
+  content.innerHTML = html;
+}
+
+function createGroup() {
+  const name = $('newGroupName').value.trim();
+  if (!name) return notify('Enter group name', true);
+  const groups = loadJSON(STORE.groups, []);
+  groups.push({ id: genId('GRP'), ownerId: currentOwner.id, name, members: [], createdAt: nowISO() });
+  saveJSON(STORE.groups, groups);
+  notify('✅ Group created');
+  renderGroups();
+}
+
+function openGroupChat(groupId) {
+  const group = loadJSON(STORE.groups, []).find(g => g.id === groupId);
+  if (!group) return;
+  currentGroupChat = group;
+  notify('💬 Group chat opened: ' + group.name);
+  navigateTo('page-chat');
+}
+
+function deleteGroup(groupId) {
+  if (!confirm('Delete this group?')) return;
+  const groups = loadJSON(STORE.groups, []).filter(g => g.id !== groupId);
+  saveJSON(STORE.groups, groups);
+  notify('✅ Group deleted');
+  renderGroups();
+}
+
+/* ============================================================
+   MANAGERS
+   ============================================================ */
+function renderManagers() {
+  const content = $('managersContent');
+  if (!content) return;
+  if (currentUserType !== 'owner') {
+    content.innerHTML = '<div class="panel"><p class="muted">Only owners can manage managers</p></div>';
+    return;
+  }
+  const managers = loadJSON(STORE.managers, []).filter(m => m.ownerId === currentOwner.id);
+  let html = `
+    <div class="panel">
+      <h3>Invite Manager (max 4)</h3>
+      <div class="access-code-box">
+        <div class="label">🔑 Your Access Code</div>
+        <span class="code">${currentOwner.accessCode}</span>
+      </div>
+      <label>Manager's Name</label>
+      <input type="text" id="mgrName">
+      <label>Manager's Email</label>
+      <input type="email" id="mgrEmail">
+      <button onclick="inviteManager()" class="btn-primary btn-block" ${managers.length >= 4 ? 'disabled' : ''}>
+        ${managers.length >= 4 ? 'Max 4 managers reached' : '➕ Invite Manager'}
+      </button>
+    </div>
+  `;
+  if (managers.length) {
+    html += '<div class="panel"><h3>Current Managers</h3>';
+    managers.forEach(m => {
+      html += `
+        <div class="tenant-card">
+          <h4>👤 ${esc(m.name)}</h4>
+          <div class="tc-meta">📧 ${esc(m.email)}</div>
+          <div class="tc-meta">📅 ${new Date(m.invitedAt).toLocaleDateString()}</div>
+          <div class="tc-actions"><button onclick="removeManager('${m.id}')" class="btn-danger btn-small">🗑️ Remove</button></div>
+        </div>
+      `;
+    });
+    html += '</div>';
+  }
+  content.innerHTML = html;
+}
+
+function inviteManager() {
+  const name = $('mgrName').value.trim();
+  const email = $('mgrEmail').value.trim().toLowerCase();
+  if (!name) return notify('Enter manager name', true);
+  if (!email) return notify('Enter manager email', true);
+  const managers = loadJSON(STORE.managers, []);
+  const existing = managers.filter(m => m.ownerId === currentOwner.id);
+  if (existing.length >= 4) return notify('Max 4 managers', true);
+  managers.push({ id: genId('MGR'), ownerId: currentOwner.id, name, email, invitedAt: nowISO() });
+  saveJSON(STORE.managers, managers);
+  notify('✅ Manager invited: ' + name);
+  renderManagers();
+}
+
+function removeManager(managerId) {
+  if (!confirm('Remove this manager?')) return;
+  const managers = loadJSON(STORE.managers, []).filter(m => m.id !== managerId);
+  saveJSON(STORE.managers, managers);
+  notify('✅ Manager removed');
+  renderManagers();
+}
+
+/* ============================================================
+   NOTIFICATIONS
+   ============================================================ */
+function renderNotifications() {
+  const all = loadJSON(STORE.notifications, []);
+  const myId = currentOwner?.id || currentTenant?.id;
+  const mine = all.filter(n => n.to === myId || n.to === 'all');
+  mine.sort((a, b) => new Date(b.date) - new Date(a.date));
+  const unread = mine.filter(n => !n.read).length;
+  const countEl = $('notifCount');
+  if (countEl) {
+    if (unread > 0) { countEl.textContent = unread; countEl.style.display = 'inline-flex'; }
+    else countEl.style.display = 'none';
+  }
+  const list = $('notifList');
+  if (list) {
+    list.innerHTML = '';
+    if (!mine.length) list.innerHTML = '<div class="notif-item">No notifications</div>';
+    mine.slice(0, 20).forEach(n => {
+      const div = document.createElement('div');
+      div.className = 'notif-item ' + (n.read ? '' : 'unread') + (n.urgent ? ' urgent' : '');
+      div.innerHTML = `${esc(n.message)}<span class="notif-date">${new Date(n.date).toLocaleString()}</span>`;
+      list.appendChild(div);
+    });
+  }
+}
+
+function renderFullNotifications() {
+  const all = loadJSON(STORE.notifications, []);
+  const myId = currentOwner?.id || currentTenant?.id;
+  const mine = all.filter(n => n.to === myId || n.to === 'all');
+  mine.sort((a, b) => new Date(b.date) - new Date(a.date));
+  let html = '<div class="panel">';
+  if (!mine.length) html += '<p class="muted">No notifications</p>';
+  mine.forEach(n => {
+    html += `
+      <div class="notif-item ${n.read ? '' : 'unread'} ${n.urgent ? 'urgent' : ''}">
+        ${esc(n.message)}
+        <span class="notif-date">${new Date(n.date).toLocaleString()}</span>
+      </div>
+    `;
+  });
+  html += '</div>';
+  $('fullNotifList').innerHTML = html;
+}
+
+function markNotifsRead() {
+  const myId = currentOwner?.id || currentTenant?.id;
+  if (!myId) return;
+  const all = loadJSON(STORE.notifications, []);
+  all.forEach(n => { if (n.to === myId || n.to === 'all') n.read = true; });
+  saveJSON(STORE.notifications, all);
+  renderNotifications();
+}
+
+function pushNotification(to, message, type = 'info') {
+  const all = loadJSON(STORE.notifications, []);
+  all.push({ id: genId('NOT'), to, message, type, urgent: type === 'urgent' || type === 'danger', date: nowISO(), read: false });
+  saveJSON(STORE.notifications, all);
+  renderNotifications();
+}
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+function renderSettings() {
+  const content = $('settingsContent');
+  if (!content) return;
+  if (currentUserType === 'owner') {
+    content.innerHTML = `
+      <div class="panel">
+        <h3>Notifications</h3>
+        <label class="checkbox-row">
+          <input type="checkbox" id="setOwnerNotify" ${settings.ownerNotifyOn ? 'checked' : ''}>
+          <span>Receive payment reminders</span>
+        </label>
+        <label>Alarm days before due date</label>
+        <input type="number" id="setAlarmDays" value="${settings.alarmDaysBefore}" min="1" max="30">
+        <button onclick="saveOwnerSettings()" class="btn-primary btn-block">💾 Save</button>
+      </div>
+      <div class="panel">
+        <h3>Admin Settings</h3>
+        <label>Owner Float Number (for mobile money)</label>
+        <input type="text" id="setFloat" value="${settings.ownerFloatNumber}">
+        <label>Bank Commission (FCFA)</label>
+        <input type="number" id="setBankComm" value="${settings.bankCommission}">
+        <button onclick="saveOwnerSettings()" class="btn-primary btn-block">💾 Save</button>
+      </div>
+      <div class="panel">
+        <h3>🔗 External Links</h3>
+        <button onclick="goToIneedHome()" class="btn-secondary btn-block">🏠 Go to I NEED A HOME</button>
+      </div>
+    `;
+  } else {
+    content.innerHTML = `
+      <div class="panel">
+        <h3>Account</h3>
+        <button onclick="logout()" class="btn-danger btn-block">🚪 Logout</button>
+      </div>
+      <div class="panel">
+        <h3>🔗 External Links</h3>
+        <button onclick="goToIneedHome()" class="btn-secondary btn-block">🏠 Looking for a New House?</button>
+      </div>
+    `;
+  }
+}
+
+function saveOwnerSettings() {
+  if (currentUserType !== 'owner') return;
+  settings.ownerNotifyOn = $('setOwnerNotify')?.checked ?? true;
+  settings.alarmDaysBefore = Number($('setAlarmDays')?.value) || 5;
+  settings.ownerFloatNumber = $('setFloat')?.value || settings.ownerFloatNumber;
+  settings.bankCommission = Number($('setBankComm')?.value) || 350;
+  saveJSON(STORE.settings, settings);
+  notify('✅ Settings saved');
+}
+
+/* ============================================================
+   PROFILE
+   ============================================================ */
+function renderProfile() {
+  const content = $('profileContent');
+  if (!content) return;
+  if (currentUserType === 'owner') {
+    content.innerHTML = `
+      <div class="panel">
+        <h3>🏢 ${esc(currentOwner.name)}</h3>
+        <div class="receipt-row"><span>Email:</span><strong>${esc(currentOwner.email)}</strong></div>
+        <div class="receipt-row"><span>Phone:</span><strong>${esc(currentOwner.phone)}</strong></div>
+        <div class="receipt-row"><span>Type:</span><strong>${esc(currentOwner.houseType)}</strong></div>
+        <div class="receipt-row"><span>Location:</span><strong>${esc(currentOwner.region)} · ${esc(currentOwner.street)}</strong></div>
+        <div class="receipt-row"><span>Login:</span><strong>${esc(currentOwner.login)}</strong></div>
+        <div class="receipt-row"><span>Access Code:</span><strong>${esc(currentOwner.accessCode)}</strong></div>
+      </div>
+    `;
+  } else {
+    content.innerHTML = `
+      <div class="panel">
+        <h3>👤 ${esc(currentTenant.name)}</h3>
+        <div class="receipt-row"><span>Email:</span><strong>${esc(currentTenant.email)}</strong></div>
+        <div class="receipt-row"><span>Phone:</span><strong>${esc(currentTenant.phone)}</strong></div>
+        <div class="receipt-row"><span>Login:</span><strong>${esc(currentTenant.login)}</strong></div>
+        <div class="receipt-row"><span>Access Code:</span><strong>${esc(currentTenant.ownerCode)}</strong></div>
+      </div>
+    `;
+  }
+}
+
+/* ============================================================
+   CAMERA
+   ============================================================ */
+async function startCamera() {
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({ video: true });
+    $('cameraFeed').srcObject = cameraStream;
+    notify(t('cameraStarted'));
+  } catch (e) { notify(t('cameraDenied'), true); }
+}
+
+function stopCamera() {
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(t => t.stop());
+    cameraStream = null;
+    $('cameraFeed').srcObject = null;
+  }
+}
+
+function capturePhoto() {
+  const v = $('cameraFeed');
+  const c = $('cameraCanvas');
+  if (!v.videoWidth) return notify(t('startCameraFirst'), true);
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext('2d').drawImage(v, 0, 0);
+  const url = c.toDataURL('image/jpeg', 0.85);
+  contractFormData.idPhoto = url;
+  if ($('cfIdPhotoPreview')) $('cfIdPhotoPreview').innerHTML = `<img src="${url}" style="max-height:80px;">`;
+  stopCamera();
+  closeModal('cameraModal');
+  notify(t('photoCaptured'));
+}
+
+function closeModal(id) { const m = $(id); if (m) m.classList.remove('open'); }
+
+/* ============================================================
+   WINDOW EXPORTS
+   ============================================================ */
+Object.assign(window, {
+  selectStatus, showLoginModal, switchLoginTab,
+  registerOwner, registerTenant, loginOwner, loginTenant,
+  regenerateTenantCode, logout, toggleMenu, menuGo, navigateTo,
+  goBack, goForward, toggleNotifPanel, markNotifsRead,
+  renderNotifications, renderFullNotifications,
+  startChatWith, openChat, sendChatMessage, renderChatSidebar,
+  createGroup, openGroupChat, deleteGroup,
+  inviteManager, removeManager, toggleTenantNotify,
+  saveContract, updateContractFormData, updateContractTotals,
+  renderContractForm, renderTenants, renderDashboard, renderPayments,
+  renderBilling, updateBilling, renderGroups, renderManagers,
+  renderSettings, renderProfile, saveOwnerSettings,
+  openPayment, processPayment,
+  startCamera, stopCamera, capturePhoto, closeModal,
+  goToIneedHome, pushNotification,
+  renderContractReceipt, viewContractReceipt,
+  saveContractPDF, sendContractReceipt,
+  changeLanguage, applyLanguage
+});
+</script>
+</body>
+</html>

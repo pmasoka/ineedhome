@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="author" content="BAME OLIVIER K.">
+  <meta name="description" content="I NEED A HOME / JE VEUX UNE MAISON v8.0 — Housing & Services Marketplace">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://images.unsplash.com; connect-src 'self' https://nominatim.openstreetmap.org https://api.open-meteo.com https://router.project-osrm.org; media-src 'self' blob:;">
+  <title>I NEED A HOME / JE VEUX UNE MAISON — by BAME OLIVIER K.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+</head>
+<body>
+
+<!-- ==================== CINEMATIC BACKGROUND STAGE ==================== -->
+<div id="cinematicStage" class="cinematic-stage" aria-hidden="true"></div>
+
+<!-- ==================== HEADER ==================== -->
+<header class="app-header">
+  <div class="header-left">
+    <button class="nav-arrow" onclick="goBack()">←</button>
+    <button class="nav-arrow" onclick="goForward()">→</button>
+  </div>
+  <div class="logo-area">
+    <h1 data-i18n="appTitle">I NEED A HOME</h1>
+    <span class="subtitle" data-i18n="appSubtitle">JE VEUX UNE MAISON</span>
+    <span class="author-credit">by BAME OLIVIER K.</span>
+  </div>
+  <div class="header-right">
+    <span id="liveClock" class="live-clock">—</span>
+    <select id="langSwitcher" class="lang-switcher" onchange="changeLanguage(this.value)">
+      <option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option>
+      <option value="es">ES</option><option value="it">IT</option><option value="pt">PT</option>
+      <option value="ar">AR</option><option value="zh">ZH</option><option value="ru">RU</option><option value="nl">NL</option>
+    </select>
+    <button class="notif-bell" onclick="toggleNotifPanel()" id="notifBell" style="position:relative;">
+      🔔<span id="notifCount" class="notif-count" style="display:none;">0</span>
+    </button>
+    <img id="adminProfileThumb" class="profile-thumb" alt="Admin" style="display:none;">
+    <span id="adminBadge" class="badge admin-badge" style="display:none;">ADMIN</span>
+    <span id="userBadge" class="badge">GUEST</span>
+  </div>
+</header>
+
+<!-- ==================== ADMIN PROFILE BAR ==================== -->
+<div id="adminProfileBar" class="admin-profile-bar hidden">
+  <img id="adminBarPhoto" class="admin-bar-photo" alt="Admin" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%230c4a6e'/%3E%3Ctext x='20' y='26' font-size='20' text-anchor='middle' fill='white' font-family='sans-serif'%3E👑%3C/text%3E%3C/svg%3E">
+  <div class="admin-bar-info">
+    <strong>ADMIN — BAME OLIVIER K.</strong>
+    <small>Ask anything — I'm here to help</small>
+  </div>
+  <button class="admin-bird-btn" onclick="openChatWithAdmin()" title="Chat with Admin">🐦📰</button>
+</div>
+
+<!-- ==================== WEATHER STRIP ==================== -->
+<div id="weatherStrip" class="weather-strip">
+  <span id="weatherContent">🌤️ Loading real weather…</span>
+</div>
+
+<!-- ==================== NOTIFICATION PANEL ==================== -->
+<div id="notifPanel" class="notif-panel">
+  <div class="notif-header">
+    <strong data-i18n="notifications">Notifications</strong>
+    <button onclick="markNotifsRead()" class="btn-small">Mark read</button>
+  </div>
+  <div id="notifList"></div>
+  <hr>
+  <div id="adminNotifComposer" style="display:none;">
+    <strong>Send to all users</strong>
+    <textarea id="adminNotifText" rows="2" placeholder="Type a message..."></textarea>
+    <button class="btn-primary btn-small" onclick="adminBroadcast()" style="width:100%;">Send</button>
+  </div>
+</div>
+
+<!-- ==================== MENU DRAWER ==================== -->
+<div id="menuOverlay" class="overlay" onclick="toggleMenu()"></div>
+<div id="menuDrawer" class="menu-drawer">
+  <h3>Menu</h3>
+  <button onclick="menuGo('page-home')">🏠 Home</button>
+  <button onclick="menuGo('page-postings')">📋 View Postings</button>
+  <button onclick="menuGo('page-search')">🔍 Search</button>
+  <button onclick="menuGo('page-payment')">💳 Payment</button>
+  <button onclick="menuGo('page-transport')">🚚 Transport</button>
+  <button onclick="menuGo('page-photo')">➕ Post</button>
+  <button onclick="menuGo('page-favorites')">⭐ Favorites</button>
+  <button onclick="menuGo('page-chat')">💬 Chat</button>
+  <button onclick="menuGo('page-referral')">🎁 Referral</button>
+  <button onclick="menuGo('page-notifications')">🔔 Notifications</button>
+  <button onclick="menuGo('page-settings')">⚙️ Settings</button>
+  <button id="menuAdminBtn" style="display:none;" onclick="menuGo('page-admin')">👑 Admin</button>
+  <hr>
+  <button onclick="logout()">🚪 Logout</button>
+  <button onclick="exitApp()">🚪 Exit</button>
+</div>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<main id="appMain">
+
+  <!-- ===== HOME ===== -->
+  <section id="page-home" class="page active">
+    <div class="page-header">
+      <h2>🏠 Find Your Home</h2>
+      <p>Search your country, region and area — or browse below</p>
+    </div>
+
+    <!-- Auto-scroll country combobox -->
+    <div class="home-search-bar">
+      <div class="combo-wrap">
+        <input type="text" id="homeSearchCountry" placeholder="🌍 Country (type to search…)" autocomplete="off"
+               oninput="onCountryComboInput()" onfocus="onCountryComboFocus()" onkeydown="onCountryComboKey(event)">
+        <div id="countryComboList" class="combo-list"></div>
+      </div>
+      <input type="text" id="homeSearchRegion" placeholder="📍 Region (e.g. Centre)">
+      <input type="text" id="homeSearchArea" placeholder="🏘️ Area / Street (e.g. Bastos)">
+      <button onclick="homeQuickSearch()" class="btn-primary">🔍 Search</button>
+    </div>
+
+    <div id="countryTabs" class="country-tabs"></div>
+    <div class="region-grid" id="regionGrid"></div>
+
+    <div id="subregionPanel" class="panel hidden">
+      <h3>Sub-regions in <span id="currentRegionName"></span></h3>
+      <div id="subregionList" class="chips"></div>
+    </div>
+    <div id="streetPanel" class="panel hidden">
+      <h3>Streets / Neighborhoods</h3>
+      <div id="streetList" class="chips"></div>
+    </div>
+    <div id="houseResults" class="panel hidden">
+      <h3>Available Houses</h3>
+      <div id="houseList" class="house-grid"></div>
+    </div>
+    <div id="searchCountInfo" class="info-bar"></div>
+
+    <div class="panel house-finder">
+      <h3>🎯 Describe the house you are looking for</h3>
+      <p class="muted small">Tell us what you need — we will match it with posted houses and show them on the map.</p>
+      <textarea id="finderDescription" rows="2" placeholder="e.g. 3 bedroom apartment with balcony, near school, quiet area..."></textarea>
+      <div class="finder-grid">
+        <label>House Type
+          <select id="finderType">
+            <option value="any">Any</option>
+            <option value="apartment">Apartment</option>
+            <option value="villa">Villa</option>
+            <option value="studio">Studio</option>
+            <option value="room">Single Room</option>
+            <option value="duplex">Duplex</option>
+            <option value="compound">Compound</option>
+          </select>
+        </label>
+        <label>Rooms <input type="number" id="finderRooms" min="1" placeholder="3"></label>
+        <label>Budget Min (FCFA) <input type="number" id="finderBudgetMin" placeholder="50000"></label>
+        <label>Budget Max (FCFA) <input type="number" id="finderBudgetMax" placeholder="300000"></label>
+        <label>Area / Neighborhood <input type="text" id="finderArea" placeholder="Bastos"></label>
+      </div>
+      <button onclick="findMatchingHouses()" class="btn-primary btn-large">🔍 Search Matching Houses</button>
+      <div id="finderResults" class="finder-results"></div>
+      <div id="finderMap" class="finder-map" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- ===== POSTINGS ===== -->
+  <section id="page-postings" class="page">
+    <div class="page-header">
+      <h2>📋 View Postings</h2>
+      <p>Houses, Technicians & Drivers — full details, contact locked until payment</p>
+    </div>
+    <div class="postings-search-bar">
+      <input type="text" id="postingsSearch" placeholder="🔍 Search..." oninput="applyPostingsFilters()">
+      <button onclick="applyPostingsFilters()" class="btn-primary">🔍</button>
+    </div>
+    <div class="postings-type-filters">
+      <span class="filter-chip active" data-type="all" onclick="setPostingsType('all')">🔷 All</span>
+      <span class="filter-chip" data-type="house" onclick="setPostingsType('house')">🏠 Houses</span>
+      <span class="filter-chip" data-type="technician" onclick="setPostingsType('technician')">🔧 Tech</span>
+      <span class="filter-chip" data-type="driver" onclick="setPostingsType('driver')">🚚 Drivers</span>
+    </div>
+    <div class="postings-location-filters">
+      <select id="postingsCountry" onchange="onPostingsCountryChange()"><option value="">🌍 All Countries</option></select>
+      <select id="postingsRegion" onchange="applyPostingsFilters()"><option value="">All Regions</option></select>
+      <select id="postingsSubregion" onchange="applyPostingsFilters()"><option value="">All Sub-regions</option></select>
+    </div>
+    <div id="postingsCountInfo" class="info-bar"></div>
+    <div id="postingsList" class="postings-list"></div>
+  </section>
+
+  <!-- ===== SEARCH ===== -->
+  <section id="page-search" class="page">
+    <div class="page-header"><h2>🔍 Search Houses on the Map</h2></div>
+    <div class="map-search-bar">
+      <input type="text" id="mapSearchInput" placeholder="Search by location..." onkeydown="if(event.key==='Enter')searchOnMap()">
+      <button onclick="searchOnMap()" class="btn-primary">📍 Go</button>
+    </div>
+    <div id="searchMap" class="search-map"></div>
+
+    <!-- ===== MAP WITH POSTER PROFILE & AMOUNT (ADDED) ===== -->
+    <div class="panel" id="houseProfileMapPanel" style="margin-top:12px;">
+      <h3>🏠 All Available Houses — Poster Profile & Amount</h3>
+      <p class="muted small">Each marker shows the poster's profile picture and the monthly rent.</p>
+      <div id="houseProfileMap" style="height:320px;border-radius:12px;margin-bottom:8px;"></div>
+      <button class="btn-secondary btn-small" onclick="refreshHouseProfileMap()">🔄 Refresh Map</button>
+    </div>
+
+    <div class="search-filters">
+      <select id="searchCountry"><option value="">All Countries</option></select>
+      <select id="searchRegion"><option value="">All Regions</option></select>
+      <select id="searchSubregion"><option value="">All Sub-regions</option></select>
+      <input type="text" id="searchStreet" placeholder="Street...">
+      <button onclick="performSearch()" class="btn-primary">Search</button>
+    </div>
+    <div id="searchResults" class="house-grid"></div>
+  </section>
+
+  <!-- ===== PAYMENT ===== -->
+  <section id="page-payment" class="page">
+    <div class="page-header"><h2>💳 Payment</h2></div>
+    <div class="payment-container">
+      <div class="payment-summary" id="paymentSummary">
+        <h3>Payment Summary</h3>
+        <div class="summary-row"><span>Purpose:</span><strong id="payPurpose">—</strong></div>
+        <div class="summary-row"><span>Amount:</span><strong id="payAmount">0 FCFA</strong></div>
+        <div class="summary-row"><span>Commission:</span><strong id="payCommission">0 FCFA</strong></div>
+        <div class="summary-row"><span>To Administrator:</span><strong id="payAdmin">0 FCFA</strong></div>
+        <div class="summary-row total"><span>Total:</span><strong id="payTotal">0 FCFA</strong></div>
+      </div>
+
+      <div class="payment-method">
+        <h3>Payment Method</h3>
+        <label class="pay-option"><input type="radio" name="payMethod" value="orange" checked onchange="updatePayOptionHint()"><span>Orange Money</span><small id="orangeNum">+237 697 310 223</small></label>
+        <label class="pay-option"><input type="radio" name="payMethod" value="mtn" onchange="updatePayOptionHint()"><span>MTN Mobile Money</span><small id="mtnNum">+237 677 200 149</small></label>
+        <label class="pay-option"><input type="radio" name="payMethod" value="bank" onchange="updatePayOptionHint()"><span>Bank Transfer</span><small id="bankNum">10002-0001-2345-6789</small></label>
+        <label class="pay-option"><input type="radio" name="payMethod" value="visa" onchange="updatePayOptionHint()"><span>💳 Visa Card</span><small id="visaNum">Visa •••• 4242</small></label>
+        <label class="pay-option"><input type="radio" name="payMethod" value="mastercard" onchange="updatePayOptionHint()"><span>💳 Mastercard</span><small id="mcNum">Mastercard •••• 5555</small></label>
+      </div>
+
+      <div class="payment-form">
+        <div class="recipient-hint">
+          <strong>Send to:</strong>
+          <span id="recipientNumber" class="recipient-number">+237 697 310 223</span>
+        </div>
+
+        <div id="bankPicker" class="hidden">
+          <label>Select International Bank</label>
+          <select id="bankSelect" onchange="updateBankDetails()"><option value="">— Choose a bank —</option></select>
+          <div id="bankInfo" class="bank-info"></div>
+        </div>
+
+        <div id="cardForm" class="card-form hidden">
+          <label>Cardholder Name</label><input id="cardName" placeholder="Name on card">
+          <label>Card Number</label><input id="cardNumber" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" oninput="formatCardNumber(this)">
+          <div class="card-row">
+            <div><label>Expiry (MM/YY)</label><input id="cardExpiry" maxlength="5" placeholder="12/28" oninput="formatExpiry(this)"></div>
+            <div><label>CVV</label><input id="cardCvv" maxlength="4" inputmode="numeric" placeholder="123"></div>
+          </div>
+          <div id="cardValidation" class="account-validation"></div>
+        </div>
+
+        <div class="sender-receiver">
+          <div class="sender-box">
+            <label>Sender Account (Yellow)</label>
+            <input type="text" id="senderAccount" class="sender-input" oninput="validateSenderReceiver()">
+          </div>
+          <div class="receiver-box">
+            <label>Receiver Account (Green)</label>
+            <input type="text" id="receiverAccount" class="receiver-input" oninput="validateSenderReceiver()">
+          </div>
+        </div>
+        <div id="srValidation" class="sr-validation"></div>
+
+        <label>Transaction Code / Account Number</label>
+        <input type="text" id="payAccountNumber" oninput="validatePayAccount()">
+        <div id="accountValidation" class="account-validation"></div>
+
+        <label>Amount to Pay (FCFA)</label>
+        <input type="number" id="payAmountInput" min="0" oninput="updateLiveSummary()">
+        <div id="liveSummary" class="live-summary"></div>
+
+        <button id="doTransferBtn" class="btn-primary btn-large" onclick="processPayment()">💸 Do Transfer</button>
+        <div id="transferStatus" class="transfer-status"></div>
+
+        <div id="smsPreview" class="sms-preview hidden">
+          <strong>📱 SMS preview:</strong>
+          <div id="smsText"></div>
+          <button onclick="confirmSendSMS()" class="btn-secondary btn-small">✅ Confirm & Send</button>
+        </div>
+      </div>
+
+      <div id="receiptSection" class="receipt hidden">
+        <h3>✅ Payment Receipt</h3>
+        <div id="receiptDetails"></div>
+        <div class="receipt-actions">
+          <button onclick="openReceiptModal()" class="btn-primary btn-small">🧾 View Receipt</button>
+          <button onclick="downloadReceiptPDF()" class="btn-secondary btn-small">📄 PDF</button>
+          <button onclick="saveReceipt()" class="btn-secondary btn-small">💾 Save</button>
+          <button onclick="sendReceiptToEmail()" class="btn-secondary btn-small">📤 Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAVORITES ===== -->
+  <section id="page-favorites" class="page">
+    <div class="page-header"><h2>⭐ Favorites</h2></div>
+    <div id="favoritesList" class="postings-list"></div>
+  </section>
+
+  <!-- ===== CHAT ===== -->
+  <section id="page-chat" class="page">
+    <div class="page-header"><h2>💬 Chat</h2></div>
+    <div class="chat-container">
+      <div class="chat-sidebar" id="chatSidebar"></div>
+      <div class="chat-main">
+        <div id="chatHeader" class="chat-header">Select a conversation</div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <div class="chat-input-area">
+          <button onclick="attachChatPhoto()" class="btn-secondary btn-small">📷</button>
+          <button onclick="startChatVoice()" class="btn-secondary btn-small">🎤</button>
+          <input type="text" id="chatInput" placeholder="Message..." onkeydown="if(event.key==='Enter')sendChatMessage()">
+          <button onclick="sendChatMessage()" class="btn-primary btn-small">➤</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REFERRAL ===== -->
+  <section id="page-referral" class="page">
+    <div class="page-header"><h2>🎁 Referral Program</h2></div>
+    <div class="panel">
+      <h3>My Referral Code</h3>
+      <div class="referral-code-box">
+        <span id="myReferralCode">—</span>
+        <button onclick="copyReferralCode()" class="btn-secondary btn-small">📋 Copy</button>
+      </div>
+    </div>
+    <div class="panel"><h3>My Referrals</h3><div id="myReferralsList"></div></div>
+    <div class="panel"><h3>Referral Rewards</h3><div id="referralRewards"></div></div>
+  </section>
+
+  <!-- ===== NOTIFICATIONS ===== -->
+  <section id="page-notifications" class="page">
+    <div class="page-header"><h2>🔔 Notifications</h2></div>
+    <p class="muted small">Long-press or swipe left/right on a notification to delete it.</p>
+    <div class="panel"><div id="fullNotifList"></div></div>
+    <div class="panel" id="adminMsgPanel" style="display:none;">
+      <h3>Send message to a user</h3>
+      <select id="adminMsgUser"></select>
+      <textarea id="adminMsgText" rows="3"></textarea>
+      <button onclick="adminSendToUser()" class="btn-primary btn-block">Send</button>
+    </div>
+  </section>
+
+  <!-- ===== SETTINGS ===== -->
+  <section id="page-settings" class="page">
+    <div class="page-header"><h2>⚙️ Settings</h2></div>
+    <div class="settings-container">
+      <div class="settings-group">
+        <h3>Account</h3>
+        <button onclick="showLoginModal()" class="btn-secondary btn-block">Login</button>
+        <button onclick="showRegisterModal()" class="btn-secondary btn-block">Register</button>
+        <button onclick="logout()" class="btn-secondary btn-block">Logout</button>
+      </div>
+      <div class="settings-group">
+        <h3>Profile Photo</h3>
+        <div class="profile-photo-row">
+          <img id="settingsProfilePhoto" class="profile-photo-preview" alt="Profile" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%231e293b'/%3E%3Ctext x='40' y='48' font-size='32' text-anchor='middle' fill='%2364748b'%3E👤%3C/text%3E%3C/svg%3E">
+          <div style="flex:1;">
+            <input type="file" id="profilePhotoInput" accept="image/*" onchange="uploadProfilePhoto(this)">
+            <button id="removeProfilePhotoBtn" onclick="removeProfilePhoto()" class="btn-secondary btn-small hidden">Remove</button>
+          </div>
+        </div>
+      </div>
+      <div class="settings-group">
+        <h3>Language</h3>
+        <select id="settingsLang" onchange="changeLanguage(this.value)">
+          <option value="en">English</option><option value="fr">Français</option>
+          <option value="de">Deutsch</option><option value="es">Español</option>
+          <option value="it">Italiano</option><option value="pt">Português</option>
+          <option value="ar">العربية</option><option value="zh">中文</option>
+          <option value="ru">Русский</option><option value="nl">Nederlands</option>
+        </select>
+      </div>
+      <div class="settings-group">
+        <h3>Admin Assistance</h3>
+        <p class="muted small">Would you like the administrator to help you find a house, driver, or other services?</p>
+        <label class="checkbox-row">
+          <input type="checkbox" id="reqAdminAssist" onchange="toggleAdminAssistance()">
+          <span>Yes, I want admin assistance</span>
+        </label>
+        <div id="adminAssistStatus" class="muted small"></div>
+      </div>
+      <div class="settings-group">
+        <h3>Notification Preferences</h3>
+        <label class="checkbox-row"><input type="checkbox" id="prefHouse"> <span>New houses</span></label>
+        <label class="checkbox-row"><input type="checkbox" id="prefTech"> <span>Technician needed</span></label>
+        <label class="checkbox-row"><input type="checkbox" id="prefTransport"> <span>Driver needed</span></label>
+        <label>Country</label><select id="prefCountry"><option value="">All</option></select>
+        <label>Region</label><select id="prefRegion"><option value="">All</option></select>
+        <label>Sub-region</label><select id="prefSubregion"><option value="">All</option></select>
+        <button onclick="saveNotifPrefs()" class="btn-primary btn-block">Save Preferences</button>
+      </div>
+      <div class="settings-group">
+        <h3>Administrator Settings</h3>
+        <div id="adminSettings" style="display:none;">
+          <label>Commission Percentage (%)</label>
+          <input type="number" id="commissionPercent" value="10" min="0" max="100">
+          <label>Info Unlock Fee (FCFA)</label>
+          <input type="number" id="infoUnlockFee" value="350">
+          <label>Admin Orange Money</label><input type="text" id="adminOrange" value="+237697310223">
+          <label>Admin MTN Money</label><input type="text" id="adminMTN" value="+237677200149">
+          <label>Admin Bank Account</label><input type="text" id="adminBank" value="10002-0001-2345-6789">
+          <!-- ===== ADMIN WHATSAPP (ADDED) ===== -->
+          <label>Admin WhatsApp</label><input type="text" id="adminWhatsApp" value="+237697310223">
+          <label>Visa Payment Enabled</label>
+          <select id="visaEnabled"><option value="yes">Yes</option><option value="no">No</option></select>
+          <label>Visa Merchant ID</label><input type="text" id="visaMerchant" value="INAH-VISA-001">
+          <label>Mastercard Payment Enabled</label>
+          <select id="mcEnabled"><option value="yes">Yes</option><option value="no">No</option></select>
+          <label>Mastercard Merchant ID</label><input type="text" id="mcMerchant" value="INAH-MC-001">
+          <label>Show Admin Profile to Users?</label>
+          <select id="adminProfileVisibility">
+            <option value="all">All countries</option>
+            <option value="selected">Selected countries only</option>
+            <option value="none">Hidden from all users</option>
+          </select>
+          <label>Countries where admin profile is visible (comma-separated codes)</label>
+          <input type="text" id="adminProfileCountries" placeholder="CM,NG,FR">
+          <button onclick="saveAdminSettings()" class="btn-primary">Save Settings</button>
+        </div>
+        <div id="adminLocked"><p class="muted">Log in as administrator to modify.</p></div>
+      </div>
+      <div class="settings-group" id="feeGroup">
+        <h3>Fee Management <span id="feeLockNote" class="muted small"></span></h3>
+        <div id="feeSettings">
+          <label>Photo extra space (FCFA)</label><input type="number" id="feePhotoSpace" value="500">
+          <label>Technician meeting (FCFA)</label><input type="number" id="feeTechMeet" value="800">
+          <label>House image view (FCFA)</label><input type="number" id="feeHouseView" value="350">
+          <label>Transport calc (FCFA)</label><input type="number" id="feeTransportCalc" value="500">
+          <label>Transport meeting (FCFA)</label><input type="number" id="feeTransportMeet" value="1500">
+          <label>Referral reward (FCFA)</label><input type="number" id="feeReferralReward" value="500">
+          <button id="saveFeeBtn" onclick="saveFeeSettings()" class="btn-primary">Save Fees</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== POST ===== -->
+  <section id="page-photo" class="page">
+    <div class="page-header"><h2>➕ Create a Posting</h2></div>
+    <div class="posting-type-selector">
+      <h3>What do you want to post?</h3>
+      <div class="posting-type-cards">
+        <div class="posting-type-card active" data-type="house" onclick="selectPostingType('house')">
+          <span class="ptc-emoji">🏠</span><strong>House</strong><small>Post a house</small>
+        </div>
+        <div class="posting-type-card" data-type="technician" onclick="selectPostingType('technician')">
+          <span class="ptc-emoji">🔧</span><strong>Technician</strong><small>Find a technician</small>
+        </div>
+        <div class="posting-type-card" data-type="driver" onclick="selectPostingType('driver')">
+          <span class="ptc-emoji">🚚</span><strong>Driver</strong><small>Find a driver</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PROFILE PICTURE FOR APPLICANTS (ADDED) ===== -->
+    <div class="panel" id="applicantProfilePanel" style="margin-bottom:12px;">
+      <h3>👤 Your Profile Picture</h3>
+      <p class="muted small">This picture will be shown with your posting.</p>
+      <div class="profile-photo-row">
+        <img id="applicantProfilePhoto" class="profile-photo-preview" alt="Applicant Profile"
+             src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%231e293b'/%3E%3Ctext x='40' y='48' font-size='32' text-anchor='middle' fill='%2364748b'%3E👤%3C/text%3E%3C/svg%3E">
+        <div style="flex:1;">
+          <input type="file" id="applicantProfilePhotoInput" accept="image/*" onchange="uploadApplicantProfilePhoto(this)">
+          <button id="removeApplicantProfilePhotoBtn" onclick="removeApplicantProfilePhoto()" class="btn-secondary btn-small hidden">Remove</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="photo-upload-area">
+      <div class="camera-area">
+        <video id="cameraFeed" autoplay playsinline muted></video>
+        <canvas id="cameraCanvas" class="hidden"></canvas>
+        <div class="camera-controls">
+          <button onclick="startCamera()" class="btn-secondary">📹 Camera</button>
+          <button onclick="flipCamera()" class="btn-secondary">🔄 Flip</button>
+          <button onclick="capturePhoto()" class="btn-primary">📸 Capture</button>
+          <button onclick="stopCamera()" class="btn-secondary">⏹ Stop</button>
+        </div>
+      </div>
+      <div class="file-upload-area">
+        <h3>Upload from Device</h3>
+        <input type="file" id="photoFileInput" accept="image/*,video/*" multiple>
+        <button onclick="uploadPhotos()" class="btn-primary">📤 Upload</button>
+        <div id="photoPreviewGrid" class="photo-preview-grid"></div>
+      </div>
+      <div class="photo-count-info" id="photoCountInfo">0 / 100 free — 100 left</div>
+      <button onclick="purchaseExtraSpace()" class="btn-secondary hidden" id="extraSpaceBtn">💰 Pay 500 FCFA for more space</button>
+    </div>
+
+    <div id="housePostingForm" class="panel hidden">
+      <h3>🏠 Post Your House</h3>
+      <ol class="posting-steps">
+        <li><label>House Title</label><input type="text" id="postTitle"></li>
+        <li><label>Description</label><textarea id="postDescription" rows="3"></textarea></li>
+        <li><label>House Type</label>
+          <select id="postType">
+            <option value="apartment">Apartment</option>
+            <option value="villa">Villa</option>
+            <option value="studio">Studio</option>
+            <option value="room">Single Room</option>
+            <option value="duplex">Duplex</option>
+            <option value="compound">Compound</option>
+          </select>
+        </li>
+        <li><label>Rooms</label><input type="number" id="postRooms" min="1" value="3"></li>
+        <li><label>Monthly Rent (FCFA)</label><input type="number" id="postRent"></li>
+        <li><label>Commission per Month (FCFA)</label><input type="number" id="postCommission"></li>
+        <li><label>Lease Duration</label>
+          <select id="postLease">
+            <option value="1">1 Month</option><option value="3">3 Months</option>
+            <option value="6">6 Months</option><option value="12">1 Year</option>
+            <option value="24">2 Years</option><option value="custom">Custom</option>
+          </select>
+          <input type="number" id="postCustomLease" class="hidden" placeholder="Custom months">
+        </li>
+        <li><label>Country</label><select id="postCountry"></select></li>
+        <li><label>Region</label><select id="postRegion"></select></li>
+        <li><label>Sub-region</label><select id="postSubregion"></select></li>
+        <li><label>Street</label><input type="text" id="postStreet"></li>
+        <li><div class="checkbox-row"><input type="checkbox" id="postExactLocation"><label for="postExactLocation">Share exact location</label></div>
+          <div id="postMapContainer" class="hidden" style="height:300px;margin:10px 0;border-radius:10px;"></div>
+        </li>
+      </ol>
+      <button onclick="submitHousePost()" class="btn-primary btn-large">✅ Done & Post House</button>
+    </div>
+
+    <div id="technicianPostingForm" class="panel hidden">
+      <h3>🔧 Post a Technician Request</h3>
+      <ol class="posting-steps">
+        <li><label>What needs fixing?</label>
+          <select id="techType">
+            <option value="plumbing">🚿 Plumbing</option>
+            <option value="electrical">⚡ Electrical</option>
+            <option value="painting">🎨 Painting</option>
+            <option value="carpentry">🪚 Carpentry</option>
+            <option value="tiling">🧱 Tiling</option>
+            <option value="roofing">🏠 Roofing</option>
+            <option value="general">🔨 General Repair</option>
+          </select>
+        </li>
+        <li><label>Title</label><input type="text" id="techTitle" placeholder="e.g., Fix leaking sink"></li>
+        <li><label>Description</label><textarea id="techDescription" rows="3"></textarea></li>
+        <li><label>Urgency</label>
+          <select id="techUrgency">
+            <option value="flexible">Flexible</option>
+            <option value="normal">Normal</option>
+            <option value="urgent">Urgent (48h)</option>
+            <option value="emergency">Emergency (today)</option>
+          </select>
+        </li>
+        <li><label>Budget (FCFA)</label><input type="number" id="techBudget"></li>
+        <li><label>Country</label><select id="techCountry"></select></li>
+        <li><label>Region</label><select id="techRegion"></select></li>
+        <li><label>Sub-region</label><select id="techSubregion"></select></li>
+        <li><label>Street</label><input type="text" id="techStreet"></li>
+        <li><label>Preferred Date</label><input type="date" id="techDate"></li>
+        <li><label>Contact Phone (hidden until paid)</label><input type="tel" id="techPhone"></li>
+      </ol>
+      <button onclick="submitTechnicianPost()" class="btn-primary btn-large">✅ Done & Post Technician Request</button>
+    </div>
+
+    <div id="driverPostingForm" class="panel hidden">
+      <h3>🚚 Post a Driver Request</h3>
+      <ol class="posting-steps">
+        <li><label>Title</label><input type="text" id="driverTitle" placeholder="e.g., Move 3-bedroom apartment"></li>
+        <li><label>From Address</label><input type="text" id="driverFrom"></li>
+        <li><label>To Address</label><input type="text" id="driverTo"></li>
+        <li><label>Distance (km)</label><input type="number" id="driverDistance" min="0" step="0.1" placeholder="e.g. 12"></li>
+        <li><label>Moving Date</label><input type="date" id="driverDate"></li>
+        <li><label>Vehicle Needed</label>
+          <select id="driverVehicle">
+            <option value="car">🚗 Car</option>
+            <option value="van">🚐 Van</option>
+            <option value="truck_small">🚚 Small Truck</option>
+            <option value="truck_large">🚛 Large Truck</option>
+          </select>
+        </li>
+        <li><label>Items to Move</label><textarea id="driverItems" rows="2"></textarea></li>
+        <li><label>Budget (FCFA)</label><input type="number" id="driverBudget"></li>
+        <li><label>Country</label><select id="driverCountry"></select></li>
+        <li><label>Region</label><select id="driverRegion"></select></li>
+        <li><label>Sub-region</label><select id="driverSubregion"></select></li>
+        <li><label>Street</label><input type="text" id="driverStreet"></li>
+        <li><label>Special Instructions</label><textarea id="driverNotes" rows="2"></textarea></li>
+        <li><label>Contact Phone (hidden until paid)</label><input type="tel" id="driverPhone"></li>
+      </ol>
+      <button onclick="submitDriverPost()" class="btn-primary btn-large">✅ Done & Post Driver Request</button>
+    </div>
+  </section>
+
+  <!-- ===== TRANSPORT ===== -->
+  <section id="page-transport" class="page">
+    <div class="page-header"><h2>🚚 Transport Services</h2></div>
+
+    <div class="panel driver-dashboard">
+      <h3>🚚 Driver Dashboard</h3>
+      <p class="muted small">Accept an offer to see distance, ETA, fuel calculation and voice directions.</p>
+      <div id="driverOffersList"></div>
+    </div>
+
+    <div class="transport-needs">
+      <h3>🚚 Open Driver Requests</h3>
+      <div id="transportNeedList"></div>
+    </div>
+
+    <div class="transport-calc">
+      <h3>Distance & Fuel Calculator</h3>
+      <label>Your Location</label><input type="text" id="transportFrom">
+      <button onclick="geolocateOperator()" class="btn-secondary btn-small">📍 GPS</button>
+      <label>Destination</label><input type="text" id="transportDest">
+      <button onclick="calculateDistance()" class="btn-primary">📏 Calculate</button>
+      <div id="distanceResult" class="result-box"></div>
+      <div id="roadMap" style="height:280px;border-radius:12px;margin:10px 0;display:none;"></div>
+      <label>Fuel Price per Liter (FCFA)</label><input type="number" id="fuelPrice">
+      <label>Consumption (L / 100 km)</label><input type="number" id="fuelConsumption" value="8">
+      <button onclick="calculateFuel()" class="btn-secondary">⛽ Calculate Fuel</button>
+      <div id="fuelResult" class="result-box"></div>
+      <div id="transportCalcCount" class="info-bar"></div>
+    </div>
+
+    <div id="transportBooking" class="panel hidden">
+      <h3>Book Meeting</h3>
+      <p id="bookingContact"></p>
+      <div id="bookingStatus" class="transfer-status"></div>
+    </div>
+  </section>
+
+  <!-- ===== ADMIN ===== -->
+  <section id="page-admin" class="page">
+    <div class="page-header admin-header">
+      <h2>👑 Administrator Dashboard</h2>
+      <button class="btn-secondary btn-small" onclick="refreshAdmin()">🔄 Refresh</button>
+    </div>
+    <div class="admin-stats" id="adminStats">
+      <div class="stat-card"><span class="stat-num" id="statTotalUsers">0</span><span class="stat-label">Users</span></div>
+      <div class="stat-card"><span class="stat-num" id="statTotalHouses">0</span><span class="stat-label">Houses</span></div>
+      <div class="stat-card"><span class="stat-num" id="statTotalTech">0</span><span class="stat-label">Tech</span></div>
+      <div class="stat-card"><span class="stat-num" id="statTotalDriver">0</span><span class="stat-label">Drivers</span></div>
+      <div class="stat-card"><span class="stat-num" id="statTotalTxns">0</span><span class="stat-label">Txns</span></div>
+      <div class="stat-card"><span class="stat-num" id="statTotalRevenue">0</span><span class="stat-label">Revenue</span></div>
+    </div>
+
+    <!-- ===== ADMIN WHATSAPP DISPLAY (ADDED) ===== -->
+    <div class="panel" id="adminWhatsAppPanel" style="margin-bottom:12px;">
+      <h3>📞 Registered WhatsApp of Application</h3>
+      <p id="adminWhatsAppDisplay" style="font-size:1.2rem;font-weight:bold;color:#25D366;">+237 697 310 223</p>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="users" onclick="switchAdminTab('users')">👥 Users</button>
+      <button class="admin-tab" data-tab="houses" onclick="switchAdminTab('houses')">🏠 Houses</button>
+      <button class="admin-tab" data-tab="tech" onclick="switchAdminTab('tech')">🔧 Tech</button>
+      <button class="admin-tab" data-tab="drivers" onclick="switchAdminTab('drivers')">🚚 Drivers</button>
+      <button class="admin-tab" data-tab="txns" onclick="switchAdminTab('txns')">💳 Txns</button>
+      <button class="admin-tab" data-tab="bookings" onclick="switchAdminTab('bookings')">📅 Bookings</button>
+      <button class="admin-tab" data-tab="referrals" onclick="switchAdminTab('referrals')">🎁 Referrals</button>
+      <button class="admin-tab" data-tab="control" onclick="switchAdminTab('control')">🎛️ Control</button>
+    </div>
+
+    <div id="adminTabContent"></div>
+  </section>
+
+</main>
+
+<!-- ==================== BOTTOM NAV ==================== -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="page-home" onclick="navigateTo('page-home')"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+  <button class="nav-btn" data-page="page-postings" onclick="navigateTo('page-postings')"><span class="nav-icon">📋</span><span class="nav-label">Postings</span></button>
+  <button class="nav-btn" data-page="page-search" onclick="navigateTo('page-search')"><span class="nav-icon">🔍</span><span class="nav-label">Search</span></button>
+  <button class="nav-btn" data-page="page-payment" onclick="navigateTo('page-payment')"><span class="nav-icon">💳</span><span class="nav-label">Pay</span></button>
+  <button class="nav-btn" data-page="page-chat" onclick="navigateTo('page-chat')"><span class="nav-icon">💬</span><span class="nav-label">Chat</span></button>
+  <button class="nav-btn" data-page="page-photo" onclick="navigateTo('page-photo')"><span class="nav-icon">➕</span><span class="nav-label">Post</span></button>
+  <button class="nav-btn" data-page="page-settings" onclick="navigateTo('page-settings')"><span class="nav-icon">⚙️</span><span class="nav-label">Set</span></button>
+  <button class="nav-btn" data-page="page-admin" onclick="navigateTo('page-admin')" id="adminNavBtn" style="display:none;"><span class="nav-icon">👑</span><span class="nav-label">Admin</span></button>
+</nav>
+
+<!-- ==================== MODALS ==================== -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <h3>Login</h3>
+    <label>Select Your Country</label>
+    <select id="loginCountry" onchange="onLoginCountryChange()"><option value="">— Choose country —</option></select>
+    <div id="loginCountryInfo" class="country-info"></div>
+    <label>Email</label><input type="email" id="loginEmail" placeholder="you@gmail.com">
+    <button onclick="requestOTP()" class="btn-primary btn-block">Send OTP</button>
+    <div id="otpSection" class="hidden">
+      <label>Enter 5-digit code (25 min)</label>
+      <input type="text" id="otpInput" maxlength="5" inputmode="numeric">
+      <div id="otpTimer" class="otp-timer"></div>
+      <label class="checkbox-row"><input type="checkbox" id="rememberMe"> <span>Remember me on this device</span></label>
+      <button onclick="verifyOTP()" class="btn-primary btn-block">Verify & Login</button>
+    </div>
+    <div id="loginError" class="login-error hidden"></div>
+    <hr>
+    <div class="checkbox-row"><input type="checkbox" id="loginAsAdmin"><label for="loginAsAdmin">I am the Administrator</label></div>
+    <div id="adminError" class="admin-error hidden"></div>
+    <button onclick="closeModal('loginModal')" class="btn-secondary btn-block">Cancel</button>
+  </div>
+</div>
+
+<div id="registerModal" class="modal">
+  <div class="modal-content">
+    <h3>Register</h3>
+    <label>Country</label><select id="regCountry" onchange="onRegisterCountryChange()"><option value="">— Select —</option></select>
+    <label>Full Name</label><input type="text" id="regName">
+    <label>Email (Gmail)</label><input type="email" id="regEmail">
+    <label>WhatsApp Number</label>
+    <div class="wa-input-wrap">
+      <span class="wa-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="#25D366" d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.4A10 10 0 1012 2zm0 2a8 8 0 016.9 12.1l-.3.5.9 3.2-3.3-.9-.5.3A8 8 0 1112 4zm-3.3 4.3c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2s.9 2.2 1 2.4c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.2-.5-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.5l.4-.5c.1-.2.1-.3.2-.5 0-.2 0-.4 0-.5l-.7-1.8c-.2-.4-.4-.4-.6-.4h-.4z"/></svg>
+      </span>
+      <input type="tel" id="regPhone" placeholder="+237 6XX XXX XXX">
+    </div>
+    <label>I am a:</label>
+    <select id="regRole">
+      <option value="searcher">House Searcher</option>
+      <option value="owner">House Owner</option>
+      <option value="technician">Technician</option>
+      <option value="transporter">Transporter</option>
+    </select>
+    <label>Region</label><select id="regRegion"><option value="">— Select country first —</option></select>
+    <label>Street</label><input type="text" id="regStreet">
+    <hr>
+    <div class="checkbox-row"><input type="checkbox" id="regReferred"><label for="regReferred">I was referred</label></div>
+    <div id="referralFields" class="hidden">
+      <label>Referrer Email</label><input type="email" id="regReferrerEmail">
+      <label>Referrer Phone</label><input type="tel" id="regReferrerPhone">
+    </div>
+    <button onclick="doRegister()" class="btn-primary btn-block">Register</button>
+    <button onclick="closeModal('registerModal')" class="btn-secondary btn-block">Cancel</button>
+  </div>
+</div>
+
+<div id="imagePaywallModal" class="modal">
+  <div class="modal-content">
+    <h3>🔒 Unlock Information</h3>
+    <p id="paywallMsg"></p>
+    <div class="paywall-summary">
+      <div class="summary-row"><span>Amount:</span><strong id="paywallAmount">350 FCFA</strong></div>
+      <div class="summary-row"><span>Commission:</span><strong id="paywallCommission">35 FCFA</strong></div>
+    </div>
+    <button onclick="goToPaywallPayment()" class="btn-primary btn-block">💳 Proceed to Payment</button>
+    <button onclick="closeModal('imagePaywallModal')" class="btn-secondary btn-block">Cancel</button>
+  </div>
+</div>
+
+<div id="meetingModal" class="modal">
+  <div class="modal-content">
+    <h3>📅 Book Meeting</h3>
+    <p id="meetingMsg"></p>
+    <div class="paywall-summary"><div class="summary-row"><span>Commission:</span><strong id="meetingFee">1500 FCFA</strong></div></div>
+    <div class="recipient-hint"><strong>Send to:</strong> <span id="meetingRecipient">+237 697 310 223</span></div>
+    <label>Transaction Code</label><input type="text" id="meetingAccount" oninput="validateMeetingAccount()">
+    <div id="meetingValidation" class="account-validation"></div>
+    <label>Amount</label><input type="number" id="meetingAmount">
+    <button onclick="confirmMeetingPayment()" class="btn-primary btn-block">💸 Pay & Book</button>
+    <button onclick="closeModal('meetingModal')" class="btn-secondary btn-block">Cancel</button>
+  </div>
+</div>
+
+<!-- CONFIRM TRANSACTION MODAL -->
+<div id="confirmTxnModal" class="modal">
+  <div class="modal-content">
+    <h3>⚠️ Confirm Transaction</h3>
+    <p id="confirmTxnIntro">You are about to do this transaction:</p>
+    <div id="confirmTxnBody" class="confirm-body"></div>
+    <button onclick="confirmTransaction()" class="btn-primary btn-block">✅ OK — Transfer Payment</button>
+    <button onclick="closeModal('confirmTxnModal')" class="btn-secondary btn-block">❌ Cancel</button>
+  </div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div id="receiptModal" class="modal">
+  <div class="modal-content receipt-modal-content">
+    <div id="receiptBody"></div>
+    <div class="receipt-actions">
+      <button onclick="downloadReceiptPDF()" class="btn-primary btn-small">📄 View as PDF</button>
+      <button onclick="saveReceipt()" class="btn-secondary btn-small">💾 Save</button>
+      <button onclick="sendReceiptToEmail()" class="btn-secondary btn-small">📤 Send</button>
+    </div>
+    <div class="share-row">
+      <span class="muted small">Share:</span>
+      <button onclick="shareReceipt('whatsapp')" class="share-btn wa">WhatsApp</button>
+      <button onclick="shareReceipt('facebook')" class="share-btn fb">Facebook</button>
+      <button onclick="shareReceipt('x')" class="share-btn x">X</button>
+      <button onclick="shareReceipt('telegram')" class="share-btn tg">Telegram</button>
+      <button onclick="shareReceipt('linkedin')" class="share-btn li">LinkedIn</button>
+      <button onclick="shareReceipt('email')" class="share-btn em">Email</button>
+    </div>
+    <button onclick="closeReceiptModal()" class="btn-secondary btn-block">Close</button>
+  </div>
+</div>
+
+<div id="blockedModal" class="modal">
+  <div class="modal-content">
+    <h3>🚫 Account Blocked</h3>
+    <p id="blockedMsg"></p>
+    <button onclick="closeModal('blockedModal')" class="btn-secondary btn-block">OK</button>
+  </div>
+</div>
+
+<div id="welcomeModal" class="modal">
+  <div class="modal-content welcome-modal">
+    <div class="flower-animation">🌸🌺🌼🌻🌷</div>
+    <h3>Welcome!</h3>
+    <p id="welcomeText">Account created!</p>
+    <button onclick="closeModal('welcomeModal')" class="btn-primary btn-block">Start Exploring</button>
+  </div>
+</div>
+
+<div id="ratingModal" class="modal">
+  <div class="modal-content">
+    <h3>⭐ Rate this</h3>
+    <div id="ratingContent"></div>
+    <button onclick="closeModal('ratingModal')" class="btn-secondary btn-block">Cancel</button>
+  </div>
+</div>
+
+<!-- DIRECTIONS MODAL -->
+<div id="directionsModal" class="modal">
+  <div class="modal-content directions-modal-content">
+    <h3>🧭 Directions</h3>
+    <div id="directionsPrompt">
+      <p>Do you want a map direction to this house / service?</p>
+      <div class="dir-prompt-actions">
+        <button class="btn-primary" onclick="openDirections()">✅ Yes</button>
+        <button class="btn-secondary" onclick="closeModal('directionsModal')">❌ No</button>
+      </div>
+    </div>
+    <div id="directionsBody" class="hidden">
+      <div class="mode-buttons">
+        <button class="mode-btn" data-mode="foot" onclick="chooseDirectionMode('foot')">🚶 Foot</button>
+        <button class="mode-btn" data-mode="car" onclick="chooseDirectionMode('car')">🚗 Car</button>
+        <button class="mode-btn" data-mode="bus" onclick="chooseDirectionMode('bus')">🚌 Bus</button>
+        <button class="mode-btn" data-mode="bicycle" onclick="chooseDirectionMode('bicycle')">🚲 Bicycle</button>
+      </div>
+      <div id="directionsResult" class="result-box"></div>
+      <div id="directionsMap" class="directions-map"></div>
+      <button class="btn-primary btn-block" onclick="speakDirections()">🔊 Voice Assistance</button>
+      <button class="btn-secondary btn-block" onclick="closeModal('directionsModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="notificationBar" class="notification-bar"></div>
+
+<!-- PRINT AREA (direct child of body for reliable @media print) -->
+<div id="printArea"></div>
+
+<script src="app.js"></script>
+
+<!-- ===== ADDED SCRIPTS (ONLY FOR THE REQUESTED CHANGES) ===== -->
+<script>
+(function() {
+  "use strict";
+
+  // ---------- 1. CORRECT CAMEROON SUB-REGIONS ----------
+  // Real administrative subdivisions (arrondissements / departments) for Cameroon.
+  const CM_SUBREGIONS = {
+    "Centre": [
+      "Yaoundé I", "Yaoundé II", "Yaoundé III", "Yaoundé IV",
+      "Yaoundé V", "Yaoundé VI", "Yaoundé VII",
+      "Haute-Sanaga", "Lekié", "Mbam-et-Inoubou", "Mbam-et-Kim",
+      "Mefou-et-Akono", "Mefou-et-Afamba", "Mfoundi",
+      "Nyong-et-Kéllé", "Nyong-et-Mfoumou", "Nyong-et-So'o"
+    ],
+    "Littoral": [
+      "Douala I", "Douala II", "Douala III", "Douala IV",
+      "Douala V", "Douala VI",
+      "Moungo", "Nkam", "Sanaga-Maritime", "Wouri"
+    ],
+    "Ouest": [
+      "Bamboutos", "Hauts-Plateaux", "Koung-Khi", "Menoua",
+      "Mifi", "Ndé", "Noun"
+    ],
+    "Nord-Ouest": [
+      "Boyo", "Bui", "Donga-Mantung", "Menchum", "Mezam", "Momo", "Ngo-Ketunjia"
+    ],
+    "Sud-Ouest": [
+      "Fako", "Koupé-Manengouba", "Lebialem", "Manyu", "Meme", "Ndian"
+    ],
+    "Sud": [
+      "Dja-et-Lobo", "Mvila", "Océan", "Vallée-du-Ntem"
+    ],
+    "Est": [
+      "Boumba-et-Ngoko", "Haut-Nyong", "Kadey", "Lom-et-Djérem"
+    ],
+    "Adamaoua": [
+      "Djérem", "Faro-et-Déo", "Mayo-Banyo", "Mbéré", "Vina"
+    ],
+    "Nord": [
+      "Bénoué", "Faro", "Mayo-Louti", "Mayo-Rey"
+    ],
+    "Extrême-Nord": [
+      "Diamaré", "Logone-et-Chari", "Mayo-Danay", "Mayo-Kani", "Mayo-Sava", "Mayo-Tsanaga"
+    ]
+  };
+
+  function populateCameroonRegions(regionSelect, subregionSelect) {
+    if (!regionSelect || !subregionSelect) return;
+    regionSelect.innerHTML = "";
+    const regions = Object.keys(CM_SUBREGIONS);
+    regions.forEach(function(r) {
+      const opt = document.createElement("option");
+      opt.value = r;
+      opt.textContent = r;
+      regionSelect.appendChild(opt);
+    });
+    // Trigger subregion population for the first region
+    populateCameroonSubregions(regionSelect, subregionSelect);
+  }
+
+  function populateCameroonSubregions(regionSelect, subregionSelect) {
+    if (!regionSelect || !subregionSelect) return;
+    const selectedRegion = regionSelect.value;
+    subregionSelect.innerHTML = "";
+    const subs = CM_SUBREGIONS[selectedRegion] || [];
+    subs.forEach(function(s) {
+      const opt = document.createElement("option");
+      opt.value = s;
+      opt.textContent = s;
+      subregionSelect.appendChild(opt);
+    });
+  }
+
+  function isCameroonSelected(countrySelect) {
+    if (!countrySelect) return false;
+    const val = (countrySelect.value || "").trim().toUpperCase();
+    return val === "CM" || val === "CAMEROON" || val === "CAMEROUN";
+  }
+
+  function attachCameroonFix(countrySelect, regionSelect, subregionSelect) {
+    if (!countrySelect || !regionSelect || !subregionSelect) return;
+    countrySelect.addEventListener("change", function() {
+      if (isCameroonSelected(countrySelect)) {
+        populateCameroonRegions(regionSelect, subregionSelect);
+      }
+    });
+    regionSelect.addEventListener("change", function() {
+      if (isCameroonSelected(countrySelect)) {
+        populateCameroonSubregions(regionSelect, subregionSelect);
+      }
+    });
+    // Initial check
+    if (isCameroonSelected(countrySelect)) {
+      populateCameroonRegions(regionSelect, subregionSelect);
+    }
+  }
+
+  function initCameroonSubregionFix() {
+    // Posting forms
+    attachCameroonFix(
+      document.getElementById("postCountry"),
+      document.getElementById("postRegion"),
+      document.getElementById("postSubregion")
+    );
+    attachCameroonFix(
+      document.getElementById("techCountry"),
+      document.getElementById("techRegion"),
+      document.getElementById("techSubregion")
+    );
+    attachCameroonFix(
+      document.getElementById("driverCountry"),
+      document.getElementById("driverRegion"),
+      document.getElementById("driverSubregion")
+    );
+    // Search filters
+    attachCameroonFix(
+      document.getElementById("searchCountry"),
+      document.getElementById("searchRegion"),
+      document.getElementById("searchSubregion")
+    );
+    // Postings filters
+    attachCameroonFix(
+      document.getElementById("postingsCountry"),
+      document.getElementById("postingsRegion"),
+      document.getElementById("postingsSubregion")
+    );
+    // Notification preferences
+    attachCameroonFix(
+      document.getElementById("prefCountry"),
+      document.getElementById("prefRegion"),
+      document.getElementById("prefSubregion")
+    );
+    // Registration (region only — no subregion in register modal)
+    const regCountry = document.getElementById("regCountry");
+    const regRegion = document.getElementById("regRegion");
+    if (regCountry && regRegion) {
+      regCountry.addEventListener("change", function() {
+        if (isCameroonSelected(regCountry)) {
+          regRegion.innerHTML = "";
+          Object.keys(CM_SUBREGIONS).forEach(function(r) {
+            const opt = document.createElement("option");
+            opt.value = r;
+            opt.textContent = r;
+            regRegion.appendChild(opt);
+          });
+        }
+      });
+      if (isCameroonSelected(regCountry)) {
+        regRegion.innerHTML = "";
+        Object.keys(CM_SUBREGIONS).forEach(function(r) {
+          const opt = document.createElement("option");
+          opt.value = r;
+          opt.textContent = r;
+          regRegion.appendChild(opt);
+        });
+      }
+    }
+  }
+
+  // ---------- 2. APPLICANT PROFILE PICTURE ----------
+  window.uploadApplicantProfilePhoto = function(input) {
+    if (!input.files || !input.files[0]) return;
+    const file = input.files[0];
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = document.getElementById("applicantProfilePhoto");
+      if (img) img.src = e.target.result;
+      // Store in localStorage for later use
+      try {
+        localStorage.setItem("applicantProfilePhoto", e.target.result);
+      } catch (err) {}
+      const btn = document.getElementById("removeApplicantProfilePhotoBtn");
+      if (btn) btn.classList.remove("hidden");
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.removeApplicantProfilePhoto = function() {
+    const img = document.getElementById("applicantProfilePhoto");
+    if (img) {
+      img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%231e293b'/%3E%3Ctext x='40' y='48' font-size='32' text-anchor='middle' fill='%2364748b'%3E👤%3C/text%3E%3C/svg%3E";
+    }
+    try {
+      localStorage.removeItem("applicantProfilePhoto");
+    } catch (err) {}
+    const btn = document.getElementById("removeApplicantProfilePhotoBtn");
+    if (btn) btn.classList.add("hidden");
+  };
+
+  // ---------- 3. MAP WITH POSTER PROFILE & AMOUNT ----------
+  let houseProfileMap = null;
+  let houseProfileMarkers = [];
+
+  window.refreshHouseProfileMap = function() {
+    const mapEl = document.getElementById("houseProfileMap");
+    if (!mapEl) return;
+    if (typeof L === "undefined") return;
+
+    if (!houseProfileMap) {
+      houseProfileMap = L.map("houseProfileMap").setView([4.05, 9.75], 7);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "© OpenStreetMap"
+      }).addTo(houseProfileMap);
+    }
+
+    // Clear existing markers
+    houseProfileMarkers.forEach(function(m) {
+      houseProfileMap.removeLayer(m);
+    });
+    houseProfileMarkers = [];
+
+    // Read houses from localStorage (common storage key in such apps)
+    let houses = [];
+    try {
+      houses = JSON.parse(localStorage.getItem("houses") || "[]");
+    } catch (err) {
+      houses = [];
+    }
+    if (!Array.isArray(houses) || houses.length === 0) {
+      // Try alternative keys
+      try {
+        houses = JSON.parse(localStorage.getItem("postedHouses") || "[]");
+      } catch (err) {
+        houses = [];
+      }
+    }
+
+    houses.forEach(function(h) {
+      const lat = h.lat || h.latitude || h.location?.lat;
+      const lng = h.lng || h.longitude || h.location?.lng;
+      if (!lat || !lng) return;
+
+      const profilePic = h.posterProfilePhoto || h.profilePhoto || h.userPhoto || "";
+      const rent = h.rent || h.price || h.monthlyRent || 0;
+      const title = h.title || h.name || "House";
+
+      const popupHtml = `
+        <div style="text-align:center;min-width:160px;">
+          ${profilePic ? `<img src="${profilePic}" alt="Poster" style="width:48px;height:48px;border-radius:50%;object-fit:cover;margin-bottom:4px;">` : ""}
+          <div><strong>${title}</strong></div>
+          <div style="color:#0c4a6e;font-weight:bold;">${Number(rent).toLocaleString()} FCFA / month</div>
+        </div>
+      `;
+
+      let icon;
+      if (profilePic) {
+        icon = L.divIcon({
+          className: "house-profile-marker",
+          html: `<div style="display:flex;flex-direction:column;align-items:center;">
+                   <img src="${profilePic}" style="width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);object-fit:cover;">
+                   <span style="background:#0c4a6e;color:#fff;font-size:10px;padding:1px 5px;border-radius:8px;margin-top:2px;white-space:nowrap;">${Number(rent).toLocaleString()} FCFA</span>
+                 </div>`,
+          iconSize: [60, 56],
+          iconAnchor: [30, 56]
+        });
+      } else {
+        icon = L.divIcon({
+          className: "house-amount-marker",
+          html: `<div style="background:#0c4a6e;color:#fff;font-size:11px;padding:2px 6px;border-radius:10px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.4);">${Number(rent).toLocaleString()} FCFA</div>`,
+          iconSize: [70, 24],
+          iconAnchor: [35, 24]
+        });
+      }
+
+      const marker = L.marker([lat, lng], { icon: icon }).addTo(houseProfileMap);
+      marker.bindPopup(popupHtml);
+      houseProfileMarkers.push(marker);
+    });
+
+    if (houseProfileMarkers.length > 0) {
+      const group = L.featureGroup(houseProfileMarkers);
+      houseProfileMap.fitBounds(group.getBounds().pad(0.2));
+    }
+  };
+
+  // ---------- 4. ADMIN WHATSAPP DISPLAY ----------
+  function updateAdminWhatsAppDisplay() {
+    const el = document.getElementById("adminWhatsAppDisplay");
+    if (!el) return;
+    let wa = "+237 697 310 223";
+    try {
+      const settings = JSON.parse(localStorage.getItem("adminSettings") || "{}");
+      if (settings.adminWhatsApp) wa = settings.adminWhatsApp;
+    } catch (err) {}
+    el.textContent = wa;
+  }
+
+  // ---------- 5. DELETE METHODS (ADMIN) ----------
+  window.deleteAdminItem = function(type, id) {
+    if (!confirm("Delete this item permanently?")) return;
+    let key = "";
+    if (type === "house") key = "houses";
+    else if (type === "technician") key = "technicianRequests";
+    else if (type === "driver") key = "driverRequests";
+    else if (type === "user") key = "users";
+    else return;
+
+    let list = [];
+    try {
+      list = JSON.parse(localStorage.getItem(key) || "[]");
+    } catch (err) {
+      list = [];
+    }
+    list = list.filter(function(item) {
+      const itemId = item.id || item._id || item.email || item.phone;
+      return String(itemId) !== String(id);
+    });
+    localStorage.setItem(key, JSON.stringify(list));
+    if (typeof refreshAdmin === "function") refreshAdmin();
+    if (type === "house") refreshHouseProfileMap();
+  };
+
+  // ---------- INIT ----------
+  document.addEventListener("DOMContentLoaded", function() {
+    initCameroonSubregionFix();
+    updateAdminWhatsAppDisplay();
+    refreshHouseProfileMap();
+    // Refresh the map when the search page becomes active
+    const searchPage = document.getElementById("page-search");
+    if (searchPage) {
+      const observer = new MutationObserver(function() {
+        if (searchPage.classList.contains("active")) {
+          refreshHouseProfileMap();
+        }
+      });
+      observer.observe(searchPage, { attributes: true, attributeFilter: ["class"] });
+    }
+  });
+})();
+</script>
+</body>
+</html>
